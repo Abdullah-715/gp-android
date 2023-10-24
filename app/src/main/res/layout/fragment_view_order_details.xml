@@ -1,0 +1,745 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="modelData"
+            type="com.gp.customer.model.orders.OrderDetailsModel" />
+
+        <variable
+            name="handler"
+            type="com.gp.customer.handler.order.OrderDetailHandler" />
+    </data>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/background_color"
+        tools:context="com.gp.customer.fragments.ViewOrderDetails">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <com.google.android.material.appbar.AppBarLayout
+                android:id="@+id/appbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:orientation="vertical"
+                android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+                android:visibility="visible">
+
+                <androidx.appcompat.widget.Toolbar xmlns:android="http://schemas.android.com/apk/res/android"
+                    xmlns:app="http://schemas.android.com/apk/res-auto"
+                    android:id="@+id/toolbar"
+                    android:layout_width="match_parent"
+                    android:layout_height="?attr/actionBarSize"
+                    android:background="?attr/colorPrimary"
+                    app:layout_collapseMode="pin"
+                    app:layout_scrollFlags="scroll|enterAlways|snap"
+                    app:navigationIcon="@drawable/ic_back"
+                    app:popupTheme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+                    app:theme="@style/GalaxyZooThemeToolbarDarkOverflow"
+                    app:titleTextColor="@color/toolbar_title_color" />
+            </com.google.android.material.appbar.AppBarLayout>
+
+
+            <androidx.core.widget.NestedScrollView
+                android:layout_width="fill_parent"
+                android:layout_height="fill_parent"
+                android:layout_above="@+id/orderDiscussion"
+                android:layout_below="@+id/appbar"
+                android:fillViewport="true"
+                android:stackFromBottom="true"
+                android:transcriptMode="alwaysScroll">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/background_color"
+                    android:orientation="vertical"
+                    android:padding="5dp">
+
+                    <LinearLayout
+                        android:id="@+id/orderInfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="5dp"
+                        android:background="@drawable/shadow_full_background"
+                        android:orientation="vertical"
+                        android:padding="10dp"
+                        android:visibility="@{modelData == null ? View.GONE : View.VISIBLE}">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/orderId"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="start"
+                                android:padding="10dp"
+                                android:paddingStart="0dp"
+                                android:text="@{String.format(@string/my_order_id, modelData.orderId)}"
+                                android:textSize="@dimen/text_size_large"
+                                android:textStyle="bold"
+                                tools:text="@string/product_name" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@color/primary_color"
+                                android:gravity="end"
+                                android:paddingStart="10dp"
+                                android:paddingTop="5dp"
+                                android:paddingEnd="10dp"
+                                android:paddingBottom="5dp"
+                                android:text="@{modelData.status}"
+                                android:textColor="#FFFFFF"
+                                android:textSize="@dimen/text_size_small"
+                                tools:text="@string/status" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/line"
+                            android:layout_width="match_parent"
+                            android:layout_height="0.5dp"
+                            android:layout_below="@+id/orderId"
+                            android:background="#000000" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:text="@{String.format(@string/deliver_on, modelData.timestamp)}"
+                            android:textSize="@dimen/text_size_small"
+                            tools:text="@string/deliver_on" />
+
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="@string/shipping_address"
+                            android:textColor="@color/heading_color"
+                            android:textSize="@dimen/text_size_small" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvBuilding"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:paddingTop="5dp"
+                                    android:textColor="@color/grey_700"
+                                    android:textSize="14sp" />
+
+
+                                <TextView
+                                    android:id="@+id/tvState"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="@color/grey_700"
+                                    android:textSize="14sp" />
+
+
+                                <TextView
+                                    android:id="@+id/tvZone"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="@color/grey_700"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/tvPhone"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="@color/grey_700"
+                                    android:textSize="14sp" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:text="@{modelData.shippingAddress.toString()}"
+                            android:textSize="@dimen/text_size_medium"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="@string/billing_address"
+                            android:textColor="@color/heading_color"
+                            android:textSize="@dimen/text_size_small"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:text="@{modelData.billingAddress.toString()}"
+                            android:textSize="@dimen/text_size_medium"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="@string/shipping_method"
+                            android:textColor="@color/heading_color"
+                            android:textSize="@dimen/text_size_small"
+                            android:visibility="@{modelData.allShippingMethod.isEmpty() ? View.GONE : View.VISIBLE}" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:text="@{modelData.allShippingMethod}"
+                            android:textSize="@dimen/text_size_medium"
+                            android:visibility="@{modelData.allShippingMethod.isEmpty() ? View.GONE : View.VISIBLE}" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:text="@string/payment_method"
+                            android:textColor="@color/heading_color"
+                            android:textSize="@dimen/text_size_small"
+                            android:visibility="@{modelData.paymentMethod == null ? View.GONE : View.VISIBLE}" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:text="@{modelData.paymentMethod}"
+                            android:textSize="@dimen/text_size_medium"
+                            android:visibility="@{modelData.paymentMethod == null ? View.GONE : View.VISIBLE}" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/productLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="5dp"
+                        android:background="@drawable/rect_shape2_wr"
+                        android:orientation="vertical"
+                        android:padding="10dp"
+                        android:visibility="@{modelData == null ? View.GONE : View.VISIBLE}">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="15dp"
+                            android:text="@string/product_info"
+                            android:textSize="@dimen/text_size_large"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0.5dp"
+                            android:background="#000000" />
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/product_rv"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/OrderDetail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="5dp"
+                        android:background="@drawable/shadow_full_background"
+                        android:orientation="vertical"
+                        android:padding="10dp"
+                        android:visibility="@{modelData == null ? View.GONE : View.VISIBLE}">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="15dp"
+                            android:text="@string/order_details"
+                            android:textSize="@dimen/text_size_large"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="0.5dp"
+                            android:background="#000000" />
+
+
+                        <TableLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:padding="10dp">
+
+                            <TableRow
+                                android:id="@+id/walletTable"
+                                android:padding="5dp"
+                                android:visibility="@{modelData.walletPayment != null ? View.VISIBLE : View.GONE}">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:text="@string/wallet_payment"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:text=" :"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:gravity="end"
+                                    android:text="@{modelData.walletPayment}"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size" />
+
+                            </TableRow>
+
+
+                            <TableRow
+                                android:id="@+id/shippingTable"
+                                android:padding="5dp">
+
+                                <TextView
+                                    android:id="@+id/tv_order_subtotalheading"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:text="@string/subtotal"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:text=" :"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size" />
+
+                                <TextView
+                                    android:id="@+id/tv_order_subtotal"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:gravity="end"
+                                    android:text="@{modelData.summary.formatsubtotal}"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size" />
+
+
+                            </TableRow>
+
+                            <TableRow android:padding="5dp">
+
+                                <TextView
+                                    android:id="@+id/tv_order_shipping_cost_heading"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:text="@string/shipping_cost"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:text=" :"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size" />
+
+                                <TextView
+                                    android:id="@+id/tv_order_shipping_cost"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:gravity="end"
+                                    android:text="@{modelData.summary.formatshippingCost}"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size" />
+
+
+                            </TableRow>
+
+                            <TableRow
+                                android:id="@+id/order_discount_row"
+                                android:padding="5dp"
+                                android:visibility="@{modelData.summary.discount == null || modelData.summary.discount.equals(`0`) || modelData.summary.formatdiscount.isEmpty() ? View.GONE : View.VISIBLE}">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:text="@string/order_discount"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:text=" :"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size" />
+
+                                <TextView
+                                    android:id="@+id/discount"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:gravity="end"
+                                    android:text="@{modelData.summary.formatdiscount}"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size" />
+                            </TableRow>
+
+                            <TableRow
+                                android:id="@+id/coupon_row"
+                                android:padding="5dp"
+                                android:visibility="@{modelData.giftCertficates != null &amp;&amp; modelData.giftCertficates.size()!= 0 ? View.VISIBLE : View.GONE}">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:text="@string/coupon"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:text=" :"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size"
+                                    android:visibility="invisible" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:gravity="end"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size"
+                                    android:visibility="invisible" />
+                            </TableRow>
+
+                            <LinearLayout
+                                android:id="@+id/couponLayout"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingLeft="@dimen/padding"
+                                android:paddingRight="@dimen/padding"></LinearLayout>
+
+                            <TableRow
+                                android:id="@+id/appliedCoupons"
+                                android:padding="5dp"
+                                android:visibility="@{modelData.appliedCoupons != null &amp;&amp; modelData.appliedCoupons.size() != 0? View.VISIBLE : View.GONE}">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:text="@string/applied_coupan"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:text=" :"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size"
+                                    android:visibility="invisible" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:gravity="end"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size"
+                                    android:visibility="invisible" />
+                            </TableRow>
+
+                            <LinearLayout
+                                android:id="@+id/appliedCouponsLayout"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingLeft="@dimen/padding"
+                                android:paddingRight="@dimen/padding"></LinearLayout>
+
+                            <TableRow
+                                android:padding="5dp"
+                                android:visibility="gone">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:text="@string/tax"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:text=" :"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:gravity="end"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size"
+                                    android:visibility="invisible" />
+                            </TableRow>
+
+                            <LinearLayout
+                                android:id="@+id/taxesLayout"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                            </LinearLayout>
+
+                            <TableRow
+                                android:padding="5dp"
+                                android:visibility="@{modelData.summary.paymentSurcharge == null || modelData.summary.paymentSurcharge.equals(`0`) || modelData.summary.formatpaymentSurcharge.isEmpty() ? View.GONE : View.VISIBLE}">
+
+                                <TextView
+                                    style="bold"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:text="@string/payment_surcharge"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:text=" :"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size"
+                                    android:visibility="invisible" />
+
+                                <TextView
+                                    android:id="@+id/tv_surcharge"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:gravity="end"
+                                    android:text="@{modelData.summary.formatpaymentSurcharge}"
+                                    android:textColor="@color/gray"
+
+                                    android:textSize="@dimen/myorder_heading_size" />
+
+                            </TableRow>
+                            <!--                            <View-->
+                            <!--                                android:layout_width="match_parent"-->
+                            <!--                                android:layout_height="1dp"-->
+                            <!--                                -->
+                            <!--                                android:layout_marginTop="10dp"-->
+                            <!--                                android:background="@color/line_color" />-->
+
+                            <TableRow
+                                android:id="@+id/promo_row"
+                                android:padding="5dp"
+                                android:visibility="@{modelData.promotions != null &amp;&amp; modelData.promotions.size() != 0? View.VISIBLE : View.GONE}">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:text="@string/promotions"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:text=" :"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size"
+                                    android:visibility="invisible" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:gravity="end"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size"
+                                    android:visibility="invisible" />
+                            </TableRow>
+
+                            <LinearLayout
+                                android:id="@+id/promoLayout"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingLeft="@dimen/padding"
+                                android:paddingRight="@dimen/padding"></LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:layout_marginTop="10dp"
+                                android:background="@color/line_color" />
+
+                            <TableRow android:padding="5dp">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:text="@string/total"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="2"
+                                    android:text=" :"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size" />
+
+                                <TextView
+                                    android:id="@+id/tv_order_grand_total"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="4"
+                                    android:gravity="end"
+                                    android:text="@{modelData.summary.formattotal}"
+                                    android:textColor="@color/gray"
+                                    android:textSize="@dimen/myorder_heading_size" />
+
+                            </TableRow>
+
+
+                            <!--                            <TextView-->
+                            <!--                                android:id="@+id/tv_gift_certificate"-->
+                            <!--                                android:layout_width="wrap_content"-->
+                            <!--                                android:layout_height="wrap_content"-->
+                            <!--                                android:ems="10"-->
+                            <!--                                android:gravity="right"-->
+                            <!--                                android:visibility="gone"-->
+                            <!--                                android:padding="10dp"-->
+                            <!--                                android:text="@string/order_again"-->
+                            <!--                                android:textColor="@color/gray"-->
+                            <!--                                android:textSize="@dimen/myorder_heading_size" />-->
+
+                            <!--                            <View-->
+                            <!--                                android:layout_width="match_parent"-->
+                            <!--                                android:layout_height="1dp"-->
+                            <!--                                android:layout_marginTop="10dp"-->
+                            <!--                                android:background="@color/line_color" />-->
+
+                            <!--                            <TextView-->
+                            <!--                                android:id="@+id/tv_can_reorder"-->
+                            <!--                                android:layout_width="wrap_content"-->
+                            <!--                                android:layout_height="wrap_content"-->
+                            <!--                                android:gravity="right"-->
+                            <!--                                android:padding="10dp"-->
+                            <!--                                android:text="@string/order_again"-->
+                            <!--                                android:textColor="@color/green_font_color"-->
+                            <!--                                android:textSize="@dimen/myorder_heading_size"-->
+                            <!--                                android:visibility="gone" />-->
+                        </TableLayout>
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/checkout_as_guest_btn"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_generic"
+                        android:layout_marginBottom="@dimen/spacing_generic"
+                        android:background="@drawable/shape_rounded_corners_white_bg_accent_border_1dp"
+                        android:onClick="@{(v)->handler.onClickTrackOrders(v, modelData.trackingIds)}"
+                        android:padding="@dimen/spacing_generic"
+                        android:text="@string/track_on_website"
+                        android:textAllCaps="true"
+                        android:textAppearance="?android:attr/textAppearanceMedium"
+                        android:textColor="?attr/colorAccent"
+                        android:visibility="@{modelData.trackingIds == null || modelData.trackingIds.size() == 0 ? View.GONE : View.VISIBLE}" />
+
+                    <ProgressBar
+                        android:id="@+id/myproreviewprogress"
+                        style="\?android:attr/progressBarStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="fill_parent"
+                        android:layout_gravity="center" />
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+
+            <TextView
+                android:id="@+id/orderDiscussion"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height_generic"
+                android:layout_alignParentBottom="true"
+                android:background="@color/accent_color"
+                android:drawableEnd="@drawable/ic_vector_right_next_white_wrapper"
+                android:gravity="center"
+                android:onClick="@{(v) -> handler.onClickCommunication(v, modelData.threadId, modelData.posts, modelData.gdpr)}"
+                android:padding="@dimen/activity_horizontal_margin"
+                android:text="@{modelData.isDiscussionInitiate == 1 ? @string/view_communication : @string/start_communication }"
+                android:textAllCaps="true"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:textColor="#FFFFFF"
+                android:visibility="gone" />
+
+        </RelativeLayout>
+    </FrameLayout>
+</layout>

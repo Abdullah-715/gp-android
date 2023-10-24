@@ -1,0 +1,808 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="signUpModel"
+            type="com.gp.customer.model.login.RegisterModel" />
+
+        <variable
+            name="signUpHandler"
+            type="com.gp.customer.handler.login.RegisterHandler" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/login_background"
+        android:orientation="vertical"
+        tools:context="com.juglo.cscart.activity.EditProfileActivity">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:orientation="vertical"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+            <include
+                android:id="@+id/toolbar"
+                layout="@layout/toolbar" />
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/solid_blue_round_bg"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="5dp"
+                        android:text="@string/add_title"
+                        android:textColor="@color/colorWhite"
+                        android:textSize="@dimen/text_size_small" />
+
+                    <EditText
+                        android:id="@+id/profileName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="10dp"
+                        android:background="@null"
+                        android:gravity="center"
+                        android:imeOptions="actionNext"
+                        android:inputType="textCapSentences"
+                        android:padding="10dp"
+                        android:singleLine="true"
+                        android:textColor="@color/colorWhite"
+                        android:textSize="22sp" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/solid_blue_round_bg"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="5dp"
+                        android:text="@string/building_no"
+                        android:textColor="@color/colorWhite"
+                        android:textSize="@dimen/text_size_small" />
+
+                    <EditText
+                        android:id="@+id/etSAddress2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="10dp"
+                        android:background="@null"
+                        android:gravity="center"
+                        android:imeOptions="actionNext"
+                        android:inputType="number"
+                        android:padding="10dp"
+                        android:singleLine="true"
+                        android:textColor="@color/colorWhite"
+                        android:textSize="22sp" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/solid_blue_round_bg"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:padding="5dp"
+                            android:text="@string/street_no"
+                            android:textColor="@color/colorWhite"
+                            android:textSize="@dimen/text_size_small" />
+
+                        <EditText
+                            android:id="@+id/etSAddress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginTop="10dp"
+                            android:background="@null"
+                            android:gravity="center"
+                            android:imeOptions="actionNext"
+                            android:inputType="number"
+                            android:padding="10dp"
+                            android:singleLine="true"
+                            android:textColor="@color/colorWhite"
+                            android:textSize="22sp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/solid_blue_round_bg"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:padding="5dp"
+                            android:text="@string/zone_no"
+                            android:textColor="@color/colorWhite"
+                            android:textSize="@dimen/text_size_small" />
+
+
+                        <EditText
+                            android:id="@+id/etSCity"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginTop="10dp"
+                            android:background="@null"
+                            android:gravity="center"
+                            android:imeOptions="actionDone"
+                            android:inputType="number"
+                            android:padding="10dp"
+                            android:singleLine="true"
+                            android:textColor="@color/colorWhite"
+                            android:textSize="22sp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvStates"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@color/colorPrimary"
+                    android:gravity="center"
+                    android:padding="10dp"
+                    android:text="@string/save1"
+                    android:textColor="@color/colorWhite"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/login_background"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:context="com.juglo.cscart.activity.EditProfileActivity">
+
+
+            <!-- TODO: Update blank fragment layout -->
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scrollbarSize="0dp"
+                android:scrollbars="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="10dp"
+                    android:paddingLeft="30dp"
+                    android:paddingTop="10dp"
+                    android:paddingRight="30dp"
+                    android:paddingBottom="30dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/profile"
+                        android:textColor="@color/black"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="5dp"
+                        android:background="@color/accent_color" />
+
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:text="@string/shipping_address"
+                        android:textColor="@color/black"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="5dp"
+                        android:background="@color/accent_color" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/etit_text_stroke_border">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/sfirstName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="2dp"
+                            android:background="#FFFFFF"
+                            android:hint="@string/first_name"
+                            android:imeOptions="actionNext"
+                            android:inputType="textPersonName"
+                            android:padding="5dp"
+                            android:singleLine="true"
+                            android:textColorHint="#9F9F9F" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/etit_text_stroke_border">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/sLastName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="2dp"
+                            android:background="#FFFFFF"
+                            android:hint="@string/last_name"
+                            android:imeOptions="actionNext"
+                            android:inputType="textPersonName"
+                            android:padding="5dp"
+                            android:singleLine="true"
+                            android:textColorHint="#9F9F9F" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/etit_text_stroke_border">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/sMobile"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="2dp"
+                            android:background="#FFFFFF"
+                            android:hint="@string/telephone"
+                            android:imeOptions="actionNext"
+                            android:inputType="textPhonetic"
+                            android:padding="5dp"
+                            android:singleLine="true"
+                            android:textColorHint="#9F9F9F" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/etit_text_stroke_border">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/saddress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="2dp"
+                            android:background="#FFFFFF"
+                            android:hint="@string/address"
+                            android:imeOptions="actionNext"
+                            android:inputType="textPostalAddress"
+                            android:padding="5dp"
+                            android:singleLine="true"
+                            android:textColorHint="#9F9F9F" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/etit_text_stroke_border">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/saddress2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="2dp"
+                            android:background="#FFFFFF"
+                            android:hint="@string/street_address"
+                            android:imeOptions="actionNext"
+                            android:inputType="textPostalAddress"
+                            android:padding="5dp"
+                            android:singleLine="true"
+                            android:textColorHint="#9F9F9F" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/etit_text_stroke_border">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/scity"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="2dp"
+                            android:background="#FFFFFF"
+                            android:hint="@string/city"
+                            android:imeOptions="actionNext"
+                            android:inputType="textPostalAddress"
+                            android:padding="5dp"
+                            android:singleLine="true"
+                            android:textColorHint="#9F9F9F" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/etit_text_stroke_border"
+                        android:visibility="gone">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/szipcode"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="2dp"
+                            android:background="#FFFFFF"
+                            android:hint="@string/zip"
+                            android:imeOptions="actionNext"
+                            android:inputType="textPostalAddress"
+                            android:padding="5dp"
+                            android:singleLine="true"
+                            android:textColorHint="#9F9F9F" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <LinearLayout
+                        android:id="@+id/llSCountry"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/etit_text_stroke_border"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <Spinner
+                            android:id="@+id/spinnerSCountry"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="5dp"
+                            android:spinnerMode="dropdown" />
+
+                    </LinearLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/sstate_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/etit_text_stroke_border"
+                        android:visibility="visible">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/sstate_input"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="2dp"
+                            android:background="#FFFFFF"
+                            android:hint="@string/state"
+                            android:imeOptions="actionNext"
+                            android:inputType="textPostalAddress"
+                            android:padding="5dp"
+                            android:singleLine="true"
+                            android:textColorHint="#9F9F9F" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <LinearLayout
+                        android:id="@+id/llSCity"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/etit_text_stroke_border"
+                        android:orientation="vertical">
+
+                        <Spinner
+                            android:id="@+id/spinnerSCity"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="10dp"
+                            android:spinnerMode="dropdown" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:background="@drawable/background_green"
+                        android:gravity="center"
+                        android:padding="5dp"
+                        android:text="@string/save1"
+                        android:textColor="#FFFFFF" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/same_shipping_text"
+                            android:textColor="@color/black"
+                            android:textSize="14sp" />
+
+                        <Switch
+                            android:id="@+id/swBilling"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="false" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/llBillingAddress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="Billing Adddress"
+                            android:textColor="@color/black"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="5dp"
+                            android:background="@color/accent_color" />
+
+                        <EditText
+                            android:id="@+id/bFirstName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/etit_text_stroke_border"
+                            android:hint="First Name*"
+                            android:imeOptions="actionNext"
+                            android:inputType="textPersonName"
+                            android:padding="5dp"
+                            android:singleLine="true"
+                            android:textColorHint="#9F9F9F" />
+
+                        <EditText
+                            android:id="@+id/bLastName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_above="@+id/confirmPassLayout"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/etit_text_stroke_border"
+                            android:hint="Last Name*"
+                            android:imeOptions="actionNext"
+                            android:inputType="textPersonName"
+                            android:padding="5dp"
+                            android:singleLine="true"
+                            android:textColorHint="#9F9F9F" />
+
+                        <EditText
+                            android:id="@+id/bMobile"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/etit_text_stroke_border"
+                            android:hint="Mobile*"
+                            android:imeOptions="actionDone"
+                            android:inputType="number"
+                            android:maxLength="15"
+                            android:padding="5dp"
+                            android:singleLine="true"
+                            android:textColorHint="#9F9F9F" />
+
+                        <EditText
+                            android:id="@+id/baddress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/etit_text_stroke_border"
+                            android:hint="Address"
+                            android:imeOptions="actionNext"
+                            android:inputType="textPostalAddress"
+                            android:padding="5dp"
+                            android:singleLine="true"
+                            android:text="@={signUpModel.email}"
+                            android:textColorHint="#9F9F9F" />
+
+                        <LinearLayout
+                            android:id="@+id/llBCountry"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/etit_text_stroke_border"
+                            android:orientation="vertical">
+
+                            <Spinner
+                                android:id="@+id/spinnerBCountry"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:padding="5dp"
+                                android:spinnerMode="dropdown" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/llBCity"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/etit_text_stroke_border"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <Spinner
+                                android:id="@+id/spinnerBCity"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:padding="5dp"
+                                android:spinnerMode="dropdown" />
+
+                        </LinearLayout>
+
+                        <EditText
+                            android:id="@+id/bcountry"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_above="@+id/confirmPassLayout"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/etit_text_stroke_border"
+                            android:hint="Country"
+                            android:imeOptions="actionNext"
+                            android:inputType="textPersonName"
+                            android:padding="5dp"
+                            android:singleLine="true"
+                            android:textColorHint="#9F9F9F"
+                            android:visibility="gone" />
+
+                        <EditText
+                            android:id="@+id/bcity"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_above="@+id/confirmPassLayout"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/etit_text_stroke_border"
+                            android:hint="City/Town"
+                            android:imeOptions="actionNext"
+                            android:inputType="textPersonName"
+                            android:padding="5dp"
+                            android:singleLine="true"
+                            android:textColorHint="#9F9F9F" />
+
+                        <EditText
+                            android:id="@+id/bzipcode"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/etit_text_stroke_border"
+                            android:hint="Zip/Postal Code"
+                            android:imeOptions="actionDone"
+                            android:inputType="text"
+                            android:maxLength="20"
+                            android:padding="5dp"
+                            android:singleLine="true"
+                            android:textColorHint="#9F9F9F" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:orientation="horizontal"
+                        android:paddingTop="10dp"
+                        android:visibility="gone">
+
+                        <CheckBox
+                            android:id="@+id/cbTerm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/tvTerm"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center_vertical"
+                            android:paddingBottom="5dp"
+                            android:textColor="@color/black"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+                <!--                <EditText-->
+                <!--                    android:id="@+id/sfirstName"-->
+                <!--                    android:layout_width="match_parent"-->
+                <!--                    android:layout_height="wrap_content"-->
+                <!--                    android:layout_centerHorizontal="true"-->
+                <!--                    android:layout_marginTop="20dp"-->
+                <!--                    android:background="@drawable/etit_text_stroke_border"-->
+                <!--                    android:hint="First Name*"-->
+                <!--                    android:imeOptions="actionNext"-->
+                <!--                    android:inputType="textPersonName"-->
+                <!--                    android:padding="5dp"-->
+                <!--                    android:singleLine="true"-->
+                <!--                    android:textColorHint="#9F9F9F" />-->
+
+                <!--                <EditText-->
+                <!--                    android:id="@+id/sLastName"-->
+                <!--                    android:layout_width="match_parent"-->
+                <!--                    android:layout_height="wrap_content"-->
+                <!--                    android:layout_above="@+id/confirmPassLayout"-->
+                <!--                    android:layout_marginTop="20dp"-->
+                <!--                    android:background="@drawable/etit_text_stroke_border"-->
+                <!--                    android:hint="Last Name*"-->
+                <!--                    android:imeOptions="actionNext"-->
+                <!--                    android:inputType="textPersonName"-->
+                <!--                    android:padding="5dp"-->
+                <!--                    android:singleLine="true"-->
+                <!--                    android:textColorHint="#9F9F9F" />-->
+
+                <!--                <EditText-->
+                <!--                    android:id="@+id/sMobile"-->
+                <!--                    android:layout_width="match_parent"-->
+                <!--                    android:layout_height="wrap_content"-->
+                <!--                    android:layout_marginTop="20dp"-->
+                <!--                    android:background="@drawable/etit_text_stroke_border"-->
+                <!--                    android:hint="Mobile*"-->
+                <!--                    android:imeOptions="actionDone"-->
+                <!--                    android:inputType="number"-->
+                <!--                    android:maxLength="15"-->
+                <!--                    android:padding="5dp"-->
+                <!--                    android:singleLine="true"-->
+                <!--                    android:textColorHint="#9F9F9F" />-->
+
+                <!--                <EditText-->
+                <!--                    android:id="@+id/saddress"-->
+                <!--                    android:layout_width="match_parent"-->
+                <!--                    android:layout_height="wrap_content"-->
+                <!--                    android:layout_centerHorizontal="true"-->
+                <!--                    android:layout_marginTop="20dp"-->
+                <!--                    android:background="@drawable/etit_text_stroke_border"-->
+                <!--                    android:hint="Address"-->
+                <!--                    android:imeOptions="actionNext"-->
+                <!--                    android:inputType="textPostalAddress"-->
+                <!--                    android:padding="5dp"-->
+                <!--                    android:singleLine="true"-->
+                <!--                    android:textColorHint="#9F9F9F" />-->
+
+                <!--                <EditText-->
+                <!--                    android:id="@+id/saddress2"-->
+                <!--                    android:layout_width="match_parent"-->
+                <!--                    android:layout_height="wrap_content"-->
+                <!--                    android:layout_centerHorizontal="true"-->
+                <!--                    android:layout_marginTop="20dp"-->
+                <!--                    android:background="@drawable/etit_text_stroke_border"-->
+                <!--                    android:hint="Address Line 2"-->
+                <!--                    android:imeOptions="actionNext"-->
+                <!--                    android:inputType="textPostalAddress"-->
+                <!--                    android:padding="5dp"-->
+                <!--                    android:singleLine="true"-->
+                <!--                    android:textColorHint="#9F9F9F" />-->
+
+                <!--                <EditText-->
+                <!--                    android:id="@+id/scountry"-->
+                <!--                    android:layout_width="match_parent"-->
+                <!--                    android:layout_height="wrap_content"-->
+                <!--                    android:layout_above="@+id/confirmPassLayout"-->
+                <!--                    android:background="@drawable/etit_text_stroke_border"-->
+                <!--                    android:hint="Country"-->
+                <!--                    android:imeOptions="actionNext"-->
+                <!--                    android:inputType="textPersonName"-->
+                <!--                    android:padding="5dp"-->
+                <!--                    android:singleLine="true"-->
+                <!--                    android:textColorHint="#9F9F9F"-->
+                <!--                    android:visibility="gone" />-->
+                <!--                <EditText-->
+                <!--                    android:id="@+id/scity"-->
+                <!--                    android:layout_width="match_parent"-->
+                <!--                    android:layout_height="wrap_content"-->
+                <!--                    android:layout_above="@+id/confirmPassLayout"-->
+                <!--                    android:layout_marginTop="20dp"-->
+                <!--                    android:background="@drawable/etit_text_stroke_border"-->
+                <!--                    android:hint="City/Town"-->
+                <!--                    android:imeOptions="actionNext"-->
+                <!--                    android:inputType="textPersonName"-->
+                <!--                    android:padding="5dp"-->
+                <!--                    android:singleLine="true"-->
+                <!--                    android:textColorHint="#9F9F9F" />-->
+
+                <!--                <EditText-->
+                <!--                    android:id="@+id/szipcode"-->
+                <!--                    android:layout_width="match_parent"-->
+                <!--                    android:layout_height="wrap_content"-->
+                <!--                    android:layout_marginTop="20dp"-->
+                <!--                    android:background="@drawable/etit_text_stroke_border"-->
+                <!--                    android:hint="Zip/Postal Code"-->
+                <!--                    android:imeOptions="actionDone"-->
+                <!--                    android:inputType="text"-->
+                <!--                    android:maxLength="20"-->
+                <!--                    android:padding="5dp"-->
+                <!--                    android:singleLine="true"-->
+                <!--                    android:textColorHint="#9F9F9F" />-->
+
+
+            </ScrollView>
+        </LinearLayout>
+    </LinearLayout>
+</layout>

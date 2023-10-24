@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+
+    <data>
+
+        <variable
+            name="heading"
+            type="String" />
+
+        <variable
+            name="value"
+            type="String" />
+
+        <!--<variable-->
+        <!--name="tax"-->
+        <!--type="com.webkul.mobikul_cs_cart.model.orders.Taxes" />-->
+
+        <!--<variable-->
+        <!--name="option"-->
+        <!--type="com.webkul.mobikul_cs_cart.model.cart.ProductOption" />-->
+    </data>
+
+    <TableRow xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/tableRow"
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:padding="5dp">
+
+        <TextView
+            android:id="@+id/headingTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="4"
+            android:text="@{heading}"
+            android:textColor="@color/gray"
+            android:textSize="@dimen/text_size_small" />
+        <!--android:text="@{option.optionValue!=null ? option.optionValue : tax.index}-->"
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:text=" :"
+            android:textColor="@color/gray"
+            android:textSize="@dimen/text_size_small" />
+
+        <TextView
+            android:id="@+id/valueTV"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="4"
+            android:text="@{value}"
+            android:textColor="@color/gray"
+            android:textSize="@dimen/text_size_small" />
+        <!--android:text="@{option.variantValue!=null ? (option.variantValue.isEmpty() ? &quot;yes&quot; : option.variantValue) : tax.formatvalue}"-->
+
+    </TableRow>
+</layout>

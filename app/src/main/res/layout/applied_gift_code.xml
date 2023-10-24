@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="appliedGiftCode"
+            type="String" />
+
+        <variable
+            name="handler"
+            type="com.gp.customer.handler.cart.CartActivityHandler" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/spacing_generic"
+        android:layout_marginRight="@dimen/spacing_generic"
+        android:layout_marginBottom="@dimen/spacing_generic"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:text="@{@string/coupon_s(appliedGiftCode)}"
+            android:textColor="@color/accent_color"
+            android:textSize="@dimen/text_size_medium"
+            android:textStyle="bold"
+            tools:text="ghghjgjhgjhgjgghjgjgg" />
+
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginLeft="@dimen/spacing_generic"
+            android:layout_marginRight="@dimen/spacing_generic"
+            android:onClick="@{()-> handler.onDeleteCoupan(appliedGiftCode)}"
+            app:srcCompat="@drawable/ic_vector_close_bg" />
+    </LinearLayout>
+</layout>

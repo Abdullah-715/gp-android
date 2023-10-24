@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "183665361288",
+    "project_id": "general-product-dcbb1",
+    "storage_bucket": "general-product-dcbb1.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:183665361288:android:6aaa8a374457d82cd83a3d",
+        "android_client_info": {
+          "package_name": "app.generalproduct.android"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "183665361288-88ssbc5bm35b7bg44sokdg7idmf0bqji.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.generalproduct.android",
+            "certificate_hash": "12b81046483760e05f3794bda24bca5c1a13595c"
+          }
+        },
+        {
+          "client_id": "183665361288-hre42h4ps6d4f77baf5etun1ihnapb0r.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDNBvvngR_FTMN6rbM2zQqHI7EeJwaN7_U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "183665361288-hre42h4ps6d4f77baf5etun1ihnapb0r.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,222 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="mainDataObject"
+            type="com.gp.customer.model.main.HomepageData" />
+
+        <variable
+            name="createTV"
+            type="com.gp.customer.model.CreateDynomicTextView" />
+
+        <variable
+            name="handler"
+            type="com.gp.customer.handler.main.HomePageClickHandler" />
+
+        <variable
+            name="observable"
+            type="com.gp.customer.model.main.HomeObservable" />
+
+        <import type="android.view.View" />
+    </data>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Drawer activity_mobikul_landing_page hidden initially -->
+
+        <LinearLayout
+            android:id="@+id/content_frame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:animateLayoutChanges="true"
+            android:background="@color/background_color"
+            android:layoutDirection="locale"
+            android:orientation="vertical">
+
+            <!--<android.support.v7.widget.Toolbar-->
+            <!--android:id="@+id/toolbar"-->
+            <!--android:layout_width="match_parent"-->
+            <!--android:layout_height="?actionBarSize"-->
+            <!--android:background="?attr/colorPrimary"-->
+            <!--android:elevation="4dp"-->
+            <!--app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />-->
+
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                android:id="@+id/swipeRefreshLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <androidx.core.widget.NestedScrollView
+                    android:id="@+id/nestedScrollView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+
+                            <LinearLayout
+                                android:id="@+id/pagerLayout"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@color/colorWhite"
+                                android:orientation="vertical">
+
+                                <FrameLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
+
+                                    <androidx.viewpager.widget.ViewPager
+                                        android:id="@+id/banner_pager"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent">
+
+                                    </androidx.viewpager.widget.ViewPager>
+
+                                    <LinearLayout
+                                        android:id="@+id/dot_group"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="bottom"
+                                        android:gravity="center"
+                                        android:orientation="horizontal"
+                                        android:padding="@dimen/spacing_tiny" />
+
+                                </FrameLayout>
+
+                            </LinearLayout>
+
+
+                            <LinearLayout
+                                android:id="@+id/llSignUp"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@color/accent_color"
+                                android:orientation="vertical"
+                                android:padding="10dp"
+                                android:visibility="gone">
+
+                                <ImageView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:scaleType="fitXY"
+                                    android:src="@drawable/image_of_deal" />
+                            </LinearLayout>
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/featured_category_RV"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@color/colorWhite" />
+
+
+                            <LinearLayout
+                                android:layout_width="fill_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+
+                                <LinearLayout
+                                    android:id="@+id/product_layout"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:layoutDirection="locale"
+                                    android:orientation="vertical" />
+
+                                <RelativeLayout
+                                    android:id="@+id/topBrandsLayout"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginLeft="@dimen/spacing_tiny"
+                                    android:layout_marginRight="@dimen/spacing_tiny"
+                                    android:layout_marginBottom="@dimen/spacing_tiny"
+                                    android:visibility="@{mainDataObject.brand != null &amp;&amp; mainDataObject.brand.size() > 0?View.VISIBLE:View.GONE}">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:orientation="vertical">
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_gravity="start|center_vertical"
+                                            android:layout_marginTop="5dp"
+                                            android:layout_marginBottom="5dp"
+                                            android:gravity="center_vertical"
+                                            android:orientation="horizontal"
+                                            android:padding="5dp">
+
+                                            <TextView
+                                                android:layout_width="0dp"
+                                                android:layout_height="match_parent"
+                                                android:layout_weight="1"
+                                                android:gravity="start|center_vertical"
+                                                android:text="@string/top_brands"
+                                                android:textAllCaps="true"
+                                                android:textColor="@color/black"
+                                                android:textSize="@dimen/text_size_medium"
+                                                android:textStyle="bold" />
+
+                                            <TextView
+                                                android:id="@+id/viewAll"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_gravity="end"
+                                                android:background="@drawable/view_all_border"
+                                                android:gravity="center|end"
+                                                android:onClick="@{(v)-> handler.onClickViewAllBrand(v, mainDataObject.brand)}"
+                                                android:text="@string/view_all"
+                                                android:textColor="@color/primary_text_color" />
+                                        </LinearLayout>
+
+                                        <androidx.recyclerview.widget.RecyclerView
+                                            android:id="@+id/top_brand_rv"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content" />
+
+                                    </LinearLayout>
+
+                                </RelativeLayout>
+
+                                <!--<com.airbnb.lottie.LottieAnimationView-->
+                                <!--android:id="@+id/animation_view"-->
+                                <!--android:layout_width="wrap_content"-->
+                                <!--android:layout_height="wrap_content"-->
+                                <!--android:visibility="gone"-->
+                                <!--app:lottie_autoPlay="false"-->
+                                <!--app:lottie_fileName="TwitterHeart.json"-->
+                                <!--app:lottie_loop="true" />-->
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+                    <!-- end of main linear activity_mobikul_landing_page containing all views and activity_mobikul_landing_page -->
+                </androidx.core.widget.NestedScrollView>
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/main_progress_bar"
+            style="?android:attr/progressBarStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:paddingTop="220dp" />
+
+    </FrameLayout>
+</layout>

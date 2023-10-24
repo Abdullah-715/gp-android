@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="data"
+            type="com.gp.customer.model.main.Category" />
+
+        <variable
+            name="myHandler"
+            type="com.gp.customer.handler.main.LeftNavDrawerHandler" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/parent_category_item_ll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/padding_plus"
+            android:paddingTop="4dp"
+            android:paddingEnd="@dimen/padding_plus"
+            android:paddingBottom="4dp">
+
+            <ImageView
+                android:id="@+id/nav_drawer_parent_image"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:layout_gravity="center_vertical"
+                android:clickable="false"
+                android:elevation="1dp"
+                app:imageUrl="@{data.iconImages}"
+                tools:src="@drawable/placeholder"
+                tools:targetApi="lollipop" />
+
+            <TextView
+                android:id="@+id/nav_drawer_parent_title"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="5dp"
+                android:drawableEnd="@{(data.subcategories!=null &amp;&amp; data.subcategories.size()>0)?@drawable/ic_vector_side_arrow_wrapper:null}"
+                android:gravity="center_vertical|start"
+                android:lines="1"
+                android:maxLines="1"
+                android:onClick="@{()->myHandler.onClickCategory()}"
+                android:text="@{data.category}"
+                android:textAppearance="@style/Base.TextAppearance.AppCompat.Small"
+                android:textColor="@color/gray"
+                android:textDirection="anyRtl"
+                tools:ignore="RtlSymmetry"
+                tools:targetApi="jelly_bean_mr1"
+                tools:text="Some drawer text" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginLeft="5dp"
+            android:layout_marginRight="5dp"
+            android:background="@android:color/darker_gray" />
+    </LinearLayout>
+</layout>

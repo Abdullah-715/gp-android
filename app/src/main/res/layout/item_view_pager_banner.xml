@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="com.gp.customer.model.Image" />
+
+        <import type="java.util.List" />
+
+        <variable
+            name="data"
+            type="Image" />
+
+        <variable
+            name="position"
+            type="int" />
+
+        <import type="com.gp.customer.model.ViewProductSimpleModel" />
+
+        <variable
+            name="products"
+            type="ViewProductSimpleModel" />
+
+        <import type="com.gp.customer.handler.ViewSimpleProductBannerHandler" />
+
+        <variable
+            name="handler"
+            type="com.gp.customer.handler.ViewSimpleProductBannerHandler" />
+
+        <variable
+            name="bannerImages"
+            type="List&lt;Image&gt;" />
+
+    </data>
+
+    <FrameLayout
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/image"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:onClick="@{(v) -> handler.onClickBanner(v, products.product, bannerImages, data.main, position)}"
+                android:scaleType="fitXY"
+                app:imageUrl="@{data.main}"
+                app:placeholder="@{@drawable/placeholder}" />
+
+        </RelativeLayout>
+
+    </FrameLayout>
+</layout>

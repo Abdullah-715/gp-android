@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <!--<variable-->
+        <!--name="page"-->
+        <!--type="com.webkul.prestashop_app.constants.BundleConstants.EmptyLayoutType" />-->
+
+        <!--<variable-->
+        <!--name="visibility"-->
+        <!--type="boolean" />-->
+    </data>
+
+
+    <LinearLayout
+        android:id="@+id/emptyContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="@dimen/activity_horizontal_margin">
+        <!--android:visibility="@{visibility ? View.VISIBLE : View.GONE}">-->
+
+        <ImageView
+            android:layout_width="@dimen/empty_layout_height"
+            android:layout_height="@dimen/empty_layout_height"
+            android:layout_gravity="center"
+            app:srcCompat="@drawable/ic_vector_empty_product"
+            tools:ignore="ContentDescription"
+            tools:src="@drawable/ic_vector_empty_product" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/no_product_found"
+            android:textColor="@color/grey_700"
+            android:textSize="@dimen/text_size_large"
+            android:textStyle="bold|italic"
+            android:visibility="gone"
+            tools:text="empty" />
+
+    </LinearLayout>
+
+</layout>

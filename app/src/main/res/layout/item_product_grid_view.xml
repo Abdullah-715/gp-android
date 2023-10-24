@@ -1,0 +1,361 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="products"
+            type="com.gp.customer.model.category.Product" />
+
+        <variable
+            name="comment"
+            type="com.gp.customer.model.category.Comments" />
+
+        <variable
+            name="sizeDevider"
+            type="double" />
+
+        <variable
+            name="context"
+            type="com.gp.customer.activity.CategoryActivity" />
+
+        <variable
+            name="handler"
+            type="com.gp.customer.handler.category.CategoryActivityClickHandler" />
+    </data>
+
+    <LinearLayout
+        android:id="@+id/grid_home_ll"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="5dp"
+        android:background="@color/white_background_color"
+        android:padding="1dp">
+
+        <RelativeLayout
+            android:id="@+id/relative"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:onClick="@{(v) -> handler.onClickCategoryProductImage(v, products.productId, products.product)}"
+            android:visibility="visible">
+
+            <RelativeLayout
+                android:id="@+id/productImageLayout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/productImage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/image"
+                    android:onClick="@{(v) -> handler.onClickCategoryProductImage(v, products.productId, products.product)}"
+                    android:transitionName="profile"
+
+                    app:context="@{context}"
+                    app:imageUrl="@{products.images.get(0)}"
+                    app:placeholder="@{@drawable/placeholder}"
+                    app:sizeDevider="@{2.5}" />
+
+                <ImageView
+                    android:id="@+id/wishlist"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_alignBaseline="@id/productImage"
+                    android:layout_alignParentEnd="true"
+                    android:layout_margin="5dp"
+                    android:onClick="@{(v) -> handler.onClickWishList(v, products.productId, products.product)}"
+                    app:srcCompat="@drawable/ic_wishlist" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignBaseline="@id/productImage"
+                    android:layout_marginBottom="5dp"
+                    android:background="@drawable/discount_shape"
+                    android:gravity="center"
+                    android:padding="2dp"
+                    android:singleLine="true"
+                    android:text="@{products.discount}"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/badge_text_size_low"
+                    android:visibility="@{products.listPrice > products.price || products.isDiscount ? View.VISIBLE :View.GONE}" />
+            </RelativeLayout>
+
+            <LinearLayout
+                android:id="@+id/productInfoLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/productImageLayout"
+                android:layout_centerHorizontal="true"
+                android:layout_centerVertical="true"
+                android:layout_marginTop="5dp"
+                android:gravity="center"
+                android:onClick="@{(v) -> handler.onClickCategoryProductImage(v, products.productId, products.product)}"
+                android:orientation="horizontal"
+                android:padding="5dp">
+
+                <LinearLayout
+                    android:id="@+id/productInfoLayoutInner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/productImageLayout"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/productName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:gravity="start"
+                        android:maxLines="1"
+                        android:text="@{products.product}"
+                        android:textSize="@dimen/text_size_medium" />
+
+                    <LinearLayout
+                        android:id="@+id/productInfoLayoutPrice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="start"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginBottom="5dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/newPrice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="5dp"
+                            android:text="@{products.price == 0d ? @string/contact_for_price : products.formatprice}"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/text_size_medium"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/price"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@{products.formatlistPrice}"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_small"
+                            android:visibility="@{products.listPrice == 0 ? View.GONE : View.VISIBLE}" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </LinearLayout>
+        </RelativeLayout>
+
+    </LinearLayout>
+</layout><!--        <LinearLayout-->
+    <!--            android:id="@+id/productInfoLayout"-->
+    <!--            android:layout_width="match_parent"-->
+    <!--            android:layout_height="wrap_content"-->
+    <!--            android:layout_below="@id/productImageLayout"-->
+    <!--            android:layout_marginTop="5dp"-->
+    <!--            android:gravity="bottom"-->
+    <!--            android:orientation="horizontal"-->
+    <!--            android:paddingLeft="5dp"-->
+    <!--            android:paddingRight="5dp">-->
+
+    <!--            <LinearLayout-->
+    <!--                android:id="@+id/productInfoLayoutInner"-->
+    <!--                android:layout_width="match_parent"-->
+    <!--                android:layout_height="wrap_content"-->
+    <!--                android:layout_gravity="center_horizontal"-->
+    <!--                android:gravity="center"-->
+    <!--                android:orientation="vertical">-->
+
+    <!--                <TextView-->
+    <!--                    android:id="@+id/productName"-->
+    <!--                    android:layout_width="match_parent"-->
+    <!--                    android:layout_height="wrap_content"-->
+    <!--                    android:ellipsize="end"-->
+    <!--                    android:gravity="start"-->
+    <!--                    android:maxLines="1"-->
+    <!--                    android:minLines="1"-->
+    <!--                    android:onClick="@{(v) -> handler.onClickCategoryProductImage(v, products.productId, products.product)}"-->
+    <!--                    android:singleLine="false"-->
+    <!--                    android:text="@{products.product}"-->
+    <!--                    android:textAppearance="@style/TextAppearance.AppCompat.Small" />-->
+
+    <!--                        <TextView-->
+    <!--                            android:id="@+id/product_code"-->
+    <!--                            android:layout_width="wrap_content"-->
+    <!--                            android:layout_height="wrap_content"-->
+    <!--                            android:text="@{products.productCode}"-->
+    <!--                            android:textSize="12.0sp" />-->
+
+    <!--<TextView
+            android:id="@+id/price_in_points"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="5dp"
+            android:text=""
+            android:textSize="12.0sp" />-->
+
+    <!--  <TextView
+              android:id="@+id/sellerStringTV"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:textStyle="italic"
+              android:visibility="gone" />-->
+
+    <!--                        <RatingBar-->
+    <!--                            android:id="@+id/ratingBar"-->
+    <!--                            style="?android:attr/ratingBarStyleSmall"-->
+    <!--                            android:layout_width="wrap_content"-->
+    <!--                            android:layout_height="wrap_content"-->
+    <!--                            android:max="5"-->
+    <!--                            android:numStars="5"-->
+    <!--                            android:stepSize="0.5"-->
+    <!--                            app:rating="@{comment.avgRating}" />-->
+
+    <!--                <LinearLayout-->
+    <!--                    android:layout_width="match_parent"-->
+    <!--                    android:layout_height="match_parent"-->
+    <!--                    android:gravity="start"-->
+    <!--                    android:orientation="horizontal">-->
+
+    <!--                    <TextView-->
+    <!--                        android:id="@+id/newPrice"-->
+    <!--                        android:layout_width="wrap_content"-->
+    <!--                        android:layout_height="wrap_content"-->
+    <!--                        android:text="@{products.listPrice > products.price || products.isDiscount ? (products.isDiscount ? products.formattedOldPrice : products.formatlistPrice ): products.price == 0d ? @string/contact_for_price : products.formatprice}"-->
+    <!--                        android:textColor="@color/black"-->
+    <!--                        android:textStyle="bold" />-->
+
+    <!--                    <TextView-->
+    <!--                        android:id="@+id/price"-->
+    <!--                        android:layout_width="wrap_content"-->
+    <!--                        android:layout_height="wrap_content"-->
+    <!--                        android:layout_marginEnd="10dp"-->
+    <!--                        android:text="@{products.formatprice}"-->
+    <!--                        android:textColor="@color/gray"-->
+    <!--                        android:visibility="@{products.listPrice != 0   || products.isDiscount ? View.VISIBLE : View.GONE}" />-->
+
+    <!--android:text="@{products.listPrice > products.price ? products.formatlistPrice : products.formatprice}"-->
+
+    <!--                </LinearLayout>-->
+
+    <!--                        <TextView-->
+    <!--                            android:id="@+id/addToCart"-->
+    <!--                            android:layout_width="wrap_content"-->
+    <!--                            android:layout_height="40dp"-->
+    <!--                            android:layout_margin="@dimen/half_padding"-->
+    <!--                            android:layout_marginEnd="6dp"-->
+    <!--                            android:background="@drawable/rect_shape2"-->
+    <!--                            android:contentDescription="@string/image"-->
+    <!--                            android:gravity="center"-->
+    <!--                            android:onClick="@{(v) -> handler.onClickAddtocart(v, products.productId, products.product)}"-->
+    <!--                            android:paddingEnd="10dp"-->
+    <!--                            android:paddingStart="10dp"-->
+    <!--                            android:text="@string/add_to_cart"-->
+    <!--                            android:visibility="@{!products.showOption ? View.VISIBLE : View.GONE}"-->
+    <!--                            android:textColor="@color/accent_color" />-->
+
+    <!--android:visibility="@{(products.addToCart == false &amp;&amp; (products.listPrice > products.price || products.isDiscount ? (products.isDiscount ? products.formattedOldPrice : products.formatlistPrice ): products.price == 0d) ) ? View.GONE : View.VISIBLE}"-->
+
+    <!--                        <TextView-->
+    <!--                            android:id="@+id/viewProduct"-->
+    <!--                            android:layout_width="wrap_content"-->
+    <!--                            android:layout_height="40dp"-->
+    <!--                            android:layout_margin="@dimen/half_padding"-->
+    <!--                            android:layout_marginEnd="6dp"-->
+    <!--                            android:background="@drawable/rect_shape2"-->
+    <!--                            android:contentDescription="@string/image"-->
+    <!--                            android:gravity="center"-->
+    <!--                            android:onClick="@{(v) -> handler.onClickCategoryProductImage(v, products.productId, products.product)}"-->
+    <!--                            android:paddingEnd="10dp"-->
+    <!--                            android:paddingStart="10dp"-->
+    <!--                            android:text="@string/view_option"-->
+    <!--                            android:visibility="@{products.showOption ? View.VISIBLE : View.GONE}"-->
+    <!--                            android:textColor="@color/accent_color" />-->
+    <!--            </LinearLayout>-->
+
+    <!--        </LinearLayout>-->
+
+    <!--                <com.dwaae.smartapp.view.SquaredFrameLayout-->
+    <!--                    android:id="@+id/vImageRoot"-->
+    <!--                    android:layout_width="match_parent"-->
+    <!--                    android:layout_height="match_parent">-->
+
+    <!--                    <RelativeLayout-->
+    <!--                        android:id="@+id/productImageLayout"-->
+    <!--                        android:layout_width="wrap_content"-->
+    <!--                        android:layout_height="wrap_content"-->
+    <!--                        android:layout_centerHorizontal="true"-->
+    <!--                        android:layout_gravity="center">-->
+
+    <!--                        <ImageView-->
+    <!--                            android:id="@+id/productImage"-->
+    <!--                            android:layout_width="wrap_content"-->
+    <!--                            android:layout_height="wrap_content"-->
+    <!--                            android:layout_centerInParent="true"-->
+    <!--                            android:contentDescription="@string/image"-->
+    <!--                            android:gravity="center"-->
+    <!--                            android:onClick="@{(v) -> handler.onClickCategoryProductImage(v, products.productId, products.product)}"-->
+    <!--                            app:context="@{context}"-->
+    <!--                            app:imageUrl="@{products.images.get(0)}"-->
+    <!--                            app:placeholder="@{@drawable/placeholder}"-->
+    <!--                            app:sizeDevider="@{sizeDevider}" />-->
+
+    <!--                        <View-->
+    <!--                            android:id="@+id/vBgLike"-->
+    <!--                            android:layout_width="match_parent"-->
+    <!--                            android:layout_height="match_parent"-->
+    <!--                            android:background="@drawable/bg_like_circle_background"-->
+    <!--                            android:visibility="gone" />-->
+
+    <!--                        <ImageView-->
+    <!--                            android:id="@+id/ivLike"-->
+    <!--                            android:layout_width="match_parent"-->
+    <!--                            android:layout_height="match_parent"-->
+    <!--                            android:scaleType="center"-->
+    <!--                            android:src="@drawable/ic_heart_outline_white"-->
+    <!--                            android:visibility="gone" />-->
+
+    <!--                        <TextView-->
+    <!--                            android:layout_width="wrap_content"-->
+    <!--                            android:layout_height="wrap_content"-->
+    <!--                            android:layout_marginBottom="5dp"-->
+    <!--                            android:background="@android:color/holo_green_light"-->
+    <!--                            android:gravity="center"-->
+    <!--                            android:padding="2dp"-->
+    <!--                            android:singleLine="true"-->
+    <!--                            android:text="@{products.discount}"-->
+    <!--                            android:textColor="#FFFFFF"-->
+    <!--                            android:textSize="@dimen/badge_text_size_low"-->
+    <!--                            android:visibility="@{products.listPrice == 0 &amp;&amp; !products.isDiscount ? View.GONE :View.VISIBLE}" />-->
+    <!--                    </RelativeLayout>-->
+
+    <!--                    <RelativeLayout-->
+    <!--                        android:layout_width="wrap_content"-->
+    <!--                        android:layout_height="wrap_content"-->
+    <!--                        android:layout_alignParentTop="true"-->
+    <!--                        android:layout_alignParentEnd="true"-->
+    <!--                        android:layout_gravity="end"-->
+    <!--                        android:layout_margin="5dp">-->
+
+    <!--                        <ImageView-->
+    <!--                            android:id="@+id/wishlist"-->
+    <!--                            android:layout_width="45dp"-->
+    <!--                            android:layout_height="45dp"-->
+    <!--                            android:onClick="@{(v) -> handler.onClickWishList(v, products.productId, products.product)}"-->
+    <!--                            app:srcCompat="@drawable/ic_vector_wishlist_selected" />-->
+
+    <!--                        <com.airbnb.lottie.LottieAnimationView-->
+    <!--                            android:id="@+id/wishlist_animation"-->
+    <!--                            android:layout_width="wrap_content"-->
+    <!--                            android:layout_height="wrap_content"-->
+    <!--                            android:layout_centerInParent="true"-->
+    <!--                            android:visibility="gone"-->
+    <!--                            app:lottie_fileName="wishlist.json" />-->
+    <!--                    </RelativeLayout>-->
+    <!--                </com.dwaae.smartapp.view.SquaredFrameLayout>-->
+    <!--</layout>-->

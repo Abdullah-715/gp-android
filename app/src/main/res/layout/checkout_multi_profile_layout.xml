@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="android.graphics.Color" />
+
+        <variable
+            name="profileId"
+            type="String" />
+
+        <variable
+            name="profileName"
+            type="String" />
+
+        <variable
+            name="profileType"
+            type="String" />
+
+        <variable
+            name="activeProfile"
+            type="boolean" />
+
+        <variable
+            name="handler"
+            type="com.gp.customer.handler.checkout.CheckoutHandler" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="5dp"
+        android:background="@{activeProfile ?@drawable/rect_shape2_background : @drawable/rect_shape2}"
+        android:orientation="horizontal"
+        android:padding="5dp">
+
+        <TextView
+            android:id="@+id/profileNameTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:onClick="@{(v)-> handler.onClickSelectProfile(profileId)}"
+            android:text="@{profileName}"
+            android:textColor="@{activeProfile ? Color.parseColor(&quot;#ffffff&quot;) : Color.parseColor(&quot;#26c6da&quot;)}"
+            android:textStyle="bold" />
+
+        <!--<ImageView-->
+        <!--android:layout_width="32dp"-->
+        <!--android:layout_height="32dp"-->
+        <!--android:visibility="@{profileType.equalsIgnoreCase(&quot;S&quot;)? View.VISIBLE :View.GONE}"-->
+        <!--android:onClick="@{(v)-> handler.onClickDeleteProfile(profileId)}"-->
+        <!--app:srcCompat="@drawable/ic_vector_close_bg"/>-->
+
+    </LinearLayout>
+</layout>

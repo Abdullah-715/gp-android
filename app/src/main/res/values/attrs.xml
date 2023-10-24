@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <attr name="proid" format="string"></attr>
+
+    <declare-styleable name="CustomTextView">
+        <attr name="proid" />
+    </declare-styleable>
+    <declare-styleable name="ButtonBarContainerTheme">
+        <attr name="metaButtonBarStyle" format="reference" />
+        <attr name="metaButtonBarButtonStyle" format="reference" />
+    </declare-styleable>
+
+
+    <!--    developing new theme -->
+    <!-- 	<attr name="pageMargin" format="dimension" /> -->
+    <!-- 	<attr name="appColor" format="color" /> -->
+    <!-- 	<attr name="elvDrawerHeaderColor" format="color" /> -->
+    <!-- 	<attr name="newPriceTextColor" format="color" /> -->
+    <!-- 	<attr name="dashboardActions" format="color" /> -->
+</resources>

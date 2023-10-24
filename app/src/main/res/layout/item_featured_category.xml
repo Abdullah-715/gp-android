@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="url"
+            type="java.lang.String" />
+
+        <variable
+            name="id"
+            type="java.lang.String" />
+
+        <variable
+            name="position"
+            type="java.lang.Integer" />
+
+        <variable
+            name="name"
+            type="java.lang.String" />
+
+        <variable
+            name="clickHandler"
+            type="com.gp.customer.handler.main.HomePageClickHandler" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="60dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="5dp"
+        android:onClick="@{(v)-> clickHandler.onClickShopByCategoryProducts(v, name, id, position)}"
+        android:orientation="vertical">
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/category_image"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            app:imageUrl="@{url}" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/circle_bg_1stroke"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone"></LinearLayout>
+
+        <TextView
+            android:id="@+id/category_Label"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:ellipsize="end"
+            android:ems="5"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="2"
+            android:paddingTop="5dp"
+            android:text="@{name}"
+            android:textAlignment="center"
+            android:textColor="@color/black"
+            android:textSize="8sp"
+            tools:text="Text Category " />
+    </LinearLayout>
+</layout>

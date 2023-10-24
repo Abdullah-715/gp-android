@@ -1,0 +1,155 @@
+<layout>
+
+    <data>
+
+        <import
+            alias="View"
+            type="android.view.View" />
+
+        <variable
+            name="addressModel"
+            type="com.gp.customer.model.dashboard.EditAddressModel" />
+
+        <variable
+            name="isGetResponse"
+            type="boolean" />
+
+        <variable
+            name="handler"
+            type="com.gp.customer.handler.dashboard.DashbordHandler" />
+    </data>
+
+    <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp"
+        tools:context="com.gp.customer.fragments.MyAddressFrag">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="@{isGetResponse ? View.VISIBLE :View.GONE}">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/billing_address"
+                    android:textColor="@color/primary_text_color"
+                    android:textSize="@dimen/text_size_large" />
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="4dp"
+                    app:cardUseCompatPadding="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/padding">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="3"
+                            android:text="@{addressModel.billingAddress}"
+                            android:textSize="@dimen/text_size_small"
+                            tools:text="Billing Address" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom"
+                            android:layout_weight="1"
+                            android:background="@drawable/rect_shape2"
+                            android:gravity="bottom|center"
+                            android:onClick="@{(v)-> handler.onClickBillingAddressEdit(v, addressModel)}"
+                            android:padding="5dp"
+                            android:text="@string/edit"
+                            android:textColor="@color/accent_color"
+                            android:textSize="@dimen/myorder_heading_size" />
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/shipping_address"
+                    android:textColor="@color/primary_text_color"
+                    android:textSize="@dimen/text_size_large" />
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="4dp"
+                    app:cardUseCompatPadding="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/padding">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="3"
+                            android:text="@{addressModel.shippingAddress}"
+                            android:textSize="@dimen/text_size_small"
+                            tools:text="Shipping Address" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom"
+                            android:layout_weight="1"
+                            android:background="@drawable/rect_shape2"
+                            android:gravity="bottom|center"
+                            android:onClick="@{(v)-> handler.onClickShippingAddressEdit(v, addressModel)}"
+                            android:padding="5dp"
+                            android:text="@string/edit"
+                            android:textColor="@color/accent_color"
+                            android:textSize="@dimen/myorder_heading_size" />
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
+                    android:background="@drawable/rect_shape"
+                    android:drawableEnd="@drawable/ic_vector_right_next_wrapper"
+                    android:gravity="start|center_vertical"
+                    android:padding="15dp"
+                    android:text="@string/billing_address"
+                    android:textColor="@color/accent_color"
+                    android:textSize="@dimen/myorder_heading_size"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <ProgressBar
+            android:id="@+id/main_progress_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:visibility="@{!isGetResponse ? View.VISIBLE :View.GONE}" />
+    </FrameLayout>
+</layout>

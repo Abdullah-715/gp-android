@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="30dp"
+    android:height="30dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+
+    <path
+        android:fillColor="@color/accent_color"
+        android:pathData="M95.5,86.3h-45c-1.3,0-2.4-1.1-2.4-2.4L36.9,27c-0.3-1.7-1.8-2.9-3.5-2.9h-0.8h-2.3H19
+c-1.6,0-3,1.3-3,3c0,1.6,1.3,3,3,3h12.5l10.7,56.2c0,3.3,2.7,5.9,5.9,5.9h47.3c1.6,0,3-1.3,3-3S97.2,86.3,95.5,86.3z" />
+    <path
+        android:fillColor="@color/accent_color"
+        android:pathData="M98.8,81H44.4l-7.1-39.2h71.1c2.1,0,3.8,1.9,3.5,4l-9.7,32.1C102.1,79.7,100.6,81,98.8,81z" />
+    <path
+        android:fillColor="@color/accent_color"
+        android:pathData="M 57.9 90.4 C 61.6003078239 90.4 64.6 93.3996921761 64.6 97.1 C 64.6 100.800307824 61.6003078239 103.8 57.9 103.8 C 54.1996921761 103.8 51.2 100.800307824 51.2 97.1 C 51.2 93.3996921761 54.1996921761 90.4 57.9 90.4 Z" />
+    <path
+        android:fillColor="@color/accent_color"
+        android:pathData="M 85.9 90.4 C 89.6003078239 90.4 92.6 93.3996921761 92.6 97.1 C 92.6 100.800307824 89.6003078239 103.8 85.9 103.8 C 82.1996921761 103.8 79.2 100.800307824 79.2 97.1 C 79.2 93.3996921761 82.1996921761 90.4 85.9 90.4 Z" />
+</vector>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+
+    <data>
+
+        <variable
+            name="requestModel"
+            type="com.gp.customer.model.requestmodel.OrderCommunicationMSGRequest" />
+
+        <variable
+            name="handler"
+            type="com.gp.customer.handler.order.OrderCommunicationHandler" />
+
+    </data>
+
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#11A8A5A5"
+        android:orientation="vertical"
+        android:padding="15dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="30dp"
+            android:text="@string/send_message_to_admin"
+            android:textSize="@dimen/text_size_large" />
+
+        <TextView
+            android:id="@+id/name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="5dp"
+            android:text="@string/your_name"
+            android:textSize="@dimen/text_size_small"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/name_ET"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/input_field_light_order"
+            android:hint="@string/enter_your_name"
+            android:padding="5dp"
+            android:singleLine="true"
+            android:text="@={requestModel.name}" />
+
+        <TextView
+            android:id="@+id/msg"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="5dp"
+            android:text="@string/your_msg"
+            android:textSize="@dimen/text_size_small"
+            android:textStyle="bold"
+            tools:ignore="HardcodedText" />
+
+        <EditText
+            android:id="@+id/msg_ET"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/input_field_light_order"
+            android:hint="@string/write_your_message"
+            android:padding="5dp"
+            android:singleLine="true"
+            android:text="@={requestModel.message}" />
+
+        <LinearLayout
+            android:id="@+id/registerGDPR_Layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:orientation="horizontal">
+
+            <CheckBox
+                android:id="@+id/checkbox"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:checked="@={requestModel.gdprAggrement}"
+                android:text="@string/i_agree_to_have_my_personal_data_processed_as_follows"
+                tools:text="GDPR setting" />
+            <!--<TextView-->
+            <!--android:id="@+id/text"-->
+            <!--android:layout_width="wrap_content"-->
+            <!--android:layout_height="match_parent"-->
+            <!--android:maxLines="2"-->
+            <!--/>-->
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/send"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginLeft="20dp"
+            android:layout_marginRight="20dp"
+            android:background="@drawable/mybutton"
+            android:gravity="center"
+            android:onClick="@{(v)-> handler.sendDialogMSG(v)}"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="@string/submit"
+            android:textColor="#FFFFFF" />
+
+    </LinearLayout>
+</layout>

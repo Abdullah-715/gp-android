@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+        <variable
+            name="handler"
+            type="com.gp.customer.handler.cart.BottomSheetCartProceedToCheckoutHandler" />
+
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/white"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/background_color"
+            android:gravity="center"
+            android:padding="@dimen/activity_horizontal_margin"
+            android:text="@string/checkout_as"
+            android:textAllCaps="true"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/activity_horizontal_margin">
+
+            <Button
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_generic"
+                android:layout_marginBottom="@dimen/spacing_generic"
+                android:background="@drawable/rounded_shape"
+                android:gravity="center"
+                android:onClick="@{(v)->handler.onClickLoginBtn(v)}"
+                android:padding="@dimen/spacing_generic"
+                android:text="@string/cart_bottom_sheet_btn_login"
+                android:textAllCaps="true"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:textColor="@color/textcolor_white" />
+
+            <Button
+                android:id="@+id/checkout_as_guest_btn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_generic"
+                android:layout_marginBottom="@dimen/spacing_generic"
+                android:background="@drawable/shape_white_fill_border_accentcolor_1dp"
+                android:onClick="@{(v)->handler.onClickCheckoutAsGuestBtn(v)}"
+                android:padding="@dimen/spacing_generic"
+                android:text="@string/cart_bottom_sheet_btn_checkout_as_guest"
+                android:textAllCaps="true"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:textColor="?attr/colorAccent"
+                android:visibility="gone" />
+
+            <Button
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_generic"
+                android:layout_marginBottom="@dimen/spacing_generic"
+                android:background="@drawable/shape_white_fill_border_accentcolor_1dp"
+                android:onClick="@{(v)->handler.onClickRegisterAndCheckoutBtn(v)}"
+                android:padding="@dimen/spacing_generic"
+                android:text="@string/cart_bottom_sheet_btn_register_and_checkout"
+                android:textAllCaps="true"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:textColor="?attr/colorAccent" />
+
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</layout>

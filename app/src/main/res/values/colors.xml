@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+    <color name="colorPrimary">#323392</color>
+    <color name="colorPrimaryDark">#2b2d99</color>
+    <color name="colorPrimaryVeryDark">#242696</color>
+    <color name="colorAccent">@color/colorPrimary</color>
+    <color name="colorPrimaryTransparent">#a2323392</color>
+
+    <color name="app_green">#47a22d</color>
+    <color name="app_text_gray">#868789</color>
+    <color name="app_hint_light_gray">#9C9E9F</color>
+    <!--<color name="app_product_price">#188ffb</color>-->
+    <color name="app_product_price">#0bcdd2</color>
+    <color name="app_new_dark_gray">#818181</color>
+    <color name="gray_dark">#636363</color>
+    <color name="bg_cart_activity">#E9EEF2</color>
+
+    //common colors
+    <color name="hint_color">#939597</color>
+
+    <color name="heading_color">#323392</color>
+    <color name="toolbar_title_color">#FFFFFF</color>
+    <color name="grey_700">#616161</color> <!--same for closed order status color-->
+    <color name="grey_600">#757575</color>
+    <color name="grey_400">#BDBDBD</color>
+    <color name="grey_300">#E0E0E0</color>
+    <color name="grey_200">#EEEEEE</color>
+    <color name="fontcolor_email">#ED3833</color>
+    <color name="login_background">#FFFFFF</color>
+    <color name="secondary_text_color">#ED3833</color>
+    <color name="borderColor">#ececec</color>
+    <color name="menu_icon_color">#FAFAFA</color>
+
+    <color name="image_border_center">#9B9B9B</color>
+    <color name="black_overlay">#66000000</color>
+    <!--<color name="dark_primary_color_blue">#1b2631</color>-->
+    <color name="gray">#626262</color>
+    <color name="light_gray">#9B9B9B</color>
+    <color name="dark_blue">#344968</color>
+    <!--<color name="green_font_color">#00BD9C</color>-->
+    <color name="green_font_color">#3C36C0</color>
+    <!--<color name="green_font_color">#81C882</color>-->
+    <color name="new_address_header">#ED3833</color>
+    <color name="new_blue">#3C66C4</color>
+    <color name="new_green">#45D115</color>
+    <color name="new_yellow">#F1CC15</color>
+
+    <color name="new_text_blue">#3C36C0</color>
+    <color name="line_color">#D7D7D7</color>
+    <color name="primary_text_color">#323392</color>
+    <color name="background_color">#EAF0F4</color>
+    <color name="white_background_color">#FbFbFb</color>
+    <color name="tab_layout_background">#ED3833</color>
+    <color name="color_highlight">#E74C4A</color>
+    <color name="color_light_red">#E74C4A</color>
+    <drawable name="focused">#3C36C0</drawable>
+    <drawable name="selected">#3C36C0</drawable>
+    <color name="textcolor_white">#FFFFFF</color>
+    <color name="white_background">#FFFFFF</color>
+    <color name="link_color">#ED3833</color>
+    <color name="wishlist_red">#EF3E42</color>
+    <color name="black">#000000</color>
+    <color name="primary_color_light">@color/colorPrimary</color>
+    <color name="primary_color">#323392</color>
+    <color name="dark_primary_color">#242696</color>
+    <color name="accent_color">@color/colorPrimary</color>
+    <color name="search_field_bg">#fffefefe</color>
+</resources>

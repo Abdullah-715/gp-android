@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/text"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:text="Order Placed"
+        android:textSize="20sp" />
+
+    <View
+        android:layout_width="fill_parent"
+        android:layout_height="1dp"
+        android:background="@color/line_color"></View>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="10dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingBottom="5dp"
+            android:text="@string/congratulations_your_order_has_been_successfully_placed" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="10dp">
+
+
+            <Button
+                android:id="@+id/viewOrder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="5.0dip"
+                android:layout_weight="1"
+                android:background="@drawable/mybutton"
+                android:clickable="true"
+                android:gravity="center"
+                android:maxLines="2"
+                android:minLines="2"
+                android:singleLine="false"
+                android:text="@string/view_order"
+                android:textColor="@android:color/white"
+                android:textSize="14.0sp" />
+
+            <Button
+                android:id="@+id/continueShopping"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="5.0dip"
+                android:layout_weight="1"
+                android:background="@drawable/mybutton"
+                android:clickable="true"
+                android:gravity="center"
+                android:maxLines="2"
+                android:minLines="2"
+                android:singleLine="false"
+                android:text="@string/continue_shopping_btn"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/text_size_small" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

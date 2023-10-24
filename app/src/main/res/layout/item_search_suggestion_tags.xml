@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="data"
+            type="com.gp.customer.model.SearchData" />
+
+        <variable
+            name="handler"
+            type="com.gp.customer.handler.viewproduct.SearchSuggestionTagHandler" />
+    </data>
+
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:onClick="@{()->handler.onTagSelected()}"
+        android:orientation="horizontal">
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/ic_vector_menu_search_gray"
+            android:drawablePadding="@dimen/spacing_generic"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:maxLines="2"
+            android:minLines="2"
+            android:padding="16dp"
+            android:text="@{data.product}"
+            tools:text="marketplace" />
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+</layout>

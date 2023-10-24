@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="30dp"
+    android:height="30dp"
+    android:autoMirrored="true"
+    android:viewportWidth="30"
+    android:viewportHeight="30">
+    <path
+        android:fillColor="@color/wishlist_red"
+        android:pathData="M27.5117,2.7577C24.2523,-0.9192 18.9602,-0.9192 15.7009,2.7577L15,3.5516L14.3341,2.7995C11.0747,-0.8774 5.7826,-0.8774 2.5233,2.7995C0.9112,4.5961 0,6.9777 0,9.5682C0,12.117 0.8762,14.5403 2.4883,16.3371L14.264,29.6657C14.4743,29.8746 14.7197,30 15,30C15.2804,30 15.5257,29.8747 15.736,29.6657L27.5117,16.3371C29.1238,14.5404 30,12.117 30,9.5682C30,6.9777 29.0888,4.5961 27.5117,2.7577Z" />
+</vector>

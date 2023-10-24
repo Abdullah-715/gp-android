@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="data"
+            type="com.gp.customer.model.main.Category" />
+
+        <variable
+            name="myHandler"
+            type="com.gp.customer.handler.subcategory.SubCategoryHandler" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/item_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layoutDirection="locale"
+            android:orientation="horizontal"
+            android:padding="@dimen/padding_plus"
+            android:paddingStart="@dimen/padding_plus"
+            android:paddingTop="4dp"
+            android:paddingEnd="@dimen/padding_plus"
+            android:paddingBottom="4dp"
+            android:textDirection="locale"
+            android:visibility="gone">
+
+            <!--        <de.hdodenhof.circleimageview.CircleImageView-->
+            <!--            android:id="@+id/imageView"-->
+            <!--            android:layout_width="0dp"-->
+            <!--            android:layout_height="35dp"-->
+            <!--            android:layout_gravity="center_vertical"-->
+            <!--            android:clickable="false"-->
+            <!--            android:elevation="1dp"-->
+            <!--            android:onClick="@{()->myHandler.onClickCategory()}"-->
+            <!--            android:paddingStart="10dp"-->
+            <!--            android:paddingLeft="10dp"-->
+            <!--            android:visibility="gone"-->
+            <!--            app:imageUrl="@{data.thumbnail}"-->
+            <!--            tools:background="@color/primary_color"-->
+            <!--            tools:targetApi="lollipop" />-->
+
+            <TextView
+                android:id="@+id/lblListHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:drawableEnd="@{(data.subcategories!=null &amp;&amp; data.subcategories.size()>0)?@drawable/ic_vector_side_arrow_wrapper:null}"
+                android:drawableRight="@{(data.subcategories!=null &amp;&amp; data.subcategories.size()>0)?@drawable/ic_vector_side_arrow_wrapper:null}"
+                android:gravity="center_vertical"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:textAppearance="@style/Base.TextAppearance.AppCompat.Small"
+                android:textDirection="locale"
+                tools:text="SubCategory" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            android:background="@android:color/darker_gray"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/parent_category_item_ll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/padding_plus"
+                android:paddingTop="4dp"
+                android:paddingEnd="@dimen/padding_plus"
+                android:paddingBottom="4dp"
+                android:visibility="gone">
+
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="5dp"
+                    android:drawableEnd="@{(data.subcategories!=null &amp;&amp; data.subcategories.size()>0)?@drawable/ic_vector_side_arrow_wrapper:null}"
+                    android:gravity="center_vertical|start"
+                    android:lines="1"
+                    android:maxLines="1"
+                    android:textAppearance="@style/Base.TextAppearance.AppCompat.Small"
+                    android:textColor="@color/gray"
+                    android:textDirection="anyRtl"
+                    android:visibility="gone"
+                    tools:ignore="RtlSymmetry"
+                    tools:targetApi="jelly_bean_mr1"
+                    tools:text="Some drawer text" />
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/dp_3"
+                android:background="@drawable/stroke_grey_square"
+                android:gravity="center"
+                android:onClick="@{()->myHandler.onClickCategory()}"
+                android:orientation="vertical"
+                android:padding="5dp">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/grid_home_ll"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="5dp"
+                    app:cardElevation="0dp">
+
+                    <ImageView
+                        android:id="@+id/nav_drawer_parent_image"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center_vertical"
+                        android:clickable="false"
+                        android:elevation="1dp"
+                        android:scaleType="centerCrop"
+                        app:imageUrl="@{data.images}"
+                        tools:src="@drawable/placeholder"
+                        tools:targetApi="lollipop" />
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:id="@+id/nav_drawer_parent_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:lines="1"
+                    android:maxLines="1"
+                    android:padding="@dimen/padding"
+                    android:text="@{data.category}"
+                    android:textAppearance="@style/Base.TextAppearance.AppCompat.Small"
+                    android:textColor="@color/black"
+                    android:textDirection="anyRtl"
+                    tools:ignore="RtlSymmetry"
+                    tools:targetApi="jelly_bean_mr1"
+                    tools:text="Some drawer text" />
+                <!--     -->
+
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+
+</layout>

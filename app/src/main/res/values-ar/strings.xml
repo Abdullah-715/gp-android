@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- These strings are changed on performing any change in application -->
+    <!-- String used to perform some kind of functionality -->
+    <string name="welcome_msg_smartapp">اهلا بك كزائر</string>
+    <string name="new_version_available">يتوفر إصدار أحدث من تطبيق جنرال برودكت، انقر فوق "موافق" للترقية الآن؟</string>
+    <string name="app_name">جنرال برودكت</string>
+    <string name="demo_username"></string>
+    <string name="demo_password"></string>
+    <!--    <string name="facebook_app_id"></string>-->
+    <!-- String shared by many packages -->
+
+    <!-- String keywords used in application -->
+    <string name="of_toast_for_no_of_item">" من "</string>
+    <string name="save1">حفظ</string>
+    <string name="home">الرئيسية</string>
+    <string name="user_options">خيارات المستخدم</string>
+
+    <!-- Response/Error text string to user -->
+    <string name="password_required">كلمة السر غير صحيحة!</string>
+    <string name="is_require_text">مطلوب!</string>
+    <string name="enter_valid_email">يرجى إدخال بريد إلكتروني صالح!</string>
+    <string name="please_wait">يرجى الانتظار…</string>
+    <string name="processing_request_response">الطلب قيد المعالجة</string>
+    <string name="intenet_unavailable">لا يوجد إتصال بالشبكة، يرجى المعاودة لاحقاً</string>
+
+    <!-- Strings related to layered Navigation pages Activity -->
+
+    <!-- Strings related to Checkout pages Activity -->
+    <string name="loading">جار التحميل…</string>
+    <string name="alert_sipping_method">حدد طريقة التوصيل</string>
+    <string name="alert_billing_method">حدد طريقة الدفع</string>
+    <string name="continue1">المتابعة</string>
+    <string name="alert_no_shipping_method_available">لا يمكن إتمام طلبك في الوقت الحالي نظرًا لعدم وجود طرق شحن متاحة له. يرجى إجراء التغييرات اللازمة في عنوان التوصيل الخاص بك.</string>
+    <string name="fname_is_required">أدخل الاسم الأول!</string>
+    <string name="lname_is_required">أدخل اسم العائلة!</string>
+    <string name="telephone_is_required">رقهم الهاتف مطلوب</string>
+    <string name="checkout">إتمام الشراء</string>
+    <string name="shipping_method">طريقة التوصيل</string>
+    <string name="shipping_option">خيارات التوصيل</string>
+    <string name="billing_option">خيارات الدفع</string>
+    <string name="billing_address">عنوان الدفع</string>
+    <string name="shipping_address">عنوان التوصيل</string>
+    <string name="subtotal">إجمالي المستحق</string>
+
+    <string name="place_order">تقديم الطلب</string>
+    <!-- Strings related to category pages Activity -->
+    <string name="items_found">ملخص الطلب</string>
+
+    <!-- Strings related to CartData Activity -->
+    <string name="tax">الضريبة</string>
+    <string name="total_amount">المبلغ الإجمالي</string>
+    <string name="code">الرمز: %s </string>
+    <string name="product_code">رقم المنتج</string>
+    <string name="apply_coupon_response">تفعيل كود الخصم</string>
+    <string name="are_you_sure">هل أنت متأكد؟</string>
+    <string name="yes_clear_it">نعم، إزالة العناصر من عربة التسوق</string>
+    <string name="continue_shopping_btn">استكمال التسوق</string>
+    <string name="update_cart">تحديث عربة التسوق</string>
+
+    <!-- Strings related to Addressbook Activity -->
+    <string name="edit">تحرير</string>
+
+    <!-- Strings related to AccountInfo Activity -->
+    <string name="accinfofirstnameTitle">الاسم الاول</string>
+    <string name="accinfolastnameTitle">اسم العائلة</string>
+    <string name="accinfoemailTitle">البريد الإلكتروني</string>
+    <string name="confirm_password">تأكيد كلمة المرور</string>
+    <string name="password_shud_match">يجب أن تتطابق كلمة المرور!</string>
+
+    <!-- String related to menu titles -->
+    <string name="logout_title">تسجيل الخروج</string>
+    <string name="login_title">تسجيل الدخول</string>
+
+    <!-- Strings related to  Home Page -->
+    <string name="featured_product_label">المنتجات المميزة</string>
+    <string name="press_back_to_exit">اضغط مرة أخرى للخروج</string>
+
+    <!-- String Related to navigation drawer -->
+
+    <!-- Strings related to Home Page -->
+
+    <string name="title_activity_main">النشاط الرئيسي</string>
+    <string name="title_activity_sub_category">الاقسام الفرعية</string>
+    <string name="action_settings">الإعدادات</string>
+    <string name="search_hint">البحث عن منتج</string>
+
+    <!-- Strings related to Login Activity -->
+    <string name="title_activity_login">تسجيل الدخول</string>
+    <string name="loginFormHeading">أنت مسجل بالفعل؟</string>
+    <string name="alert_password_length">يجب أن يحتوي الرقم السري على 6 احرف على الأقل وسيتم تجاهل المسافات السابقة او اللاحقة.</string>
+    <string name="submit">التسجيل</string>
+    <string name="message">الرسالة</string>
+    <string name="email">البريد الإلكتروني</string>
+    <string name="forget_password">نسيت كلمة المرور؟</string>
+
+    <!-- Strings related to CreateAccount Activity -->
+    <string name="signup_action_title">التسجيل</string>
+    <string name="signupFormHeading">إنشاء حساب</string>
+    <string name="signupFormPasswordTitle">كلمة المرور</string>
+    <string name="signupFormConfPasswordTitle">تأكيد كلمة المرور</string>
+
+    <!-- Strings related to Dashboard Activity -->
+    <string name="my_order_id">رمز الطلب # %s</string>
+    <string name="order_total">إجمالي الطلب : </string>
+    <string name="status">حالة الطلب: </string>
+    <string name="view_order">عرض الطلب</string>
+    <string name="shipping_cost">تكلفة التوصيل</string>
+    <string name="order_discount">الطلب بعد الخصم</string>
+
+    <!-- Strings related to My Orders Activity -->
+    <string name="myorder_action_title">طلباتي</string>
+    <string name="title_activity_myorder">طلباتي</string>
+    <string name="no_order_found">لم يتم العثور على أية طلبات</string>
+    <string name="deliver_on">تاريخ الطلب %s</string>
+    <string name="order_total_myorder">إجمالي الطلبات %s</string>
+
+
+    <!-- Strings related to My Wishlist Activity -->
+    <string name="mywishlist_action_title">قائمة المفضلة</string>
+    <string name="title_activity_my_wishlist">قائمة المفضلة</string>
+
+
+    <!-- Strings related to Category Activity -->
+    <string name="switcher">view switcher</string>
+    <string name="title_activity_category">الأقسام</string>
+    <string name="sort">ترتيب حسب</string>
+    <string name="filter">تصنيف حسب</string>
+
+    <!-- Strings related to My Downloadable Products Activity -->
+
+    <string name="download_started">بدأ التحميل</string>
+    <string name="title_activity_product">النشاطات</string>
+    <string name="drawer_open">فتح خيار التنقل</string>
+    <string name="drawer_close">إغلاق خيار التنقل</string>
+    <string name="image">الصورة</string>
+    <string name="Search">البحث</string>
+    <string name="action_cart">سلة التسوق</string>
+    <string name="action_bell">الاشعارات</string>
+    <string name="title_activity_Cart">سلة التسوق</string>
+    <string name="title_activity_Notification">الاشعارات</string>
+
+    <!-- Strings related to my wishlist activity -->
+    <string name="updating_wishlist">جاري تحديث قائمة المفضلة</string>
+    <string name="add_to_wishlist_ques">هل تريد بالتأكيد إزالة هذا المنتج من قائمة المفضلة؟</string>
+    <string name="price">السعر</string>
+    <string name="successful_delete_item">"تم إزالة المنتج بنجاح" </string>
+
+    <!-- Strings related to notification activity -->
+    <string name="no_notification_to_show">لا يوجد إشعارات لعرضها</string>
+    <string name="new_keyword">جديد</string>
+
+    <!-- Strings related to my product review activity -->
+    <string name="product_name">اسم المنتج: </string>
+    <string name="desciption">الوصف</string>
+    <string name="view_details">عرض التفاصيل</string>
+
+    <!-- AUTO GENERATED/OTHER STRINGS -->
+    <string name="telephone">الهاتف</string>
+    <string name="address">العنوان</string>
+    <string name="street_address">عنوان الشارع</string>
+    <string name="city">المدينة</string>
+    <string name="state">المنطقة</string>
+    <string name="country">الدولة</string>
+
+    <!-- order_placed_activity.xml -->
+
+    <!-- other_activity.xml -->
+    <string name="other_notification">إشعار آخر</string>
+    <!--view order Activity-->
+    <string name="payment_surcharge">رسوم الدفع</string>
+    <string name="promotions">الترويجات</string>
+
+    <!-- ProductDescExpListAdapter.java -->
+    <string name="total">المجموع :</string>
+    <string name="be_the_first_to_review_this_product">كن أول من يشاهد هذا المنتج</string>
+
+    <!-- String related to product list and grid adapter -->
+
+    <!-- ReviewActivity.java Search Result grid and list activities -->
+    <string name="price_">"  السعر: "</string>
+    <string name="your_rating">تقييمك</string>
+    <string name="your_comment">تعليقك</string>
+    <string name="cancel">إلغاء</string>
+    <string name="submit_r">إرسال</string>
+    <string name="write_your_own_review">شاركنا رأيك</string>
+    <string name="how_do_you_rate_this_product">كيف تقيم هذا المنتج</string>
+    <string name="let_us_know_your_thoughts">دعنا نعرف أفكارك</string>
+    <string name="summary_of_your_review">ملخص  تقييمك</string>
+    <string name="what_apos_s_your_nickname_">What&amp;apos;s your nickname?</string>
+    <string name="submit_review">إرسال</string>
+
+    <!-- search_terms.xml -->
+
+    <!-- Sorter.java -->
+    <string name="sort_by">ترتيب حسب</string>
+
+    <!--Filter Navigation Activity-->
+    <string name="apply_filter">تصنيف</string>
+    <string name="clear_filter">إلغاء التصنيف</string>
+
+    <!-- SubCategoty Page -->
+
+    <string name="view_all">عرض الكل</string>
+    <string name="payment_method">طريقة الدفع</string>
+
+    <!-- ViewMyOrderActivity.java -->
+
+    <!-- ViewProductBundle.java -->
+    <string name="including_tax">(متضمن الضريبة)</string>
+    <string name="_reviews_s_">" المراجعة(s)"</string>
+    <string name="none">لا يوجد شئ</string>
+    <string name="select_time">حدد الوقت</string>
+    <string name="field_">"الحقل "</string>
+    <string name="_is_not_complete_">"غير مكتمل"</string>
+    <string name="your_name">الاسم</string>
+    <string name="forgot_your_password_">نسيت الرقم السري!</string>
+
+    <!-- other string used in layouts, menus XML's -->
+    <string name="_required_fields">*الحقول المطلوبة</string>
+    <string name="quantity">الكمية</string>
+    <string name="please_enter_your_email_address_below_you_will_receive_a_link_to_reset_your_password_">إذا نسيت كلمة المرور، فأدخل عنوان بريدك الإلكتروني في الحقل وانقر فوق إعادة تعيين كلمة المرور.</string>
+    <string name="recive_email_text">ستتلقى كلمة مرور جديدة ورابطًا لتسجيل الدخول. ستتمكن من تغيير كلمة المرور لاحقًا.</string>
+    <string name="login_action_title">تسجيل الدخول</string>
+
+    <!-- strings relate to testing mellat working -->
+    <string name="register">التسجيل</string>
+    <string name="price_mark">$</string>
+
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="profile_details">تفاصيل الملف الشخصي</string>
+    <string name="password">كلمه السر</string>
+    <string name="yes">نعم</string>
+    <string name="no">لا</string>
+    <string name="same_shipping_text">هل عناوين التوصيل والدفع هي نفسها؟</string>
+    <string name="mailing_list">القوائم البريدية</string>
+    <string name="mailing_list_1">القائمة البريدية 1</string>
+    <string name="mailing_list_sub_text">الإشتراك في النشرة الأخبارية</string>
+    <string name="states">الدولة</string>
+    <string name="user_profile_info">معلومات حساب المستخدم</string>
+    <string name="product_info">معلومات المنتجات</string>
+    <string name="qty">الكمية</string>
+    <string name="subtotal_cs">المجموع الفرعي</string>
+    <string name="filter_heading">تصنيفات المنتجات</string>
+    <string name="list_price_text">قائمة الأسعار: </string>
+    <string name="old_price_text">السعر القديم: </string>
+    <string name="retry"><u>أعد المحاولة؟</u></string>
+    <string name="write_a_review">شاركنا رأيك</string>
+    <string name="products">المنتج</string>
+    <string name="order">الطلب #</string>
+    <string name="select_profile">اختر صفحة شخصية:</string>
+    <string name="create_new_profile">إنشاء صفحة شخصية</string>
+    <string name="profile_name">الاسم</string>
+    <string name="all_vendor">جميع البائعين</string>
+    <string name="no_des_available">لا يوجد وصف متاح</string>
+    <string name="logout_msg">تم تسجيل الخروج بنجاح</string>
+    <string name="login_msg">تم بتسجيل الدخول بنجاح</string>
+
+    <string name="update_alert_title">تحديث التنبيهات</string>
+    <string name="update">تحديث</string>
+    <string name="my_account">حسابي</string>
+    <string name="title_activity_all_reviews">جميع التقييمات</string>
+    <string name="all">الكل</string>
+    <string name="apply_promotion">الترقيات التطبيقية</string>
+    <string name="want_to_proceed">هل تريد المتابعة؟</string>
+    <string name="first_name">الاسم الاول</string>
+    <string name="last_name">اسم العائلة</string>
+    <string name="no_filter_option_available">لا يوجد خيارات تصنيف وفرز</string>
+    <string name="languages">اللغات</string>
+    <string name="currency">العملات</string>
+    <string name="myaddress">عنواني</string>
+    <string name="buy_now">الشراء الآن</string>
+    <string name="dialog_adding">جارٍ الإضافة ...</string>
+    <string name="opps">عفوًا ...</string>
+    <string name="success">نجحت العملية</string>
+    <string name="enter_a_coupon_if_you_have_one">أدخل كوبون الخصم إذا كان لديك واحدة</string>
+    <string name="coupon">كوبون الخصم</string>
+    <string name="coupon_s">القسيمة %s</string>
+    <string name="cart_items">العناصر</string>
+    <string name="yes_delete_it">نعم، احذفه!</string>
+    <string name="checkout_as">إتمام عملية الشراء كـ</string>
+    <string name="cart_bottom_sheet_btn_login">تسجيل الدخول</string>
+    <string name="cart_bottom_sheet_btn_checkout_as_guest">إتمام عملية الشراء كزائر</string>
+    <string name="cart_bottom_sheet_btn_register_and_checkout">التسجيل لإتمام عملية الشراء</string>
+    <string name="congratulations_your_order_has_been_successfully_placed">تهانينا! تم تقديم طلبك بنجاح</string>
+    <string name="edit_change_address">تحرير / تغيير العنوان</string>
+    <string name="show_save_address"> إظهار العناوين المحفوظة</string>
+    <string name="ship_to_this_address">التوصيل الى هذا العنوان</string>
+    <string name="our_brands">ماركاتنا</string>
+    <string name="discount">الخصم</string>
+    <string name="gift_discount">كوبون الخصم</string>
+
+    <string name="facebook_app_id"></string>
+    <string name="order_detail_title">تفاصيل الطلب</string>
+    <string name="empty_bag">سلة التسوق فارغة !</string>
+    <string name="add_item_to_your_bag_now">إضافة المنتج الى سلة التسوق</string>
+    <string name="clear_cart">ازالة المنتجات من سلة التسوق</string>
+
+    <string name="top_brands">أفضل الماركات</string>
+
+    <string name="offline_cart_alert">هل تريد إضافة منتج إلى سلة التسوق في وضع عدم الاتصال؟</string>
+    <string name="offline_title">انت غير متصل!</string>
+    <string name="success_msg_offline_cart">تمت الإضافة بنجاح في سلة التسوق دون الاتصال بالشبكة</string>
+    <string name="offline_cart_product_title">منتج سلة التسوق دون الاتصال بالشبكة</string>
+    <string name="alert_msg_from_offline_cart_to_cart">هل تريد الإضالة الى سلة التسوق دون اتصال بالشبكة؟</string>
+    <string name="after_some_time">بعد فترة من الزمن</string>
+    <string name="sorry_server_error">عذرا خطأ في الخادم!</string>
+    <string name="edit_shipping_address_title">تحرير عنوان التوصيل</string>
+    <string name="edit_billing_address">تحرير عنوان الدفع</string>
+
+    <string name="my_wallet">محفظتي ( %s )</string>
+    <string name="wallet_payment">محفظفة الدفع</string>
+    <string name="payee_amount">مبلغ المستفيد</string>
+    <string name="payee_amount_error">يجب أن يكون المبلغ المدفوع لأمره أقل من مبلغ المحفظة وألا يكون 0</string>
+    <string name="no_shipping_required">لا يتطلب التوصيل</string>
+    <string name="delete_wallet_cart">يرجى حذف المحفظة من سلة التسوق</string>
+    <string name="view_communication">عرض الاتصالات المتاحة</string>
+    <string name="start_communication">بدء الاتصالات المتاحة</string>
+    <string name="enter_your_name">ادخل اسمك</string>
+    <string name="write_your_message">اكتب رسالة</string>
+    <string name="send_message_to_admin">ارسل رسالة الى مدير الموقع</string>
+    <string name="order_communication_title">ترتيب الاتصالات</string>
+    <string name="msg_required_error">يرجى كتابة الرسالة</string>
+    <string name="name_required_field">يرجى كتابة الاسم</string>
+    <string name="your_msg">الرسالة</string>
+    <string name="empty_coupon_error">قسيمة الخصم فارغة</string>
+    <string name="duplicate_coupon_error">يمكنك إدخال رمز قسيمة مكرر</string>
+    <string name="promotion_deteled_success_msg">تم حذف الترويج بنجاح</string>
+    <string name="password_error">يجب أن تكون كلمة المرور أكبر من 4 أحرف</string>
+    <string name="no_product_found">--- لا يوجد منتج ---</string>
+    <string name="more_product_quantity_error">نعتذر! الكمية المطلوبة أكبر من الكمية المتاحة</string>
+    <string name="more_than_default_qty_error">نعتذر! الكمية المطلوبة أكبر من الكمية المسموحة</string>
+
+    <string name="connection_error_msg">نعتذر! لا يوجد اتصال حالياً</string>
+    <string name="choose_shipping_method">اختر طريقة التوصيل</string>
+
+    <string name="no_feature_list_available">لا توجد قائمة ميزات متاحة</string>
+    <string name="already_selected">%s محدد بالفعل</string>
+    <string name="applied_coupan">تم تطبيق كوبون الخصم</string>
+    <string name="view_more">عرض المزيد...</string>
+    <string name="details">التفاصيل</string>
+    <string name="wallet_recharge">إعادة شحن المحفظة</string>
+    <string name="order_details">تفاصيل الطلب</string>
+    <string name="add_new_post">أضف مشاركة جديدة</string>
+    <string name="start_with_new_message">ابدأ برسالة جديدة</string>
+    <string name="wallet_balance">رصيد المحفظة:</string>
+    <string name="available_wallet_balance">الرصيد المتوفر</string>
+    <string name="debited_for_wallet">مدين لـ </string>
+    <string name="product_feature_title">المنتجات المميزة</string>
+    <string name="track_order">تتبع الطلب</string>
+    <string name="contact_for_price">تواصل معنا للحصول على السعر</string>
+    <string name="contact_for_price_error">نعتذر! المنتج غير متوفر للبيع</string>
+    <string name="min_qty_error">نعتذر! يجب أن تكون الكمية أكثر من الحد الأدنى</string>
+    <string name="carrier_info">معلومات التوصيل</string>
+    <string name="track_on_website">تتبع الطلب على الموقع</string>
+
+    <string name="add_to_cart">إضافة الى سلة التسوق</string>
+    <string name="proceed_to_checkout">إتمام عملية الشراء</string>
+    <string name="zip">الرمز البريدي</string>
+    <string name="features">الميزات</string>
+    <string name="dialog_ok">موافق</string>
+    <string name="dialog_cancel">إلغاء الأمر</string>
+    <string name="sorting_option_error">لا يوجد خيار فرز متاح.</string>
+
+    <string name="aggrement">اتفاقية الترخيص</string>
+    <string name="specify_aggrement_error">يرجى الموافقة على اتفاقية الترخيص</string>
+    <string name="i_agree_to_have_my_personal_data_processed_as_follows">أوافق على معالجة بياناتي الشخصية على النحو التالي.</string>
+    <string name="save_address_error">بعض الحقوق مفقودة يرجى التعديل اوالتغيير</string>
+    <string name="rating_field_mandatory">حقل التصنيف إلزامي</string>
+    <string name="speak_for_an_item">انطق اسم عنصر</string>
+
+    <string name="start_using_fingerprint">ابدأ باستخدام بصمة الإصبع</string>
+    <string name="authenticate_with_fingerprint">المصادقة باستخدام بصمة الإصبع</string>
+    <string name="cart_missing">تفقد سلة التسوق الخاصة بك!</string>
+    <string name="cart_waiting_msg">لديك منتجات تنتظر في سلة التسوق الخاصة بك للدفع. المنتجات تنفد من المخزون! اطلب بسرعة!</string>
+    <string name="enter_your_note">أدخل ملاحظتك</string>
+    <string name="order_note_msg">يمكنك ترك تعليق لنا هنا</string>
+
+    <string name="check_your_network_connection">تحقق من الإتصال بالشبكة</string>
+
+    <string name="categories">الأقسام</string>
+    <string name="next">التالي</string>
+    <string name="share">المشاركة</string>
+    <string name="sub_categories">الأقسام الفرعية</string>
+    <string name="edit_profile">تحرير الملف الشخصي</string>
+    <string name="one_user_can_have_multiple_profiles_for_example_one_for_personal_orders_and_another_for_office_needs">يمكن أن يكون لمستخدم واحد ملفات تعريف متعددة. على سبيل المثال، واحد للطلبات الشخصية والآخر لاحتياجات المكتب.</string>
+    <string name="product_specifications">المواصفات</string>
+
+    <string name="profile_created_msg">تم إنشاء الملف الشخصي بنجاح</string>
+    <string name="profile_deleted_success_msg">تم حذف الملف الشخصي بنجاح</string>
+    <string name="applied_gift_certificate">تم تطبيق قسيمة الشراء</string>
+    <string name="login">تسجيل الدخول</string>
+    <string name="mobile">رقم الهاتف</string>
+    <string name="unable_to_connect">غير قادر على الاتصال</string>
+    <string name="product_overview">الوصف</string>
+    <string name="view_more_seller_products">عرض المزيد من منتجات البائع</string>
+    <string name="copyright_message"></string>
+    <string name="sign_in_your_account_to_start">تسجيل الدخول للبدء</string>
+    <string name="get_a_fresh_start_with_us">احصل على بداية جديدة معنا</string>
+    <string name="sign_in_with_facebook">تسجيل الدخول باستخدام الفيسبوك</string>
+    <string name="get_started">البدء</string>
+    <string name="download">التحميل</string>
+    <string name="product_attachments">المرفقات</string>
+    <string name="sellers_of_this_product">بائع هذا المنتج</string>
+    <string name="_continue">المتابعة</string>
+    <string name="add_a_new_address">إضافة عنوان جديد</string>
+    <string name="shipping">التوصيل</string>
+    <string name="select_shipping_options">حدد طريقة التوصيل</string>
+    <string name="select_payment_method">حدد طريقة الدفع</string>
+    <string name="paymet">الدفع</string>
+    <string name="confirm_your_order">مراجعة الطلب</string>
+    <string name="product_list">قائمة الطلبات</string>
+    <string name="grand_total">المبلغ الإجمالي</string>
+    <string name="shipping_information">التوصيل:</string>
+    <string name="estimated_delivery">التوصيل المتوقع</string>
+    <string name="payment_information">معلومات الدفع</string>
+    <string name="payment_method_heading">معلومات الدفع</string>
+    <string name="confirm_order">تأكيد الطلب</string>
+    <string name="order_complete">الطلب مكتمل</string>
+    <string name="your_order_has_been_placed">تم تقديم الطلب!</string>
+    <string name="order_summary">ملخص الطلب</string>
+    <string name="profile">الملف الشخصي</string>
+    <string name="profile_name_edit">الاسم</string>
+    <string name="profile_added">تمت إضافة الملف الشخصي بنجاح</string>
+    <string name="delete_">حذف</string>
+    <string name="items">العناصر</string>
+    <string name="tax_inclusive">الضريبة (شامل)</string>
+    <string name="multiple_profiles">العنوان</string>
+    <string name="delivery_address">عنوان التوصيل</string>
+    <string name="review_order">عرض الطلب</string>
+    <string name="back">العودة</string>
+    <string name="building_no">رقم المبنى</string>
+    <string name="street_no">رقم الشارع</string>
+    <string name="add_title">اسم العنوان</string>
+    <string name="zone_no">رقم المنطقة</string>
+    <string name="building_s">رقم المبنى: %s</string>
+    <string name="zone_s">رقم المنطقة: %s</string>
+    <string name="state_s">اسم المنطقة: %s</string>
+    <string name="street_s">رقم الشارع: %s</string>
+    <string name="not_register">غير مسجل لدينا؟</string>
+    <string name="ship_to_">التوصيل الى:</string>
+    <string name="select_shipping_address">اختر عنوان التوصيل</string>
+    <string name="order_id">رقم الطلب :</string>
+    <string name="product_s">الأصناف</string>
+    <string name="_974">+974</string>
+    <string name="confirm_password_does_not">أدخل كلمة المرور وأكد كلمة المرور نفسها </string>
+    <string name="login_or_create_an_account">تسجيل الدخول أو إنشاء حساب</string>
+    <string name="enter_code">ادخل الرمز</string>
+    <string name="contact_details">بيانات المتصل</string>
+    <string name="optional">اختياري</string>
+    <string name="email_address">عنوان البريد الالكترونى</string>
+    <string name="please_enter_otp">الرجاء إدخال OTP المكون من 4 أرقام.</string>
+    <string name="credit_card">Credit Card</string>
+    <string name="name_on_card">Name on Card</string>
+    <string name="enter_name_here">Enter Name Here</string>
+    <string name="expiry_date_mm_yyyy">Expiry Date (MM/YYYY)</string>
+    <string name="pay_error_3ds_authentication_failed">3DS authentication failed</string>
+    <string name="enter_card_number">Please enter card number.</string>
+    <string name="enter_card_full_number">Please enter complete card number.</string>
+    <string name="enter_month">Please enter month.</string>
+    <string name="enter_year">Please enter year.</string>
+    <string name="enter_complete_year">Please enter complete year.</string>
+    <string name="enter_cvv_number">Please enter CVV number.</string>
+    <string name="enter_cvv_number_three_digits">Please enter 3 digits CVV Number.</string>
+    <string name="enter_card_name">Please enter name on card.</string>
+    <string name="three_d_secure_auth">3-D Secure Auth</string>
+    <string name="payment_failed">عملية الدفع لم تتم بنجاح. فشل الطلب.</string>
+
+</resources>

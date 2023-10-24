@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="page"
+            type="com.gp.customer.model.main.Page" />
+
+        <variable
+            name="myHandler"
+            type="com.gp.customer.handler.main.LeftNavDrawerHandler" />
+    </data>
+
+    <LinearLayout
+        android:id="@+id/ll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:gravity="start"
+        android:onClick="@{()->myHandler.onClickPage(page)}"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/activity_vertical_margin"
+        android:paddingLeft="@dimen/activity_vertical_margin"
+        android:paddingTop="4dp"
+        android:paddingEnd="@dimen/activity_vertical_margin"
+        android:paddingRight="@dimen/activity_vertical_margin"
+        android:paddingBottom="4dp">
+
+        <!--<LinearLayout-->
+        <!--android:layout_width="wrap_content"-->
+        <!--android:layout_height="wrap_content"-->
+        <!--android:layout_marginEnd="5dp"-->
+        <!--android:layout_marginRight="5dp"-->
+        <!--android:paddingEnd="10dp"-->
+        <!--android:paddingLeft="0dp"-->
+        <!--android:paddingRight="10dp"-->
+        <!--android:paddingStart="0dp">-->
+
+        <!--<TextView-->
+        <!--android:id="@+id/lang_bkg_textview"-->
+        <!--android:layout_width="35dp"-->
+        <!--android:layout_height="35dp"-->
+        <!--android:layout_marginEnd="10dp"-->
+        <!--android:background="@drawable/rect_shape"-->
+        <!--android:gravity="center"-->
+        <!--android:text="A"-->
+        <!--android:textColor="@color/black_overlay"-->
+        <!--android:textSize="@dimen/text_size_small"-->
+        <!--android:textStyle="bold"-->
+        <!--tools:text="E" />-->
+        <!--</LinearLayout>-->
+
+        <!--<LinearLayout-->
+        <!--android:layout_width="match_parent"-->
+        <!--android:layout_height="wrap_content"-->
+        <!--android:gravity="center|start"-->
+        <!--android:orientation="vertical"-->
+        <!--android:paddingStart="10dp"-->
+        <!--android:paddingEnd="10dp" >-->
+
+        <TextView
+            android:id="@+id/nav_drawer_child_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical|start"
+            android:lines="1"
+            android:maxLines="1"
+            android:padding="5dp"
+            android:text="@{page.pageName}"
+            android:textAppearance="@style/Base.TextAppearance.AppCompat.Small"
+            android:textDirection="anyRtl"
+            tools:ignore="RtlSymmetry"
+            tools:targetApi="jelly_bean_mr1"
+            tools:text="Some drawer text" />
+
+        <View
+            android:id="@+id/line_view"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/grey_400"
+
+            />
+
+        <!--</LinearLayout>-->
+    </LinearLayout>
+</layout>

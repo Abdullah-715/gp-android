@@ -1,0 +1,616 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import
+            alias="View"
+            type="android.view.View" />
+
+        <variable
+            name="data"
+            type="com.gp.customer.model.cart.CartModel" />
+
+        <variable
+            name="appliedCoupan"
+            type="boolean" />
+
+        <variable
+            name="isEmpty"
+            type="boolean" />
+
+        <variable
+            name="isLoading"
+            type="boolean" />
+
+        <variable
+            name="isWallet"
+            type="boolean" />
+
+        <!--<variable-->
+        <!--name="data.cart"-->
+        <!--type="com.webkul.mobikul_cs_cart.model.cart.CartDataData" />-->
+
+        <variable
+            name="handler"
+            type="com.gp.customer.handler.cart.CartActivityHandler" />
+    </data>
+
+    <RelativeLayout
+        android:id="@+id/mostParenLayout"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:orientation="vertical"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+            <include
+                android:id="@+id/toolbar"
+                layout="@layout/toolbar" />
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <RelativeLayout
+            android:id="@+id/main_cart_container"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:layout_below="@+id/appbar"
+            android:background="@color/background_color"
+            android:visibility="@{!isLoading ? View.VISIBLE :View.GONE}">
+
+
+            <LinearLayout
+                android:id="@+id/total_items_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/textcolor_white"
+                android:padding="10dp"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@{data.productTotal +&quot; &quot;+ @string/cart_items}"
+                    android:textAppearance="?android:attr/textAppearanceMedium"
+                    tools:text="3 Items"
+                    tools:visibility="visible" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:text="@{@string/total_amount+&quot; : &quot;+data.cart.formatTotal}"
+                    android:textAppearance="?android:attr/textAppearanceMedium"
+                    tools:text="Total : $1080.00"
+                    tools:visibility="visible" />
+
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/products_rv"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_above="@+id/llCheckout"
+                android:layout_below="@id/total_items_container"
+                android:nestedScrollingEnabled="false"
+                tools:ignore="UnusedAttribute" />
+
+            <LinearLayout
+                android:id="@+id/llCheckout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:background="@color/colorWhite"
+                android:orientation="vertical"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingLeft="@dimen/spacing_normal"
+                    android:paddingTop="@dimen/spacing_small"
+                    android:paddingRight="@dimen/spacing_normal"
+                    android:paddingBottom="@dimen/spacing_small"
+                    tools:visibility="visible">
+                    <!--android:visibility="@{appliedPromotions!=null ? View.GONE :View.VISIBLE}"-->
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/apply_coupon_background"
+                        tools:visibility="visible">
+
+                        <EditText
+                            android:id="@+id/discoutCOdeET"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@null"
+                            android:hint="@string/enter_a_coupon_if_you_have_one"
+                            android:inputType="text"
+                            android:padding="@dimen/spacing_generic"
+                            android:text="@={data.coupanCode}"
+                            android:textSize="@dimen/text_size_medium" />
+
+                        <ImageView
+                            android:id="@+id/apply_coupon_btn"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/tick_background"
+                            android:gravity="center"
+                            android:onClick="@{()->handler.onClickDiscountApplyBtn()}"
+                            android:padding="10dp"
+                            android:textColor="@color/textcolor_white"
+                            app:srcCompat="@drawable/ic_check_new" />
+
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:background="@color/colorWhite"
+                    android:orientation="vertical"
+                    android:visibility="@{isWallet ? View.GONE : View.VISIBLE}"
+                    tools:visibility="gone">
+
+
+                    <!--<LinearLayout-->
+                    <!--android:layout_width="match_parent"-->
+                    <!--android:layout_height="wrap_content"-->
+                    <!--android:orientation="horizontal"-->
+                    <!--android:visibility="@{data.cart.appliedPromotions!=null ? View.VISIBLE :View.GONE}">-->
+
+                    <!--<ImageView-->
+                    <!--android:layout_width="wrap_content"-->
+                    <!--android:layout_height="wrap_content"-->
+                    <!--android:layout_margin="@dimen/half_padding"-->
+                    <!--android:layout_gravity="center_vertical"-->
+                    <!--android:src="@drawable/couponcode" />-->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/spacing_generic"
+                        android:orientation="vertical"
+                        android:visibility="@{appliedCoupan ? View.VISIBLE :View.GONE}">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/spacing_generic"
+                            android:orientation="horizontal"
+                            android:visibility="@{data.cart.appliedPromotions!=null &amp;&amp; data.cart.appliedPromotions.size() !=0 ? View.VISIBLE :View.GONE}">
+
+                            <ImageView
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:layout_margin="@dimen/half_padding"
+                                android:layout_marginLeft="@dimen/spacing_generic"
+                                android:layout_marginRight="@dimen/spacing_generic"
+                                android:src="@drawable/couponcode" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:gravity="center_vertical"
+                                android:text="@string/apply_promotion"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/promotionsRV"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:visibility="@{data.cart.appliedPromotions!=null &amp;&amp; data.cart.appliedPromotions.size() !=0 ? View.VISIBLE :View.GONE}" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="@dimen/spacing_generic"
+                            android:orientation="horizontal"
+                            android:visibility="@{data.cart.pendingCertificates!=null &amp;&amp; data.cart.pendingCertificates.size() !=0 ? View.VISIBLE :View.GONE}">
+
+                            <ImageView
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:layout_margin="@dimen/half_padding"
+                                android:layout_marginLeft="@dimen/spacing_generic"
+                                android:layout_marginRight="@dimen/spacing_generic"
+                                android:src="@drawable/couponcode" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_marginBottom="@dimen/spacing_generic"
+                                android:text="@string/applied_gift_certificate"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/giftCodeRV"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:visibility="@{data.cart.pendingCertificates!=null &amp;&amp; data.cart.pendingCertificates.size() !=0 ? View.VISIBLE :View.GONE}" />
+                    </LinearLayout>
+
+                    <!--<LinearLayout-->
+                    <!--android:layout_width="match_parent"-->
+                    <!--android:layout_height="wrap_content"-->
+                    <!--android:layout_marginTop="@dimen/padding_plus"-->
+                    <!--android:gravity="center_vertical"-->
+                    <!--android:orientation="vertical">-->
+
+                    <!--<TextView-->
+                    <!--android:layout_width="wrap_content"-->
+                    <!--android:layout_height="wrap_content"-->
+                    <!--android:layout_weight="1"-->
+                    <!--android:inputType="text"-->
+                    <!--android:singleLine="false"-->
+                    <!--android:text="@{@string/apply_promotion(appliedPromotions.name)}"-->
+                    <!--android:textSize="@dimen/text_size_medium" />-->
+
+                    <!--<TextView-->
+                    <!--android:layout_width="wrap_content"-->
+                    <!--android:layout_height="wrap_content"-->
+                    <!--android:layout_marginBottom="@dimen/spacing_generic"-->
+                    <!--android:text="@{@string/coupon_s(couponCode)}"-->
+
+                    <!--android:textSize="@dimen/text_size_medium"-->
+                    <!--android:textStyle="bold" />-->
+
+                    <!--<TextView-->
+                    <!--android:id="@+id/cancel_coupon_tv"-->
+                    <!--android:layout_width="wrap_content"-->
+                    <!--android:layout_height="wrap_content"-->
+                    <!--android:layout_gravity="end"-->
+                    <!--android:layout_marginBottom="@dimen/spacing_generic"-->
+                    <!--android:layout_marginTop="@dimen/spacing_generic"-->
+                    <!--android:onClick="@{()-> handler.onDeleteCoupan()}"-->
+                    <!--android:text="@string/cancel_coupon"-->
+                    <!--android:textColor="?attr/colorAccent" />-->
+
+                    <!--</LinearLayout>-->
+                    <!--</LinearLayout>-->
+                </LinearLayout>
+
+                <!--CartData Total Layout-->
+
+                <TableLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/colorWhite"
+                    android:paddingLeft="15dp"
+                    android:paddingRight="15dp">
+
+                    <TableRow android:visibility="visible">
+
+                        <TextView
+                            android:id="@+id/tvProductsCount"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/subtotal" />
+
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:text="@{data.cart != null ? data.cart.formatDisplaySubtotal : data.message}"
+                            android:textColor="?android:attr/textColorSecondary"
+                            tools:text="$1000.0000" />
+
+                    </TableRow>
+
+                    <TableRow android:visibility="@{data.cart.displayShippingCost == 0 ? View.GONE : View.VISIBLE}">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/shipping_cost" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:text="@{data.cart != null ?  data.cart.formatDisplayShippingCost: data.message}"
+                            android:textColor="?android:attr/textColorSecondary"
+                            android:textStyle="bold"
+                            tools:text="$1000.0000" />
+
+                    </TableRow>
+
+                    <TableRow android:visibility="@{data.cart != null &amp;&amp; data.cart.discount == 0 ? View.GONE : View.VISIBLE}">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/discount"
+                            tools:text="Discount" />
+
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:text="@{data.cart != null ? data.cart.formatDiscount : data.message}"
+                            android:textColor="?android:attr/textColorSecondary"
+                            android:textStyle="bold"
+                            tools:text="$1000.0000" />
+
+                    </TableRow>
+
+                    <TableRow android:visibility="@{data.cart != null &amp;&amp; data.cart.giftCertCost == null ? View.GONE : View.VISIBLE}">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/gift_discount"
+                            tools:text="Discount" />
+
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:text="@{data.cart != null ? data.cart.giftCertCost : data.message}"
+                            android:textColor="?android:attr/textColorSecondary"
+                            android:textStyle="bold"
+                            tools:text="$1000.0000" />
+
+                    </TableRow>
+
+                    <TableRow android:visibility="@{data.cart != null &amp;&amp; data.cart.taxSubtotal == 0 ? View.GONE : View.VISIBLE}">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/tax"
+                            tools:text="Tax" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:text="@{data.cart != null ? data.cart.formatTaxSubtotal : data.message}"
+                            android:textColor="?android:attr/textColorSecondary"
+                            android:textStyle="bold"
+                            tools:text="$1000.0000" />
+
+                    </TableRow>
+
+
+                    <TableRow android:visibility="@{data.cart != null &amp;&amp; data.cart.total == 0.0 ? View.GONE : View.VISIBLE}">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/total_amount"
+                            android:textColor="@color/black"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:text="@{data.cart != null ? data.cart.formatTotal : data.message}"
+                            android:textColor="@color/black"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            tools:text="$1000.0000" />
+
+                    </TableRow>
+                </TableLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/colorWhite"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom"
+                        android:layout_marginLeft="15dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginRight="15dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/background_yellow"
+                        android:gravity="center"
+                        android:onClick="@{(v)-> handler.onclickProceedtoCheckout(v)}"
+                        android:padding="10dp"
+                        android:text="@string/proceed_to_checkout"
+                        android:textAppearance="?android:attr/textAppearanceMedium"
+                        android:textColor="@color/textcolor_white"
+                        android:textStyle="bold"
+                        android:visibility="@{isEmpty ? View.GONE :View.VISIBLE}" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom"
+                        android:layout_marginLeft="15dp"
+                        android:layout_marginRight="15dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/shape_white_fill_border_accentcolor_1dp"
+                        android:gravity="center"
+                        android:onClick="@{(v) -> handler.onClickContinueShopping(v)}"
+                        android:padding="10dp"
+                        android:text="@string/continue_shopping_btn"
+                        android:textAppearance="?android:attr/textAppearanceMedium"
+                        android:textColor="@color/secondary_text_color"
+                        android:textStyle="bold"
+                        android:visibility="@{isEmpty ? View.GONE :View.VISIBLE}" />
+                    <!--                    <TextView-->
+                    <!--                        android:layout_width="match_parent"-->
+                    <!--                        android:layout_height="wrap_content"-->
+                    <!--                        android:layout_marginStart="15dp"-->
+                    <!--                        android:layout_marginTop="0dp"-->
+                    <!--                        android:layout_marginEnd="15dp"-->
+                    <!--                        android:layout_marginBottom="@dimen/spacing_generic"-->
+                    <!--                        android:background="@drawable/mycancelbutton"-->
+                    <!--                        android:onClick="@{(v) -> handler.onClickContinueShopping(v)}"-->
+                    <!--                        android:padding="10dp"-->
+                    <!--                        android:text="@string/continue_shopping_btn"-->
+                    <!--                        android:textAppearance="?android:attr/textAppearanceMedium"-->
+                    <!--                        android:textColor="?attr/colorAccent"-->
+                    <!--                        android:visibility="@{isWallet ? View.GONE : View.VISIBLE}" />-->
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        tools:visibility="gone">
+
+                        <Button
+                            android:id="@+id/update_cart_btn"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_generic"
+                            android:layout_marginBottom="@dimen/spacing_generic"
+                            android:background="@drawable/shape_rounded_corners_white_bg_accent_border_1dp"
+                            android:onClick="@{(v) -> handler.onClickUpdateCart(v, data.cart.products)}"
+                            android:text="@string/update_cart"
+                            android:textColor="?attr/colorAccent"
+                            android:textSize="@dimen/text_size_medium"
+                            android:visibility="@{isWallet ? View.GONE : View.VISIBLE}" />
+
+                        <Button
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_generic"
+                            android:layout_marginBottom="@dimen/spacing_generic"
+                            android:background="@drawable/shape_rounded_corners_white_bg_accent_border_1dp"
+                            android:onClick="@{() -> handler.onClickClearCart()}"
+                            android:text="@string/clear_cart"
+                            android:textColor="?attr/colorAccent"
+                            android:textSize="@dimen/text_size_medium" />
+                    </LinearLayout>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!--android:visibility="@{data.requestSuccessful ? View.VISIBLE :View.GONE}"-->
+            <!--android:onClick="@{()->handler.onClickProceedToCheckout(data.allowedGuestCheckout)}"-->
+
+
+        </RelativeLayout>
+
+        <LinearLayout
+            android:id="@+id/empty_cart_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/background_color"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/padding"
+            android:visibility="@{isEmpty ? View.VISIBLE :View.GONE}"
+            tools:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/spacing_generic"
+                android:background="@drawable/shape_rectangular_white_bg_gray_border_1dp"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="@dimen/padding">
+
+                <ImageView
+                    android:layout_width="@dimen/empty_layout_height"
+                    android:layout_height="@dimen/empty_layout_height"
+                    app:srcCompat="@drawable/ic_empty_cart_bag"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/empty_bag"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/text_size_large"
+                    android:textStyle="bold"
+                    tools:text="@string/empty_bag" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:padding="@dimen/spacing_generic"
+                    android:text="@string/add_item_to_your_bag_now"
+                    android:textSize="@dimen/text_size_medium"
+                    tools:text="@string/add_item_to_your_bag_now" />
+
+                <Button
+                    android:id="@+id/button2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/spacing_generic"
+                    android:background="@drawable/border"
+                    android:onClick="@{(v)->handler.onClickContinueShopping(v)}"
+                    android:padding="@dimen/spacing_normal"
+                    android:text="@string/continue_shopping_btn"
+                    android:textAllCaps="true"
+                    android:textColor="@color/white_background"
+                    android:textSize="@dimen/text_size_medium" />
+            </LinearLayout>
+
+
+        </LinearLayout>
+
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/animation_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:layout_marginTop="70dp"
+            android:scaleType="fitXY"
+            android:visibility="gone"
+            app:lottie_autoPlay="true"
+            app:lottie_fileName="skeleton_frame_loading.json"
+            app:lottie_loop="true" />
+
+        <ProgressBar
+            android:id="@+id/main_progress_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:visibility="@{isLoading ? View.VISIBLE :View.GONE}" />
+    </RelativeLayout>
+
+</layout>

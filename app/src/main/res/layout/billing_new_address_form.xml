@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="billShipModel"
+            type="com.gp.customer.model.checkout.Profiles" />
+
+        <variable
+            name="billShipObsevable"
+            type="com.gp.customer.model.checkout.BillingShippingBinder" />
+
+        <import type="android.view.View" />
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/card_view1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="5dp"
+        android:background="#FFFFFF"
+        android:foregroundGravity="center"
+        card_view:cardCornerRadius="6dp"
+        card_view:cardElevation="5dp">
+
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:layout_margin="@dimen/activity_vertical_margin"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/addBookfirstnamelayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentTop="true"
+                app:error="@{billShipModel.BFirstname.isEmpty() &amp;&amp; billShipObsevable.billingShowError  ? @string/is_require_text : null}">
+                <!--&amp;&amp; !billShipObsevable.billingAddressValidation-->
+
+                <EditText
+                    android:id="@+id/addBookfirstnameValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="30dp"
+                    android:hint="@string/accinfofirstnameTitle"
+                    android:inputType="textPersonName"
+                    android:singleLine="true"
+                    android:text="@={billShipModel.BFirstname}"
+                    android:textColorHint="@color/gray" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/addBooklastnamelayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentTop="true"
+                app:error="@{billShipModel.BLastname.isEmpty() &amp;&amp; billShipObsevable.billingShowError  ? @string/is_require_text : null}">
+
+                <EditText
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="30dp"
+                    android:hint="@string/accinfolastnameTitle"
+                    android:inputType="textPersonName"
+                    android:singleLine="true"
+                    android:text="@={billShipModel.BLastname}"
+                    android:textColorHint="@color/gray" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <!---->
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/addBookEmailTitlelayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentTop="true"
+                android:visibility="@{billShipObsevable.guestCheckout ? View.VISIBLE : View.GONE}"
+                app:error="@{billShipModel.BEmailError}">
+
+                <EditText
+                    android:id="@+id/addBookEmailValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="30dp"
+                    android:hint="@string/accinfoemailTitle"
+                    android:inputType="textEmailAddress"
+                    android:singleLine="true"
+                    android:text="@={billShipModel.BEmail}"
+                    android:textColorHint="@color/gray" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <!--android:text="@={billShipModel.email}"-->
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/addBookTelephonelayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentTop="true">
+
+                <EditText
+                    android:id="@+id/addBookTelephoneValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="30dp"
+                    android:hint="@string/telephone"
+                    android:inputType="number"
+                    android:singleLine="true"
+                    android:text="@={billShipModel.BPhone}"
+                    android:textColorHint="@color/gray" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/addressHeading"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="20dp"
+                    android:text="@string/address"
+                    android:textAppearance="?android:attr/textAppearanceMedium"
+                    android:textColor="#000000"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/addBookStreetAddlayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentTop="true"
+                app:error="@{billShipModel.BAddress.isEmpty() &amp;&amp; billShipObsevable.billingShowError  ?  @string/is_require_text : null}">
+
+                <EditText
+                    android:id="@+id/addBookStreetAddValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="20dp"
+                    android:hint="@string/street_address"
+                    android:inputType="textPostalAddress"
+                    android:singleLine="true"
+                    android:text="@={billShipModel.BAddress}"
+                    android:textColorHint="@color/gray" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/addBookCitylayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentTop="true"
+                app:error="@{billShipModel.BCity.isEmpty() &amp;&amp; billShipObsevable.billingShowError  ?  @string/is_require_text : null}">
+
+                <EditText
+                    android:id="@+id/addBookCityValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="30dp"
+                    android:hint="@string/city"
+                    android:inputType="text"
+                    android:singleLine="true"
+                    android:text="@={billShipModel.BCity}"
+                    android:textColorHint="@color/gray" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/addBookCountryTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/country"
+                    android:textAppearance="?android:attr/textAppearanceMedium"
+                    android:textColor="#000000" />
+
+                <Spinner
+                    android:id="@+id/countrySpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:spinnerMode="dropdown" />
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/addBookStatelayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentTop="true"
+                android:layout_marginTop="10dp"
+                android:visibility="@{billShipModel.showBStateField}"
+                app:error="@{billShipModel.BState.isEmpty() &amp;&amp; billShipObsevable.billingShowError  ?  @string/is_require_text : null}">
+
+                <EditText
+                    android:id="@+id/addBookStateValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="30dp"
+                    android:hint="@string/state"
+                    android:inputType="text"
+                    android:singleLine="true"
+                    android:text="@={billShipModel.BState}"
+                    android:textColorHint="@color/gray" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:id="@+id/statesLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentLeft="true"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical"
+                android:visibility="@{!billShipModel.showBStateField}">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/states"
+                    android:textAppearance="?android:attr/textAppearanceMedium"
+                    android:textColor="#000000" />
+
+                <Spinner
+                    android:id="@+id/statesSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:spinnerMode="dropdown" />
+
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/addBookZiplayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                app:error="@{billShipModel.BZipcode.isEmpty() &amp;&amp; billShipObsevable.billingShowError  ?  @string/is_require_text : null}">
+
+                <EditText
+                    android:id="@+id/addBookZipValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="30dp"
+                    android:hint="@string/zip"
+                    android:inputType="number"
+                    android:singleLine="true"
+                    android:text="@={billShipModel.BZipcode}"
+                    android:textColorHint="@color/gray" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</layout>

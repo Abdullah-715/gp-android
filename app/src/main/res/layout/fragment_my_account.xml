@@ -1,0 +1,609 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="baseModelobject"
+            type="com.gp.customer.model.BaseActivityModel" />
+
+        <variable
+            name="handler"
+            type="com.gp.customer.handler.main.HomeActvityClickHandler" />
+
+        <variable
+            name="mainActivityObj"
+            type="com.gp.customer.activity.MainActivity" />
+
+        <variable
+            name="socialLoginHandler"
+            type="com.gp.customer.handler.SocialLoginHandler" />
+
+        <variable
+            name="isLogin"
+            type="boolean" />
+
+        <variable
+            name="isLoading"
+            type="boolean" />
+
+        <import type="android.view.View" />
+
+
+        <variable
+            name="addressModel"
+            type="com.gp.customer.model.dashboard.EditAddressModel" />
+
+        <variable
+            name="isGetResponse"
+            type="boolean" />
+
+        <variable
+            name="dashboardHandler"
+            type="com.gp.customer.handler.dashboard.DashbordHandler" />
+    </data>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/background_color">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/top_part"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_alignTop="@id/bottom_part"
+                    android:layout_alignParentTop="true"
+                    android:background="@color/background_color"
+                    android:orientation="vertical">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@android:color/transparent"
+                        android:visibility="visible">
+
+                        <ImageView
+                            android:id="@+id/profile_image"
+                            android:layout_width="76dp"
+                            android:layout_height="76dp"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginTop="50dp"
+                            android:layout_marginBottom="8dp"
+                            android:padding="3dp"
+                            android:visibility="visible"
+                            app:srcCompat="@drawable/profile_placeholder" />
+
+                        <ImageView
+                            android:id="@+id/tvEditProfile"
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:layout_alignParentStart="true"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:layout_marginBottom="10dp"
+                            android:visibility="@{isLogin?View.VISIBLE:View.GONE}"
+                            app:srcCompat="@drawable/ic_edit_profile" />
+
+                        <ImageView
+                            android:id="@+id/tvLogout"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:layout_marginBottom="10dp"
+                            android:textSize="14sp"
+                            android:visibility="@{isLogin?View.VISIBLE:View.GONE}"
+                            app:srcCompat="@drawable/ic_logout" />
+
+                        <RelativeLayout
+                            android:id="@+id/nav_header_email_n_menu_switcher"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/profile_image"
+                            android:layout_centerInParent="true"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="10dp">
+
+                            <TextView
+                                android:id="@+id/tvName"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-medium"
+                                android:gravity="center"
+                                android:text="@string/welcome_msg_smartapp"
+                                android:textColor="@color/black"
+                                android:textSize="16sp" />
+
+
+                            <TextView
+                                android:id="@+id/tvEmail"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@+id/tvName"
+                                android:gravity="center"
+                                android:text=""
+                                android:textColor="@color/black"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                android:id="@+id/tvPhone"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@+id/tvEmail"
+                                android:gravity="center"
+                                android:text=""
+                                android:textColor="@color/black"
+                                android:textSize="16sp" />
+
+                        </RelativeLayout>
+
+                    </RelativeLayout>
+
+
+                    <LinearLayout
+                        android:id="@+id/after_login_layout1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="1dp"
+                            android:background="@color/browser_actions_bg_grey"
+                            android:clickable="true"
+                            android:onClick="@{(v) -> handler.onMyWishlistClick(v, mainActivityObj)}"
+                            android:orientation="horizontal"
+                            android:padding="10dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="start|center_vertical"
+                                android:drawableStart="@drawable/ic_wishlist_account"
+                                android:drawablePadding="10dp"
+                                android:gravity="start|center_vertical"
+                                android:text="@string/mywishlist_action_title"
+                                android:textColor="@color/black" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="0.5dp"
+                            android:background="@color/grey_400" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="1dp"
+                            android:layout_weight="1"
+                            android:background="@color/browser_actions_bg_grey"
+                            android:gravity="start"
+                            android:onClick="@{(v) -> handler.onNotificatonClick(v, mainActivityObj)}"
+                            android:orientation="horizontal"
+                            android:padding="10dp"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="start"
+                                android:drawableStart="@drawable/ic_notify"
+                                android:gravity="start|center_vertical"
+                                android:text="@string/action_bell"
+                                android:textColor="@color/black" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="0.5dp"
+                            android:background="@color/grey_400"
+                            android:visibility="gone" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginEnd="1dp"
+                            android:layout_weight="1"
+                            android:background="@color/browser_actions_bg_grey"
+                            android:clickable="true"
+                            android:gravity="center"
+                            android:onClick="@{(v) -> handler.onClickTrackOrder(v, mainActivityObj)}"
+                            android:orientation="vertical"
+                            android:padding="10dp"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:drawableStart="@drawable/ic_track_order"
+                                android:drawablePadding="10dp"
+                                android:gravity="start|center_vertical"
+                                android:text="@string/track_order"
+                                android:textColor="@color/black" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="0.5dp"
+                            android:background="@color/grey_400"
+                            android:visibility="gone" />
+
+                        <LinearLayout
+                            android:id="@+id/my_addresses"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginEnd="1dp"
+                            android:layout_weight="1"
+                            android:background="@color/browser_actions_bg_grey"
+                            android:clickable="true"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="10dp"
+                            android:visibility="@{isLogin?View.VISIBLE:View.GONE}">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:drawableStart="@drawable/ic_address"
+                                android:drawablePadding="10dp"
+                                android:gravity="start|center_vertical"
+                                android:text="@string/myaddress"
+                                android:textColor="@color/black" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="0.5dp"
+                            android:background="@color/grey_400" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@color/browser_actions_bg_grey"
+                            android:clickable="true"
+                            android:gravity="center"
+                            android:onClick="@{(v) -> handler.onMyOrderClick(v, mainActivityObj)}"
+                            android:orientation="vertical"
+                            android:padding="10dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:drawableStart="@drawable/ic_my_orders"
+                                android:drawablePadding="10dp"
+                                android:gravity="start|center_vertical"
+                                android:text="@string/title_activity_myorder"
+                                android:textColor="@color/black" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp"
+                        android:visibility="@{isLogin?View.GONE:View.VISIBLE}">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="20dp"
+                            android:text="@string/sign_in_your_account_to_start"
+                            android:textColor="@color/black"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="2dp"
+                            android:layout_marginTop="10dp"
+                            android:background="@color/accent_color" />
+
+                        <TextView
+                            android:id="@+id/login"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/passLayout11"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginTop="10dp"
+                            android:background="@color/primary_color"
+                            android:gravity="center"
+                            android:padding="10dp"
+                            android:text="@string/login_title"
+                            android:textColor="#FFFFFF"
+                            android:textSize="@dimen/text_size_large" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginTop="40dp"
+                            android:text="@string/get_a_fresh_start_with_us"
+                            android:textColor="@color/black"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="2dp"
+                            android:layout_marginTop="10dp"
+                            android:background="@color/accent_color" />
+
+                        <TextView
+                            android:id="@+id/signUp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/passLayout11"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/solid_white_blue_border"
+                            android:gravity="center"
+                            android:padding="10dp"
+                            android:text="@string/signup_action_title"
+                            android:textColor="@color/primary_color"
+                            android:textSize="@dimen/text_size_large" />
+
+                        <LinearLayout
+                            android:id="@+id/llFacebook"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:background="@drawable/rect_shape_facebbok"
+                            android:gravity="center"
+                            android:padding="8dp"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:drawableStart="@drawable/facebook_icon"
+                                android:drawablePadding="20dp"
+                                android:gravity="center"
+                                android:text="@string/sign_in_with_facebook"
+                                android:textColor="@color/textcolor_white"
+                                android:textSize="16sp" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/main_progress_bar"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerInParent="true"
+                        android:layout_gravity="center"
+                        android:indeterminate="true"
+                        android:visibility="@{isLoading ? View.VISIBLE :View.GONE}" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@color/background_color"
+                        android:orientation="vertical"
+                        android:padding="10dp"
+                        android:visibility="@{!isLoading &amp;&amp; isLogin? View.GONE :View.GONE}">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="@string/multiple_profiles"
+                            android:textColor="@color/black"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvProfile"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:visibility="visible" />
+
+                        <TextView
+                            android:id="@+id/tvAddNewAddress"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="10dp"
+                            android:layout_marginTop="20dp"
+                            android:layout_marginRight="10dp"
+                            android:layout_marginBottom="10dp"
+                            android:background="@drawable/rect_shape_accent_border"
+                            android:gravity="center"
+                            android:padding="10dp"
+                            android:text="@string/add_a_new_address"
+                            android:textColor="@color/accent_color"
+                            android:textSize="16sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_margin="10dp"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:text="@string/billing_address"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/text_size_large" />
+
+                            <androidx.cardview.widget.CardView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                app:cardCornerRadius="4dp"
+                                app:cardUseCompatPadding="true">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="10dp"
+                                    android:orientation="horizontal"
+                                    android:padding="@dimen/padding">
+
+                                    <TextView
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="3"
+                                        android:text="@{addressModel.billingAddress}"
+                                        android:textSize="@dimen/text_size_small"
+                                        tools:text="Billing Address" />
+
+                                    <TextView
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="bottom"
+                                        android:layout_weight="1"
+                                        android:background="@drawable/rect_shape2"
+                                        android:gravity="bottom|center"
+                                        android:onClick="@{(v)-> dashboardHandler.onClickBillingAddressEdit(v, addressModel)}"
+                                        android:padding="5dp"
+                                        android:text="@string/edit"
+                                        android:textColor="@color/accent_color"
+                                        android:textSize="@dimen/myorder_heading_size" />
+
+                                </LinearLayout>
+                            </androidx.cardview.widget.CardView>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:text="@string/shipping_address"
+                                android:textColor="@android:color/black"
+                                android:textSize="@dimen/text_size_large" />
+
+                            <androidx.cardview.widget.CardView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                app:cardCornerRadius="4dp"
+                                app:cardUseCompatPadding="true">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="10dp"
+                                    android:orientation="horizontal"
+                                    android:padding="@dimen/padding">
+
+                                    <TextView
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="3"
+                                        android:text="@{addressModel.shippingAddress}"
+                                        android:textSize="@dimen/text_size_small"
+                                        tools:text="Shipping Address" />
+
+                                    <TextView
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="bottom"
+                                        android:layout_weight="1"
+                                        android:background="@drawable/rect_shape2"
+                                        android:gravity="bottom|center"
+                                        android:onClick="@{(v)-> dashboardHandler.onClickShippingAddressEdit(v, addressModel)}"
+                                        android:padding="5dp"
+                                        android:text="@string/edit"
+                                        android:textColor="@color/accent_color"
+                                        android:textSize="@dimen/myorder_heading_size" />
+
+                                </LinearLayout>
+                            </androidx.cardview.widget.CardView>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/bottom_part"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentBottom="true"
+                    android:layout_gravity="bottom"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/background_color"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom|center_horizontal"
+                            android:layout_marginBottom="10dp"
+                            android:background="@color/background_color"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:id="@+id/fb_icon"
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+
+                                android:layout_margin="10dp"
+                                android:onClick="@{(v) -> handler.onSocialClick(v)}"
+                                app:srcCompat="@drawable/facebook" />
+
+                            <ImageView
+                                android:id="@+id/inst_icon"
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:layout_margin="10dp"
+                                android:onClick="@{(v) -> handler.onSocialClick(v)}"
+                                app:srcCompat="@drawable/instagram" />
+
+                            <ImageView
+                                android:id="@+id/lkdn_icon"
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:layout_margin="10dp"
+                                android:onClick="@{(v) -> handler.onSocialClick(v)}"
+                                app:srcCompat="@drawable/linkedin" />
+
+                            <ImageView
+                                android:id="@+id/tw_icon"
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:layout_margin="10dp"
+                                android:onClick="@{(v) -> handler.onSocialClick(v)}"
+                                android:visibility="gone"
+                                app:srcCompat="@drawable/twitter" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/textView"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:padding="20dp"
+                            android:text="@string/copyright_message"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+    </FrameLayout>
+</layout>

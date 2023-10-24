@@ -1,0 +1,4 @@
+# Gradle files
+.gradle/
+.idea
+build/

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="language"
+            type="com.gp.customer.model.main.ActiveLanguage" />
+
+        <variable
+            name="currency"
+            type="com.gp.customer.model.main.ActiveCurrency" />
+
+        <variable
+            name="myHandler"
+            type="com.gp.customer.handler.main.LeftNavDrawerHandler" />
+    </data>
+
+    <LinearLayout
+        android:id="@+id/ll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/activity_vertical_margin"
+        android:paddingLeft="@dimen/activity_vertical_margin"
+        android:paddingTop="4dp"
+        android:paddingEnd="@dimen/activity_vertical_margin"
+        android:paddingRight="@dimen/activity_vertical_margin"
+        android:paddingBottom="4dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="5dp"
+            android:layout_marginRight="5dp"
+            android:paddingStart="0dp"
+            android:paddingLeft="0dp"
+            android:paddingEnd="10dp"
+            android:paddingRight="10dp">
+
+            <TextView
+                android:id="@+id/lang_bkg_textview"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/rect_shape"
+                android:gravity="center"
+                android:text="@{language != null ? language.name.substring(0,1) : currency.symbol }"
+                android:textColor="@color/black_overlay"
+                android:textSize="@dimen/text_size_small"
+                android:textStyle="bold"
+                tools:text="E" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center|start"
+            android:orientation="vertical"
+            android:paddingStart="5dp"
+            android:paddingLeft="5dp"
+            android:paddingEnd="0dp"
+            android:paddingRight="0dp"
+            android:paddingBottom="0dp">
+
+            <TextView
+                android:id="@+id/nav_drawer_child_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical|start"
+                android:lines="1"
+                android:maxLines="1"
+                android:onClick="@{()->myHandler.onClickLanguageOrCurrency(language != null ? language : currency)}"
+                android:text="@{language != null ? language.name : currency.description}"
+                android:textAppearance="@style/Base.TextAppearance.AppCompat.Small"
+                android:textDirection="anyRtl"
+                tools:ignore="RtlSymmetry"
+                tools:targetApi="jelly_bean_mr1"
+                tools:text="Some drawer text" />
+
+            <View
+                android:id="@+id/line_view"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/grey_400"
+                android:visibility="gone" />
+
+        </LinearLayout>
+    </LinearLayout>
+</layout>

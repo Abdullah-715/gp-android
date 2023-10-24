@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "938216421629",
+    "firebase_url": "https://dwaae-app.firebaseio.com",
+    "project_id": "dwaae-app",
+    "storage_bucket": "dwaae-app.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:938216421629:android:b38573e71388b86e032694",
+        "android_client_info": {
+          "package_name": "com.dwaae.smartapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "938216421629-b2q4sb13l86mn2nm20ljsm3qbpb6hgus.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBnR7RGQF3RXflVCKmG-liFVfhcBQuF4X4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "938216421629-b2q4sb13l86mn2nm20ljsm3qbpb6hgus.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

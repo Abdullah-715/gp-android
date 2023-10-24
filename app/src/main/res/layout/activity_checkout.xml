@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="data"
+            type="com.gp.customer.model.checkout.CheckoutLayoutModel" />
+
+        <variable
+            name="handler"
+            type="com.gp.customer.handler.checkout.CheckoutHandler" />
+    </data>
+
+    <RelativeLayout
+        android:id="@+id/mostParenLayout"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:orientation="vertical"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
+            <include
+                android:id="@+id/toolbar"
+                layout="@layout/toolbar" />
+
+
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <LinearLayout
+            android:id="@+id/checkout_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/appbar"
+            android:background="@color/white_background"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="@dimen/activity_horizontal_margin"
+            android:visibility="gone"
+            app:layout_scrollFlags="enterAlwaysCollapsed">
+
+            <ImageView
+                android:layout_width="@dimen/contextual_icon_dimens"
+                android:layout_height="@dimen/contextual_icon_dimens"
+                android:background="@drawable/bg_btn_checkout_enabled"
+                android:clickable="@{data.shippingMethodClickable}"
+                android:onClick="@{(v)->handler.onClickBillingShippingInfoIv(v, data)}"
+                app:srcCompat="@drawable/ic_vector_checkout_address"
+                tools:ignore="ContentDescription" />
+            <!--android:onClick="@{(v)->handler.onClickBillingShippingInfoIv(v, data)}"-->
+
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="3dp"
+                android:layout_weight="1"
+                android:src="@{data.shippingMethodClickable ? @drawable/checkout_line_top_enabled : @drawable/checkout_line_top_disabled}"
+                tools:ignore="ContentDescription"
+                tools:src="@drawable/checkout_line_top_disabled" />
+
+
+            <ImageView
+                android:layout_width="@dimen/contextual_icon_dimens"
+                android:layout_height="@dimen/contextual_icon_dimens"
+                android:background="@{data.shippingMethodClickable ? @drawable/bg_btn_checkout_enabled : @drawable/bg_btn_checkout_disabled}"
+                android:clickable="@{data.paymentMethodClickable}"
+                android:onClick="@{(v)->handler.onClickShippingMethodIv(v, data)}"
+                app:srcCompat="@drawable/ic_vector_checkout_shipping_method"
+                tools:background="@drawable/bg_btn_checkout_enabled"
+                tools:ignore="ContentDescription" />
+            <!--android:clickable="@{data.shippingMethodClickable}"-->
+            <!--android:onClick="@{(v)->handler.onClickShippingMethodIv(v, data)}"-->
+
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="3dp"
+                android:layout_weight="1"
+                android:src="@{data.paymentMethodClickable ? @drawable/checkout_line_top_enabled : @drawable/checkout_line_top_disabled}"
+                tools:ignore="ContentDescription"
+                tools:src="@drawable/checkout_line_top_disabled" />
+
+            <ImageView
+                android:layout_width="@dimen/contextual_icon_dimens"
+                android:layout_height="@dimen/contextual_icon_dimens"
+                android:background="@{data.paymentMethodClickable ? @drawable/bg_btn_checkout_enabled : @drawable/bg_btn_checkout_disabled}"
+                app:srcCompat="@drawable/ic_vector_checkout_payment_method"
+                tools:background="@drawable/bg_btn_checkout_enabled"
+                tools:ignore="ContentDescription" />
+            <!--android:clickable="@{data.paymentMethodClickable}"-->
+            <!--android:onClick="@{(v)->handler.onClickPaymentMethodIv(v, data)}"-->
+
+            <!--android:clickable="@{data.orderReviewClickable}"-->
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/checkout_fragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@id/checkout_layout" />
+        <!--app:layout_behavior="@string/appbar_scrolling_view_behavior"-->
+    </RelativeLayout>
+</layout>

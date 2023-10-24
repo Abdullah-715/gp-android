@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="orderInfo"
+            type="com.gp.customer.model.orders.Order" />
+
+        <variable
+            name="handler"
+            type="com.gp.customer.handler.myaccount.MyOrderHandler" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/spacing_generic">
+
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/shadow_background"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/orderId"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center|start"
+                    android:padding="10dp"
+                    android:text="@{String.format(@string/my_order_id, orderInfo.orderId)}"
+                    android:textSize="@dimen/text_size_large"
+                    android:textStyle="bold"
+                    tools:text="@string/order" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center|end"
+                    android:padding="10dp"
+                    android:text="@{String.format(@string/order_total_myorder, orderInfo.total)}"
+                    android:textSize="@dimen/text_size_small"
+                    tools:text="@string/product_name" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/line"
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:layout_below="@+id/orderId"
+                android:background="#ABABAF" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="5dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="3dp"
+                    android:layout_weight="1"
+                    android:text="@{String.format(@string/deliver_on,orderInfo.timestamp)}"
+                    android:textSize="@dimen/text_size_small"
+                    tools:text="@string/deliver_on" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginEnd="5dp"
+                    android:background="@color/primary_color"
+                    android:paddingStart="10dp"
+                    android:paddingTop="5dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="5dp"
+                    android:text="@{orderInfo.status}"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/text_size_small"
+                    tools:text="@string/status" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="5dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="3dp"
+                    android:layout_weight="1"
+                    android:text="@{orderInfo.firstname +  &quot;  &quot; +orderInfo.lastname}"
+                    android:textAlignment="viewStart"
+                    android:textSize="@dimen/text_size_small"
+                    tools:text="@string/product_name" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/rect_shape2"
+                    android:gravity="center"
+                    android:onClick="@{(v)-> handler.onClickViewOrderDetail(v, orderInfo.orderId)}"
+                    android:paddingStart="15dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="15dp"
+                    android:paddingBottom="10dp"
+                    android:text="@string/details"
+                    android:textColor="@color/accent_color"
+                    tools:text="@string/view_details" />
+
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</layout>

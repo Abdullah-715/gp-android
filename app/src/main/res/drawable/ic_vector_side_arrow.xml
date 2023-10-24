@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:autoMirrored="true"
+    android:viewportWidth="128.0"
+    android:viewportHeight="128.0">
+    <group
+        android:name="frd_arrow"
+        android:pivotX="60"
+        android:pivotY="60"
+        android:rotation="90">
+        <path
+            android:fillColor="@android:color/darker_gray"
+            android:pathData="M64,46.4L20.3,90.1L16,85.9l48,-48l48,48l-4.3,4.3L64,46.4z" />
+    </group>
+</vector>
