@@ -39,6 +39,7 @@ import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.Interpolator;
+import android.widget.Adapter;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
@@ -374,14 +375,13 @@ public class ViewProductSimple1 extends BaseActivity implements FragmentManager.
                 final ArrayList<Variant> dropDownJSONOpt = (ArrayList<Variant>) productOptionList.getOptions().get(noOfCustomOpt).getVariants();//customOptionsArr.getJSONObject(noOfCustomOpt).getJSONArray("variants");
                 ArrayList<String> SpinnerOptions = new ArrayList<String>();
 
+                SpinnerOptions.add(getString(R.string.select_an_item));
+
                 for (int j = 0; j < dropDownJSONOpt.size(); j++) {
                     String optionString = dropDownJSONOpt.get(j).getVariantName();
                     SpinnerOptions.add(optionString);
                 }
 
-                if (dropDownJSONOpt.size() == 0) {
-                    SpinnerOptions.add("N/A");
-                }
                 ArrayAdapter<String> spinnerArrayAdapter = null;
                 spinnerArrayAdapter = new ArrayAdapter<String>(ViewProductSimple1.this, R.layout.spiner_row, SpinnerOptions);
                 Spinner spinner = new Spinner(ViewProductSimple1.this);
@@ -390,18 +390,16 @@ public class ViewProductSimple1 extends BaseActivity implements FragmentManager.
             /*
                 productOptionList.getOptions().get(noOfCustomOpt).setId(spinner.getId());*/
                 spinner.setAdapter(spinnerArrayAdapter);
-                spinner.setSelection(0, false);
+                spinner.setSelection(Adapter.NO_SELECTION, false);
 
-                if (dropDownJSONOpt.size() > 0) {
-                    productOption.put(String.valueOf( productOptionList.getOptions().get(noOfCustomOpt).getOptionId()), dropDownJSONOpt.get(0).getVariantId());
-                }
                 spinner.setBackground(getResources().getDrawable(R.drawable.gradient_spinner));
                 int finalNoOfCustomOpt = noOfCustomOpt;
                 spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                     @Override
                     public void onItemSelected(AdapterView<?> parentView, View selectedItemView, int position, long id) {
-                        productOption.put(String.valueOf(products.getProductOption().getOptions().get(finalNoOfCustomOpt).getOptionId()), dropDownJSONOpt.get(position).getVariantId());
-
+                        if(position != 0){
+                            productOption.put(String.valueOf(products.getProductOption().getOptions().get(finalNoOfCustomOpt).getOptionId()), dropDownJSONOpt.get(position - 1).getVariantId());
+                        }
                     }
 
                     @Override
@@ -518,9 +516,6 @@ public class ViewProductSimple1 extends BaseActivity implements FragmentManager.
 
                 //Getting Default selected options
                 List<CombinationOptionVariant> selectedDefaultOptions = null;
-                if(products.getProductOption() != null){
-                    selectedDefaultOptions = products.getProductOption().getSelectedOptions();
-                }
 
 
 //              /***********************************  DROPDOWN  *******************************************/
@@ -1328,9 +1323,22 @@ public class ViewProductSimple1 extends BaseActivity implements FragmentManager.
 
                         if (customOptionList.getOptions().get(noOfViews).getOptionType().equals("S")) {
                             //if fist element(none 0) is selected then -1 is send.
+
                             Spinner spinner = (Spinner) allViewInstance.get(noOfViews);
                             ArrayList<Variant> dropDownJSONOpt = (ArrayList<Variant>) customOptionList.getOptions().get(noOfViews).getVariants();
                             String variant_id = dropDownJSONOpt.get(spinner.getSelectedItemPosition()).getVariantId();
+                            if (customOptnList.get(noOfViews).getIsRequired().equalsIgnoreCase("Y")) {
+                                if(spinner.getSelectedItemPosition() == 0){
+                                    AlertDialog.Builder dlgAlert = new AlertDialog.Builder(ViewProductSimple1.this);
+                                    dlgAlert.setMessage(getResources().getString(R.string.field_) + customOptnList.get(noOfViews).getTitle() + getResources().getString(R.string._is_not_complete_));
+                                    dlgAlert.setPositiveButton(getResources().getString(android.R.string.ok), null);
+                                    dlgAlert.setCancelable(true);
+                                    dlgAlert.create().show();
+                                    canShowReqDialog = false;
+                                    isAllReqOptnFilled = false;
+                                    return;
+                                }
+                            }
                             Log.d("variant_id", variant_id + "");
                             optionsObj.put("" + customOptnList.get(noOfViews).getOptionId(),
                                     "" + variant_id);

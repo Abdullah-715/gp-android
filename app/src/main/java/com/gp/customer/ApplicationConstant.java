@@ -81,7 +81,7 @@ public interface ApplicationConstant {
 
     /*Category Pref */
     String ISGRID = "isGrid";
-    double VERSION_NUMBER = 7;
+    double VERSION_NUMBER = 9;
     String FACEBOOK_LINK = "";
     String TWITTER_LINK = "";
     String INSTAGRAM_LINK = "";

@@ -467,5 +467,6 @@
     <string name="enter_card_name">Please enter name on card.</string>
     <string name="three_d_secure_auth">3-D Secure Auth</string>
     <string name="payment_failed">عملية الدفع لم تتم بنجاح. فشل الطلب.</string>
+    <string name="select_an_item">اختر عنصر</string>
 
 </resources>
