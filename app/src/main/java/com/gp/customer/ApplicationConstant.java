@@ -8,7 +8,10 @@ public interface ApplicationConstant {
 
     //String BASE_URL = "https://www.gpq.qa/";//https://general-products.ecarter.co/";
     String API_PASSWORD = "0iWH02utKIdGN547M9cV5s9q1YN49781";//"WDs8GJ4Xv4oUX346aOO2pI5rj755Sumq";//ih133Z237h9f7U2PlsM5T612Hyu099a3
+
+//    String API_PASSWORD = "Nc0RJgm4UkQnlye32Ob517Uu619t51G9";
     String API_USER_NAME = "apiuser@gpq.qa";//api@gpq.qa
+//    String API_USER_NAME = "api-auth@gpq.qa";
     String APP_PLAYSTORE_URL = "https://play.google.com/store/apps/details?id=com.gp.smartapp";
     String DEFAULT_FCM_TOPICS = "CS-Cart-MV";
 
@@ -81,7 +84,7 @@ public interface ApplicationConstant {
 
     /*Category Pref */
     String ISGRID = "isGrid";
-    double VERSION_NUMBER = 9;
+    double VERSION_NUMBER = 11;
     String FACEBOOK_LINK = "";
     String TWITTER_LINK = "";
     String INSTAGRAM_LINK = "";

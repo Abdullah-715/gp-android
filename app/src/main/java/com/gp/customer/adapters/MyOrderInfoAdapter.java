@@ -5,6 +5,8 @@ import android.content.Context;
 import androidx.databinding.DataBindingUtil;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
@@ -40,6 +42,8 @@ public class MyOrderInfoAdapter extends RecyclerView.Adapter<MyOrderInfoAdapter.
         holder.mBinding.setOrderInfo(orderList.get(position));
         holder.mBinding.setHandler(new MyOrderHandler(mContext, mContainer));
         holder.mBinding.executePendingBindings();
+        int color = Color.parseColor(orderList.get(position).getColor());
+        holder.mBinding.statusTextView.setBackground(new ColorDrawable(color));
     }
 
     @Override

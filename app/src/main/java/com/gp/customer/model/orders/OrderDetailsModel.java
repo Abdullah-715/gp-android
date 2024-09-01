@@ -32,6 +32,9 @@ public class OrderDetailsModel implements Serializable {
     @SerializedName("status")
     @Expose
     private String status;
+    @SerializedName("status_color")
+    @Expose
+    private String statusColor;
     @SerializedName("user_name")
     @Expose
     private String userName;
@@ -339,4 +342,6 @@ public class OrderDetailsModel implements Serializable {
     public void setGdpr(GDPR gdpr) {
         this.gdpr = gdpr;
     }
+
+    public String getStatusColor() {return statusColor;}
 }

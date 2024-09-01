@@ -70,7 +70,13 @@ public class SplashScreen extends Activity implements Callback<HomepageData>, Re
 //        } catch (InterruptedException | ExecutionException e) {
 //            e.printStackTrace();
 //        }
-        getHomepageData();
+        new android.os.Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                // Execute the code to get the homepage data or transition to another activity
+                getHomepageData();
+            }
+        }, 2000); // 2000 milliseconds = 2 seconds
     }
 
     private void setLanguage() {

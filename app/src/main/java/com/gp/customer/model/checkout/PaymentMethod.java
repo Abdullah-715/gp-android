@@ -88,6 +88,9 @@ public class PaymentMethod implements Parcelable {
     @SerializedName("payment_data")
     @Expose
     private PaymentDataResponse paymentData;
+    @SerializedName("payment_icon")
+    @Expose
+    private String paymentIcon;
     /**
      * card_number_label : Credit Card
      * card_number_placeholder : 1234
@@ -112,6 +115,9 @@ public class PaymentMethod implements Parcelable {
     @Expose
     private Boolean inline_credit_card;
     private boolean isSelected;
+    @SerializedName("payment_processor")
+    @Expose
+    private String paymentProcessor;
 
 
     protected PaymentMethod(Parcel in) {
@@ -342,4 +348,8 @@ public class PaymentMethod implements Parcelable {
     public void setInline_credit_card(Boolean inline_credit_card) {
         this.inline_credit_card = inline_credit_card;
     }
+
+    public String getPaymentProcessor() {return  paymentProcessor;}
+
+    public String getPaymentIcon(){return paymentIcon;}
 }

@@ -28,6 +28,7 @@ import com.gp.customer.helper.Helper;
 import com.gp.customer.model.cart.CartModel;
 import com.gp.customer.model.checkout.PaymentMethodFragModel;
 import com.gp.customer.model.checkout.ShippingMethodInfoModel;
+import com.gp.customer.model.checkout.SubmitOrderResponseData;
 import com.gp.customer.model.requestmodel.BillingShippingRequestModel;
 
 import java.util.ArrayList;
@@ -190,8 +191,8 @@ public class ShipingMethodFrag extends Fragment implements Callback<PaymentMetho
             }
             FragmentTransaction fragmentTransaction = ((Checkout) mContext).getSupportFragmentManager().beginTransaction();
             fragmentTransaction.hide(((Checkout) mContext).getSupportFragmentManager().findFragmentByTag(ShipingMethodFrag.class.getSimpleName()));
-            fragmentTransaction.replace(R.id.checkout_fragment, PaymentMethodFragment.newInstance(paymentData, getArguments()), PaymentMethodFragment.class.getSimpleName());
-            fragmentTransaction.addToBackStack(PaymentMethodFragment.class.getSimpleName() + "BackStack");
+            fragmentTransaction.replace(R.id.checkout_fragment, ConfirmYourOrderFragment.newInstance(paymentData, getArguments()), ConfirmYourOrderFragment.class.getSimpleName());
+            fragmentTransaction.addToBackStack(ConfirmYourOrderFragment.class.getSimpleName() + "BackStack");
             fragmentTransaction.commit();
         }
     }

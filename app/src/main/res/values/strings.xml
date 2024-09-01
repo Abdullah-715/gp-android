@@ -479,6 +479,8 @@
     <string name="three_d_secure_auth">3-D Secure Auth</string>
     <string name="payment_failed">Payment failed</string>
     <string name="select_an_item">Select an item</string>
+    <string name="reorder">Re-Order</string>
+    <string name="home_title">Wholesale is cheaper</string>
 
 
 </resources>

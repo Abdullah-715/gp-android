@@ -1,16 +1,17 @@
 package com.gp.customer.adapters;
 
 import android.content.Context;
-
-import androidx.databinding.DataBindingUtil;
-import androidx.recyclerview.widget.RecyclerView;
-
+import android.net.Uri;
 import android.text.Html;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.databinding.DataBindingUtil;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
 import com.gp.customer.R;
 import com.gp.customer.databinding.ItemPaymentMethodLayoutBinding;
 import com.gp.customer.model.checkout.PaymentMethod;
@@ -21,11 +22,17 @@ public class PaymentMethodAdapter extends RecyclerView.Adapter<PaymentMethodAdap
 
     private final Context mContext;
     private List<PaymentMethod> paymentMethodsList;
+    private int selectedPosition = -1;
 
     public PaymentMethodAdapter(Context context, List<PaymentMethod> paymentMethods) {
         mContext = context;
         paymentMethodsList = paymentMethods;
-
+        for (int i = 0; i < paymentMethods.size(); i++) {
+            if (paymentMethods.get(i).isSelected()) {
+                selectedPosition = i;
+                break;
+            }
+        }
     }
 
     @Override
@@ -39,32 +46,22 @@ public class PaymentMethodAdapter extends RecyclerView.Adapter<PaymentMethodAdap
     public void onBindViewHolder(MyViewholder holder, int position) {
         holder.mBinding.rbMethod.setChecked(paymentMethodsList.get(position).isSelected());
         holder.mBinding.tvPayment.setText(paymentMethodsList.get(position).getPayment());
-        if (!TextUtils.isEmpty(paymentMethodsList.get(position).getDescription())) {
-            holder.mBinding.tvDescription.setVisibility(View.VISIBLE);
-            holder.mBinding.tvDescription.setText(paymentMethodsList.get(position).getDescription());
-        } else {
-            holder.mBinding.tvDescription.setVisibility(View.GONE);
-        }
-        holder.mBinding.tvInstruction.setText((Html.fromHtml(paymentMethodsList.get(position).getInstructions())));
+
+        Glide.with(mContext)
+                .load(Uri.parse(paymentMethodsList.get(position).getPaymentIcon()))
+                .into(holder.mBinding.paymentIcon);
 
         holder.mBinding.rbMethod.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                for (int i = 0; i < paymentMethodsList.size(); i++) {
-                    paymentMethodsList.get(i).setSelected(false);
-                }
-                paymentMethodsList.get(holder.getAdapterPosition()).setSelected(true);
-                notifyDataSetChanged();
+                updateSelectedMethod(holder.getAdapterPosition());
             }
         });
+
         holder.mBinding.llPaymentMethod.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                for (int i = 0; i < paymentMethodsList.size(); i++) {
-                    paymentMethodsList.get(i).setSelected(false);
-                }
-                paymentMethodsList.get(holder.getAdapterPosition()).setSelected(true);
-                notifyDataSetChanged();
+                updateSelectedMethod(holder.getAdapterPosition());
             }
         });
     }
@@ -72,6 +69,25 @@ public class PaymentMethodAdapter extends RecyclerView.Adapter<PaymentMethodAdap
     @Override
     public int getItemCount() {
         return paymentMethodsList.size();
+    }
+
+    public PaymentMethod getSelectedPaymentMethod() {
+        if (selectedPosition != -1) {
+            return paymentMethodsList.get(selectedPosition);
+        }
+        return null;
+    }
+
+    private void updateSelectedMethod(int position) {
+        if (selectedPosition != position) {
+            if (selectedPosition != -1) {
+                paymentMethodsList.get(selectedPosition).setSelected(false);
+                notifyItemChanged(selectedPosition);
+            }
+            paymentMethodsList.get(position).setSelected(true);
+            selectedPosition = position;
+            notifyItemChanged(selectedPosition);
+        }
     }
 
     public class MyViewholder extends RecyclerView.ViewHolder {

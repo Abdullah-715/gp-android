@@ -18,7 +18,6 @@ import android.widget.TextView;
 import com.gp.customer.R;
 import com.gp.customer.SweetAlertDialogUtil;
 import com.gp.customer.activity.Checkout;
-import com.gp.customer.fragments.PaymentMethodFragment;
 import com.gp.customer.fragments.ShipingMethodFrag;
 import com.gp.customer.helper.AppSharedPref;
 import com.gp.customer.model.checkout.PaymentMethodFragModel;
@@ -201,12 +200,6 @@ public class ShippingMethodHandler implements Callback<PaymentMethodFragModel> {
         dialog.dismiss();
         if (paymentData.getError()) {
             dialog.errorType(null, paymentData.getMessage());
-        } else {
-            FragmentTransaction fragmentTransaction = ((Checkout) mContext).getSupportFragmentManager().beginTransaction();
-            fragmentTransaction.hide(((Checkout) mContext).getSupportFragmentManager().findFragmentByTag(ShipingMethodFrag.class.getSimpleName()));
-            fragmentTransaction.add(R.id.checkout_fragment, PaymentMethodFragment.newInstance(paymentData, null), PaymentMethodFragment.class.getSimpleName());
-            fragmentTransaction.addToBackStack(PaymentMethodFragment.class.getSimpleName() + "BackStack");
-            fragmentTransaction.commit();
         }
     }
 

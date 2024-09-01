@@ -2,23 +2,37 @@ package com.gp.customer.fragments;
 
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 
+import androidx.annotation.RequiresApi;
 import androidx.databinding.DataBindingUtil;
 
+import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import android.text.Editable;
+import android.text.Html;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.TextPaint;
 import android.text.TextUtils;
 import android.text.TextWatcher;
+import android.text.method.LinkMovementMethod;
+import android.text.style.ClickableSpan;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.webkit.WebView;
 
 
 import com.gp.customer.R;
@@ -29,8 +43,10 @@ import com.gp.customer.activity.Gateway3DSecureActivity;
 import com.gp.customer.activity.OrderCompleteActivity;
 import com.gp.customer.activity.WebViewActivity;
 import com.gp.customer.adapters.ConfirmProductListAdapter;
+import com.gp.customer.adapters.PaymentMethodAdapter;
 import com.gp.customer.connection.RetrofitCalls;
 import com.gp.customer.databinding.FragmentConfirmYourOrderBinding;
+import com.gp.customer.databinding.FragmentPaymentMethodBinding;
 import com.gp.customer.helper.AppSharedPref;
 import com.gp.customer.helper.Helper;
 import com.gp.customer.model.GatewayMap;
@@ -38,12 +54,17 @@ import com.gp.customer.model.MultipleProfileData;
 import com.gp.customer.model.cart.CartModel;
 import com.gp.customer.model.checkout.CreditCardFieldsBean;
 import com.gp.customer.model.checkout.PaymentMethod;
+import com.gp.customer.model.checkout.PaymentMethodFragModel;
 import com.gp.customer.model.checkout.SubmitOrderResponseData;
+import com.gp.customer.model.dashboard.GDPR;
 import com.gp.customer.model.requestmodel.SubmitOrderRequestData;
 import com.gp.customer.paymentgayeway.ApiController;
 //import com.mastercard.gateway.android.sdk.Gateway;
 
+import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.List;
 import java.util.Set;
 
 import retrofit2.Call;
@@ -68,7 +89,7 @@ public class ConfirmYourOrderFragment extends Fragment implements Callback<Submi
     boolean isGooglePay = false;
     ApiController apiController = ApiController.getInstance();
     private FragmentConfirmYourOrderBinding binding;
-    private PaymentMethod mPaymentMethod;
+    private PaymentMethodFragModel paymentMethodModel;
     private SubmitOrderRequestData mSubmitOrderRequestData;
     private MultipleProfileData.UsersBean mUsersBean;
     private CartModel mCartData;
@@ -83,10 +104,10 @@ public class ConfirmYourOrderFragment extends Fragment implements Callback<Submi
     }
 
 
-    public static ConfirmYourOrderFragment newInstance(SubmitOrderRequestData model, Bundle bundle) {
+    public static ConfirmYourOrderFragment newInstance(PaymentMethodFragModel paymentMethodFragModel, Bundle bundle) {
         ConfirmYourOrderFragment fragment = new ConfirmYourOrderFragment();
         Bundle args = bundle;
-        args.putSerializable(ARG_PARAM1, model);
+        args.putParcelable(ARG_PARAM1, paymentMethodFragModel);
         fragment.setArguments(args);
         return fragment;
     }
@@ -111,12 +132,12 @@ public class ConfirmYourOrderFragment extends Fragment implements Callback<Submi
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         if (getArguments() != null) {
-            mPaymentMethod = (PaymentMethod) getArguments().getParcelable("payment_data");
             mSubmitOrderRequestData = (SubmitOrderRequestData) getArguments().getSerializable(ARG_PARAM1);
             mUsersBean = (MultipleProfileData.UsersBean) getArguments().getSerializable("user_data");
             mCartData = (CartModel) getArguments().getSerializable("cart_data");
             orderID = getArguments().getString("order_id");
             paymentSecret = getArguments().getString("payment_secret");
+            paymentMethodModel = (PaymentMethodFragModel) getArguments().getParcelable(ARG_PARAM1);
         }
     }
 
@@ -136,77 +157,107 @@ public class ConfirmYourOrderFragment extends Fragment implements Callback<Submi
         setCartAdapter();
         setTaxData();
         setShippingInfo();
-        setPaymentInfo();
 
         binding.confirmButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (!mPaymentMethod.getInline_credit_card()) {
-                    if (mSubmitOrderRequestData != null && TextUtils.isEmpty(paymentSecret)) {
-                        mSubmitOrderRequestData.setNotes(binding.messgae.getText().toString().trim());
-                        dialog.loading(mContext.getResources().getString(R.string.loading));
-                        mSubmitOrderRequestData.setProfileId(((Checkout) mContext).profileId);
-                        RetrofitCalls.submitOrder(mContext, ConfirmYourOrderFragment.this, mSubmitOrderRequestData);
-                    }
-                } else if (doValidation()) {
-                    /* if (mSubmitOrderRequestData != null && TextUtils.isEmpty(paymentSecret)) {*/
-                    mSubmitOrderRequestData.setNotes(binding.messgae.getText().toString().trim());
+                SubmitOrderRequestData requestData = new SubmitOrderRequestData();
+                requestData.setUserId(AppSharedPref.getCustomerId(mContext));
+                requestData.setCompanyId(AppSharedPref.getCompanyId(mContext));
+                requestData.setPaymentId(getSelectedPaymentMethod().getPaymentId());
+                requestData.setProfileId(((Checkout) mContext).profileId);
+                requestData.setGc(AppSharedPref.getGiftCode(mContext).toString().replaceAll(" ", ""));
+                requestData.setShippingId(((Checkout) mContext).shippingMethodCode);
+                requestData.setLanguageCode(AppSharedPref.getLanguageCode(mContext));
+                requestData.setCurrencyCode(AppSharedPref.getCurrencyCode(mContext));
+                mSubmitOrderRequestData = requestData;
+                if (mSubmitOrderRequestData != null && TextUtils.isEmpty(paymentSecret)) {
                     dialog.loading(mContext.getResources().getString(R.string.loading));
                     mSubmitOrderRequestData.setProfileId(((Checkout) mContext).profileId);
-                    mSubmitOrderRequestData.setCardNumber(binding.etCreditCardNumber.getText().toString());
-                    mSubmitOrderRequestData.setMonth(binding.etCreditCardMonth.getText().toString());
-                    mSubmitOrderRequestData.setYear(binding.etCreditCardYear.getText().toString());
-                    mSubmitOrderRequestData.setCvv(binding.etCreditCardCvv.getText().toString());
-                    mSubmitOrderRequestData.setName(binding.etCreditCardName.getText().toString());
                     RetrofitCalls.submitOrder(mContext, ConfirmYourOrderFragment.this, mSubmitOrderRequestData);
-                    /*   } else {
-
-                     *//*PaymentMethodCreateParams params = binding.cardInputWidget.getPaymentMethodCreateParams();
-                    if (params != null) {
-                        dialog.loading(mContext.getResources().getString(R.string.loading));
-                        ConfirmPaymentIntentParams confirmParams = ConfirmPaymentIntentParams
-                                .createWithPaymentMethodCreateParams(params, paymentSecret);
-                        stripe = new Stripe(
-                                mContext,
-                                PaymentConfiguration.getInstance(mContext).getPublishableKey()
-                        );
-                        stripe.confirmPayment(ConfirmYourOrderFragment.this, confirmParams);
-                    }*//*
-                    }*/
                 }
             }
         });
+
+        setGDPRData(paymentMethodModel.getGdpr());
+        if (paymentMethodModel != null && paymentMethodModel.getPaymentMethod() != null) {
+            setAdapter();
+        }
         return binding.getRoot();
     }
 
-    private boolean doValidation() {
-        if (binding.etCreditCardNumber.getText().length() < 1) {
-            Helper.showErrorToast(mContext, getResources().getString(R.string.enter_card_number));
-            return false;
-        } else if (binding.etCreditCardNumber.getText().length() < 19) {
-            Helper.showErrorToast(mContext, getResources().getString(R.string.enter_card_full_number));
-            return false;
-        } else if (binding.etCreditCardMonth.getText().length() < 1) {
-            Helper.showErrorToast(mContext, getResources().getString(R.string.enter_month));
-            return false;
-        } else if (binding.etCreditCardYear.getText().length() < 1) {
-            Helper.showErrorToast(mContext, getResources().getString(R.string.enter_year));
-            return false;
-        } else if (binding.etCreditCardYear.getText().length() < 2) {
-            Helper.showErrorToast(mContext, getResources().getString(R.string.enter_complete_year));
-            return false;
-        } else if (binding.etCreditCardCvv.getText().length() < 1) {
-            Helper.showErrorToast(mContext, getResources().getString(R.string.enter_cvv_number));
-            return false;
-        } else if (binding.etCreditCardCvv.getText().length() < 3) {
-            Helper.showErrorToast(mContext, getResources().getString(R.string.enter_cvv_number_three_digits));
-            return false;
-        } else if (binding.etCreditCardName.getText().length() < 1) {
-            Helper.showErrorToast(mContext, getResources().getString(R.string.enter_card_name));
-            return false;
+    private PaymentMethodAdapter paymentMethodAdapter;
+
+    private void setAdapter() {
+        binding.rvPaymentMrthod.setLayoutManager(new LinearLayoutManager(mContext));
+        boolean isSelected = false;
+        for (int i = 0; i < paymentMethodModel.getPaymentMethod().size(); i++) {
+            if (paymentMethodModel.getPaymentMethod().get(i).isSelected()) {
+                isSelected = true;
+                break;
+            }
         }
-        return true;
+        if (!isSelected) {
+            paymentMethodModel.getPaymentMethod().get(0).setSelected(true);
+        }
+
+        final List<PaymentMethod> paymentMethods = paymentMethodModel.getPaymentMethod();
+
+        List<PaymentMethod> filteredMethods = new ArrayList<>();
+        for (PaymentMethod method : paymentMethods) {
+            if (!"ec_apple_pay.php".equals(method.getPaymentProcessor())) {
+                filteredMethods.add(method);
+            }
+        }
+
+        paymentMethodAdapter = new PaymentMethodAdapter(mContext, filteredMethods);
+        binding.rvPaymentMrthod.setAdapter(paymentMethodAdapter);
     }
+
+    private PaymentMethod getSelectedPaymentMethod() {
+        return paymentMethodAdapter.getSelectedPaymentMethod();
+    }
+
+    private void setGDPRData(final GDPR gdpr) {
+        if (gdpr != null && gdpr.getShortAgreement() != null) {
+            String test = gdpr.getShortAgreement().substring(gdpr.getShortAgreement().indexOf(">") + 1, gdpr.getShortAgreement().lastIndexOf("<"));
+            SpannableString ss = new SpannableString(Html.fromHtml(gdpr.getShortAgreement()));
+            ClickableSpan clickableSpan = new ClickableSpan() {
+                @Override
+                public void onClick(View textView) {
+                    showDialog(gdpr.getFullAgreement());
+                }
+
+                @Override
+                public void updateDrawState(TextPaint ds) {
+                    super.updateDrawState(ds);
+                    ds.setUnderlineText(true);
+                }
+            };
+            Log.d("TAG", "setGDPRData: " + test + "-->");
+            ss.setSpan(clickableSpan, ss.toString().indexOf(test), ss.length(), Spanned.SPAN_INCLUSIVE_INCLUSIVE);
+
+            binding.checkbox.setText(ss);
+            binding.checkbox.setMovementMethod(LinkMovementMethod.getInstance());
+            binding.checkbox.setHighlightColor(Color.TRANSPARENT);
+        } else {
+            binding.checkbox.setChecked(true);
+            binding.registerGDPRLayout.setVisibility(View.GONE);
+        }
+    }
+
+    private void showDialog(String fullAgreement) {
+        Dialog dialog = new Dialog(getContext());
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.aggrement_dialog);
+        Window window = dialog.getWindow();
+        assert window != null;
+        window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        WebView webView = (WebView) dialog.findViewById(R.id.webView);
+        webView.loadData(fullAgreement, "text/html", "UTF-8");
+        dialog.show();
+    }
+
 
     @Override
     public void onResume() {
@@ -214,101 +265,6 @@ public class ConfirmYourOrderFragment extends Fragment implements Callback<Submi
         ((Checkout) mContext).setToolBarTitle(((Checkout) mContext).actionBar, mContext.getString(R.string.place_order));
     }
 
-    private void setPaymentInfo() {
-        if (mPaymentMethod != null) {
-            if (!mPaymentMethod.getInline_credit_card()) {
-                binding.llPaymentInfo.setVisibility(View.VISIBLE);
-                binding.llPaymentInfoCard.setVisibility(View.GONE);
-                binding.tvPaymentMethod.setText(mPaymentMethod.getPayment() + "\n" + mPaymentMethod.getDescription());
-            } else {
-                binding.llPaymentInfo.setVisibility(View.GONE);
-                binding.llPaymentInfoCard.setVisibility(View.VISIBLE);
-                setCardNumberListner(mPaymentMethod.getCredit_card_fields());
-            }
-
-        } else {
-            binding.llPaymentInfo.setVisibility(View.GONE);
-//            binding.cardInputWidget.setShouldShowPostalCode(false);
-//            binding.cardInputWidget.setVisibility(View.VISIBLE);
-        }
-    }
-
-    private void setCardNumberListner(CreditCardFieldsBean credit_card_fields) {
-        if (credit_card_fields != null) {
-            binding.etCreditCardNumberLabel.setText(credit_card_fields.getCard_number_label());
-            binding.etCreditCardNumber.setHint(credit_card_fields.getCard_number_placeholder());
-            binding.etCreditCardExpiryLabel.setText(credit_card_fields.getCard_expiry_label());
-            binding.etCreditCardMonth.setHint(credit_card_fields.getCard_month_placeholder());
-            binding.etCreditCardYear.setHint(credit_card_fields.getCard_year_placeholder());
-            binding.etCreditCardName.setHint(credit_card_fields.getCard_name_placeholder());
-            binding.etCreditCardNameLabel.setText(credit_card_fields.getCard_name_label());
-        }
-        binding.etCreditCardNumber.addTextChangedListener(new TextWatcher() {
-
-            private static final int TOTAL_SYMBOLS = 19; // size of pattern 0000-0000-0000-0000
-            private static final int TOTAL_DIGITS = 16; // max numbers of digits in pattern: 0000 x 4
-            private static final int DIVIDER_MODULO = 5; // means divider position is every 5th symbol beginning with 1
-            private static final int DIVIDER_POSITION = DIVIDER_MODULO - 1; // means divider position is every 4th symbol beginning with 0
-            private static final char DIVIDER = ' ';
-
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                // noop
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                // noop
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-                if (!isInputCorrect(s, TOTAL_SYMBOLS, DIVIDER_MODULO, DIVIDER)) {
-                    s.replace(0, s.length(), buildCorrectString(getDigitArray(s, TOTAL_DIGITS), DIVIDER_POSITION, DIVIDER));
-                }
-            }
-
-            private boolean isInputCorrect(Editable s, int totalSymbols, int dividerModulo, char divider) {
-                boolean isCorrect = s.length() <= totalSymbols; // check size of entered string
-                for (int i = 0; i < s.length(); i++) { // check that every element is right
-                    if (i > 0 && (i + 1) % dividerModulo == 0) {
-                        isCorrect &= divider == s.charAt(i);
-                    } else {
-                        isCorrect &= Character.isDigit(s.charAt(i));
-                    }
-                }
-                return isCorrect;
-            }
-
-            private String buildCorrectString(char[] digits, int dividerPosition, char divider) {
-                final StringBuilder formatted = new StringBuilder();
-
-                for (int i = 0; i < digits.length; i++) {
-                    if (digits[i] != 0) {
-                        formatted.append(digits[i]);
-                        if ((i > 0) && (i < (digits.length - 1)) && (((i + 1) % dividerPosition) == 0)) {
-                            formatted.append(divider);
-                        }
-                    }
-                }
-
-                return formatted.toString();
-            }
-
-            private char[] getDigitArray(final Editable s, final int size) {
-                char[] digits = new char[size];
-                int index = 0;
-                for (int i = 0; i < s.length() && index < size; i++) {
-                    char current = s.charAt(i);
-                    if (Character.isDigit(current)) {
-                        digits[index] = current;
-                        index++;
-                    }
-                }
-                return digits;
-            }
-        });
-    }
 
     private void setShippingInfo() {
         binding.tvName.setText(mUsersBean.getProfile_name());
@@ -504,117 +460,4 @@ public class ConfirmYourOrderFragment extends Fragment implements Callback<Submi
 //        stripe.onPaymentResult(requestCode, data, new PaymentResultCallback(((Checkout) mContext)));
 
     }
-
-/*
-    // ...
-
-    private final class PaymentResultCallback
-            implements ApiResultCallback<PaymentIntentResult>, RetrofitCustomCallbackSubmitStripeOrder.RetrofitCallback {
-        @NonNull
-        private final WeakReference<Checkout> activityRef;
-
-        PaymentResultCallback(@NonNull Checkout activity) {
-            activityRef = new WeakReference<>(activity);
-        }
-
-        @Override
-        public void onSuccess(@NonNull PaymentIntentResult result) {
-            final Checkout activity = activityRef.get();
-            if (activity == null) {
-                return;
-            }
-
-            PaymentIntent paymentIntent = result.getIntent();
-            PaymentIntent.Status status = paymentIntent.getStatus();
-            if (status == PaymentIntent.Status.Succeeded) {
-                // Payment completed successfully
-                Gson gson = new GsonBuilder().setPrettyPrinting().create();
-                Helper.showSuccessToast(mContext, "Payment completed");
-                SubmitStripeOrderRequestData requestData = new SubmitStripeOrderRequestData();
-                requestData.setOrder_id(orderId);
-                requestData.setUserId(AppSharedPref.getCustomerId(mContext));
-                requestData.setLanguageCode(AppSharedPref.getLanguageCode(mContext));
-                requestData.setPaymentIntent(gson.toJson(paymentIntent));
-                requestData.setNotes(binding.messgae.getText().toString().trim());
-                dialog.loading(mContext.getResources().getString(R.string.loading));
-                new RetrofitCustomCallbackSubmitStripeOrder(mContext, this, requestData);
-              *//*  activity.displayAlert(
-                        "Payment completed",
-                        gson.toJson(paymentIntent),
-                        true
-                );*//*
-            } else if (status == PaymentIntent.Status.RequiresPaymentMethod) {
-                // Payment failed
-                dialog.errorType("Payment failed",
-                        Objects.requireNonNull(paymentIntent.getLastPaymentError()).getMessage());
-//                Helper.showErrorToast(mContext, );
-*//*
-                activity.displayAlert(
-                        "Payment failed",
-                        Objects.requireNonNull(paymentIntent.getLastPaymentError()).getMessage(),
-                        false
-                );*//*
-            }
-        }
-
-        @Override
-        public void onError(@NonNull Exception e) {
-            final Checkout activity = activityRef.get();
-            if (activity == null) {
-                return;
-            }
-            // Payment request failed – allow retrying using the same payment method
-//            Helper.showErrorToast(mContext, "Error :- " + e.getMessage());
-            Helper.showErrorToast(mContext, "Wrong payment information. Please try again.");
-//            getActivity().onBackPressed();
-//            activity.displayAlert("Error", e.toString(), false);
-        }
-
-        @Override
-        public void onSuccess(SubmitStripeOrderResponseData response) {
-            if (dialog != null)
-                dialog.dismiss();
-            if (response != null) {
-                if (!response.isSuccess()) {
-                    dialog.errorType(null, response.getMessage());
-                } else {
-                    String orderId = response.getOrderId();
-                    if (AppSharedPref.getGuestOrderID(mContext).isEmpty())
-                        AppSharedPref.setGuestOrderID(mContext, response.getOrderId());
-                    else
-                        AppSharedPref.setGuestOrderID(mContext, AppSharedPref.getGuestOrderID(mContext) + "," + response.getOrderId());
-
-                    AppSharedPref.setCartCount(mContext, "0");
-                    if (!AppSharedPref.getWalletCartId(mContext).isEmpty()) {
-                        Helper.deleteWalletCartData(mContext);
-                    }
-                    // update Wallet info
-                *//*if (applyWalletCash) {
-                    AppSharedPref.setWalletAmount(mContext, currentWalletBalance);
-                    AppSharedPref.setWalletFormatedAmount(mContext, paymentMethodModel.getCurrencyCode() + currentWalletBalance);
-                }*//*
-                    AppSharedPref.setAfterCoupanCodeTotal(mContext, "");
-                    Set<String> coupanCode = AppSharedPref.getGiftCode(mContext);
-                    coupanCode.clear();
-                    AppSharedPref.setGiftCode(mContext, coupanCode);
-                    Intent intent = new Intent(mContext, OrderCompleteActivity.class);
-                    intent.putExtra("order_id", orderId);
-                    intent.putExtra("address", binding.tvAddress.getText().toString());
-                    intent.putExtra("total_amount", mCartData.getCart().getFormatTotal());
-                    intent.putExtra("message", response.getMessage());
-                    intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                    startActivity(intent);
-                    ((Checkout) mContext).setResult(Activity.RESULT_OK);
-                    ((Checkout) mContext).finish();
-                    Cart.cartObject.finish();
-                }
-                }
-            else {
-                Helper.showErrorToast(mContext, "Server Error");
-                if (dialog != null)
-                    dialog.dismiss();
-            }
-        }
-    }*/
-
 }

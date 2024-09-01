@@ -7,6 +7,7 @@ import com.gp.customer.ApplicationConstant;
 import com.gp.customer.BuildConfig;
 import com.gp.customer.databasehandler.DataBaseConstant;
 import com.gp.customer.handler.checkout.SubmitPaytabOrderRequestData;
+import com.gp.customer.handler.order.ReorderRequestData;
 import com.gp.customer.helper.AppSharedPref;
 import com.gp.customer.helper.Helper;
 import com.gp.customer.model.AddToCartResponseModel;
@@ -748,6 +749,20 @@ public class RetrofitCalls {
                 , AppSharedPref.getCurrencyCode(mContext)
                 , requestData
         );
+        call.enqueue(callback);
+    }
+
+    public static void reorder(Context mContext, Callback<NormalResponse> callback, ReorderRequestData requestData, String orderId){
+        requestData.setLangCode(AppSharedPref.getLanguageCode(mContext));
+        requestData.setCurrencyCode(AppSharedPref.getCurrencyCode(mContext));
+        requestData.setUserId(AppSharedPref.getCustomerId(mContext));
+
+        Call<NormalResponse> call = RetrofitClient.getClient(mContext).create(ApiInterface.class).reorder(
+                Helper.getAuthToken(),
+                orderId,
+                requestData
+        );
+
         call.enqueue(callback);
     }
 

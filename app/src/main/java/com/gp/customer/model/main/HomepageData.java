@@ -2,6 +2,7 @@ package com.gp.customer.model.main;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.text.TextUtils;
 
 import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
@@ -164,7 +165,13 @@ public class HomepageData implements Parcelable {
     }
 
     public List<Category> getCategories() {
-        return categories;
+        List<Category> categoryList = new ArrayList<>();
+        for (int i = 0; i < categories.size(); i++) {
+            if (!TextUtils.isEmpty(categories.get(i).getIconImages())) {
+                categoryList.add(categories.get(i));
+            }
+        }
+        return  categoryList;
     }
 
     public void setCategories(List<Category> categories) {

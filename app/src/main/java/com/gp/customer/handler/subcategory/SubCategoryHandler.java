@@ -2,6 +2,7 @@ package com.gp.customer.handler.subcategory;
 
 import android.content.Context;
 import android.content.Intent;
+import android.util.Log;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 

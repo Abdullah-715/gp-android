@@ -4,6 +4,8 @@ import android.app.Activity;
 
 import androidx.databinding.DataBindingUtil;
 
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 
@@ -182,6 +184,8 @@ public class ViewOrderDetails extends Fragment implements Callback<OrderDetailsM
                     fragmentView.appliedCouponsLayout.addView(promoTextView);
                 }
             fragmentView.myproreviewprogress.setVisibility(View.GONE);
+            int color = Color.parseColor(orderDetailModel.getStatusColor());
+            fragmentView.stateTextView.setBackground(new ColorDrawable(color));
         }
     }
 

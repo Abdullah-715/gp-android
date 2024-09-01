@@ -468,5 +468,7 @@
     <string name="three_d_secure_auth">3-D Secure Auth</string>
     <string name="payment_failed">عملية الدفع لم تتم بنجاح. فشل الطلب.</string>
     <string name="select_an_item">اختر عنصر</string>
+    <string name="reorder">إعادة طلب</string>
+    <string name="home_title">بالجملة أرخص لك</string>
 
 </resources>

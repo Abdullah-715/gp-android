@@ -1,6 +1,7 @@
 package com.gp.customer.connection;
 
 import com.gp.customer.handler.checkout.SubmitPaytabOrderRequestData;
+import com.gp.customer.handler.order.ReorderRequestData;
 import com.gp.customer.model.AddToCartResponseModel;
 import com.gp.customer.model.AdvanceLoginResponse;
 import com.gp.customer.model.GetProfileCountryResponse;
@@ -672,5 +673,12 @@ public interface ApiInterface {
             , @Query("lang_code") String langCode
             , @Query("currency_code") String currencyCode
     );
+
+    @PUT(SMARTAPP_GET_ORDER_DETAIL_DATA)
+    Call<NormalResponse> reorder(
+            @Header("Authorization") String authkey
+            , @Path("orderId") String orderId
+            , @Body ReorderRequestData requestData
+            );
 
 }

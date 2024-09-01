@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:bind="http://schemas.android.com/apk/res-auto">
+    xmlns:bind="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/background_color"
+        android:background="@color/colorWhite"
         android:orientation="vertical">
 
         <androidx.core.widget.NestedScrollView
@@ -21,19 +22,6 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="10dp">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:gravity="center"
-                    android:padding="10dp"
-                    android:text="@string/confirm_your_order"
-                    android:textAppearance="?android:attr/textAppearanceLarge"
-                    android:textColor="@color/primary_text_color"
-                    android:textSize="@dimen/text_size_large"
-                    android:textStyle="bold" />
-
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -52,472 +40,68 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
-                            android:background="@color/black"
-                            android:gravity="center"
-                            android:padding="10dp"
-                            android:text="@string/payment_information"
-                            android:textAppearance="?android:attr/textAppearanceLarge"
-                            android:textColor="@color/colorWhite"
-                            android:textSize="@dimen/text_size_large" />
-
-                        <LinearLayout
-                            android:id="@+id/llPaymentInfo"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:visibility="gone">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-medium"
-                                android:padding="10dp"
-                                android:text="@string/payment_method_heading"
-                                android:textColor="@color/black"
-                                android:textSize="14sp" />
-
-                            <TextView
-                                android:id="@+id/tvPaymentMethod"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:paddingLeft="10dp"
-                                android:paddingRight="10dp"
-                                android:paddingBottom="5dp"
-                                android:textColor="@color/grey_700"
-                                android:textSize="14sp" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:id="@+id/llPaymentInfoCard"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:padding="10dp"
-                            android:visibility="visible">
-
-                            <TextView
-                                android:id="@+id/etCreditCardNumberLabel"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="10dp"
-                                android:fontFamily="sans-serif-medium"
-                                android:text="@string/credit_card"
-                                android:textColor="@color/primary_color"
-                                android:textSize="16sp"
-                                android:textStyle="bold" />
-
-                            <EditText
-                                android:id="@+id/etCreditCardNumber"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="5dp"
-                                android:background="@drawable/etit_text_stroke_border"
-                                android:hint="1234 1234 1234 1234"
-                                android:imeOptions="actionNext"
-                                android:layoutDirection="ltr"
-                                android:padding="10dp"
-                                android:singleLine="true"
-                                android:textColorHint="#9F9F9F" />
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="10dp"
-                                android:orientation="horizontal">
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="0.7"
-                                    android:orientation="vertical">
-
-                                    <TextView
-                                        android:id="@+id/etCreditCardExpiryLabel"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:fontFamily="sans-serif-medium"
-                                        android:text="@string/expiry_date_mm_yyyy"
-                                        android:textColor="@color/primary_color"
-                                        android:textSize="16sp"
-                                        android:textStyle="bold" />
-
-                                    <LinearLayout
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:orientation="horizontal">
-
-                                        <EditText
-                                            android:id="@+id/etCreditCardMonth"
-                                            android:layout_width="0dp"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginTop="5dp"
-                                            android:layout_weight="0.5"
-                                            android:background="@drawable/etit_text_stroke_border"
-                                            android:hint="12"
-                                            android:imeOptions="actionNext"
-                                            android:inputType="number"
-                                            android:layoutDirection="ltr"
-                                            android:maxLength="2"
-                                            android:padding="10dp"
-                                            android:singleLine="true"
-                                            android:textColorHint="#9F9F9F" />
-
-                                        <EditText
-                                            android:id="@+id/etCreditCardYear"
-                                            android:layout_width="0dp"
-                                            android:layout_height="wrap_content"
-                                            android:layout_marginStart="20dp"
-                                            android:layout_marginTop="5dp"
-                                            android:layout_marginEnd="20dp"
-                                            android:layout_weight="0.5"
-                                            android:background="@drawable/etit_text_stroke_border"
-                                            android:hint="YY"
-                                            android:imeOptions="actionNext"
-                                            android:inputType="number"
-                                            android:layoutDirection="ltr"
-                                            android:maxLength="2"
-                                            android:padding="10dp"
-                                            android:singleLine="true"
-                                            android:textColorHint="#9F9F9F" />
-
-                                    </LinearLayout>
-                                </LinearLayout>
-
-                                <LinearLayout
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="0.3"
-                                    android:orientation="vertical">
-
-                                    <TextView
-                                        android:id="@+id/etCreditCardCvvLabel"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:fontFamily="sans-serif-medium"
-                                        android:text="@string/cvv"
-                                        android:textColor="@color/primary_color"
-                                        android:textSize="16sp"
-                                        android:textStyle="bold" />
-
-                                    <EditText
-                                        android:id="@+id/etCreditCardCvv"
-                                        android:layout_width="match_parent"
-                                        android:layout_height="wrap_content"
-                                        android:layout_marginTop="5dp"
-                                        android:layout_marginEnd="20dp"
-                                        android:background="@drawable/etit_text_stroke_border"
-                                        android:hint="123"
-                                        android:imeOptions="actionNext"
-                                        android:inputType="number"
-                                        android:layoutDirection="ltr"
-                                        android:maxLength="3"
-                                        android:padding="10dp"
-                                        android:singleLine="true"
-                                        android:textColorHint="#9F9F9F" />
-                                </LinearLayout>
-
-                            </LinearLayout>
-
-                            <TextView
-                                android:id="@+id/etCreditCardNameLabel"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="10dp"
-                                android:fontFamily="sans-serif-medium"
-                                android:text="@string/name_on_card"
-                                android:textColor="@color/primary_color"
-                                android:textSize="16sp"
-                                android:textStyle="bold" />
-
-                            <EditText
-                                android:id="@+id/etCreditCardName"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="5dp"
-                                android:background="@drawable/etit_text_stroke_border"
-                                android:hint="@string/enter_name_here"
-                                android:imeOptions="actionDone"
-                                android:inputType="textPersonName"
-                                android:layoutDirection="ltr"
-                                android:padding="10dp"
-                                android:singleLine="true"
-                                android:textColorHint="#9F9F9F" />
-                        </LinearLayout>
-                    </LinearLayout>
-
-                </androidx.cardview.widget.CardView>
-
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginBottom="5dp"
-                    android:elevation="5dp"
-                    app:cardCornerRadius="5dp"
-                    app:cardUseCompatPadding="true">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:background="@color/black"
-                            android:gravity="center"
-                            android:padding="10dp"
-                            android:text="@string/product_list"
-                            android:textAppearance="?android:attr/textAppearanceLarge"
-                            android:textColor="@color/colorWhite"
-                            android:textSize="@dimen/text_size_large" />
-
-                        <androidx.recyclerview.widget.RecyclerView
-                            android:id="@+id/rvProduct"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:nestedScrollingEnabled="false" />
-
-
-                    </LinearLayout>
-
-                </androidx.cardview.widget.CardView>
-
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="10dp"
-                    android:elevation="5dp"
-                    app:cardCornerRadius="5dp"
-                    app:cardUseCompatPadding="true">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="10dp">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:id="@+id/tvSubtotalHeader"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="Products Subtotal (10)"
-                                android:textColor="@color/grey_700"
-                                android:textSize="14sp" />
-
-                            <TextView
-                                android:id="@+id/tvSubtotal"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-medium"
-                                android:text="$ 734"
-                                android:textColor="@color/black"
-                                android:textSize="14sp" />
-
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:visibility="gone">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="@string/tax_inclusive"
-                                android:textColor="@color/grey_700"
-                                android:textSize="14sp"
-                                android:visibility="gone" />
-
-                            <TextView
-                                android:id="@+id/tvTax"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-medium"
-                                android:text="$ 734"
-                                android:textColor="@color/black"
-                                android:textSize="14sp" />
-
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="@string/discount"
-                                android:textColor="@color/grey_700"
-                                android:textSize="14sp" />
-
-                            <TextView
-                                android:id="@+id/tvDiscount"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-medium"
-                                android:text="$ 734"
-                                android:textColor="@color/black"
-                                android:textSize="14sp" />
-
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:id="@+id/llGiftCode"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:visibility="gone">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="@string/gift_discount"
-                                android:textColor="@color/grey_700"
-                                android:textSize="14sp" />
-
-                            <TextView
-                                android:id="@+id/tvGiftDiscount"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-medium"
-                                android:text="$ 734"
-                                android:textColor="@color/black"
-                                android:textSize="14sp" />
-
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:text="@string/shipping"
-                                android:textColor="@color/grey_700"
-                                android:textSize="14sp" />
-
-                            <TextView
-                                android:id="@+id/tvShipping"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-medium"
-                                android:text=""
-                                android:textColor="@color/black"
-                                android:textSize="14sp" />
-
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:paddingTop="10dp">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:fontFamily="sans-serif-medium"
-                                android:text="@string/grand_total"
-                                android:textColor="@color/grey_700"
-                                android:textSize="16sp" />
-
-                            <TextView
-                                android:id="@+id/tvGrandTotal"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-medium"
-                                android:text="$ 734"
-                                android:textColor="@color/black"
-                                android:textSize="16sp"
-                                android:textStyle="bold" />
-
-                        </LinearLayout>
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
-
-
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginBottom="5dp"
-                    android:elevation="5dp"
-                    app:cardCornerRadius="5dp"
-                    app:cardUseCompatPadding="true">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:background="@color/black"
+                            android:background="@color/grey_200"
                             android:gravity="center"
                             android:padding="10dp"
                             android:text="@string/shipping_information"
                             android:textAppearance="?android:attr/textAppearanceLarge"
-                            android:textColor="@color/colorWhite"
+                            android:textColor="@color/black"
                             android:textSize="@dimen/text_size_large" />
 
-                        <TextView
-                            android:id="@+id/tvName"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-medium"
-                            android:padding="10dp"
-                            android:textColor="@color/black"
-                            android:textSize="14sp" />
+                       <LinearLayout
+                           android:layout_width="wrap_content"
+                           android:layout_height="match_parent"
+                           android:orientation="horizontal"
+                           android:gravity="center"
+                           android:layout_margin="5dp">
+                           <ImageView
+                               android:layout_width="50dp"
+                               android:layout_height="50dp"
+                               android:src="@drawable/location_position"/>
+                           <LinearLayout
+                               android:layout_width="match_parent"
+                               android:layout_height="wrap_content"
+                               android:orientation="vertical">
+                               <TextView
+                                   android:id="@+id/tvName"
+                                   android:layout_width="match_parent"
+                                   android:layout_height="wrap_content"
+                                   android:fontFamily="sans-serif-medium"
+                                   android:padding="10dp"
+                                   android:textColor="@color/black"
+                                   android:textSize="14sp" />
 
-                        <TextView
-                            android:id="@+id/tvBuilding"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:paddingLeft="10dp"
-                            android:paddingRight="10dp"
-                            android:text="@string/building_s"
-                            android:textColor="@color/grey_700"
-                            android:textSize="14sp" />
+                               <TextView
+                                   android:id="@+id/tvBuilding"
+                                   android:layout_width="match_parent"
+                                   android:layout_height="wrap_content"
+                                   android:paddingLeft="10dp"
+                                   android:paddingRight="10dp"
+                                   android:text="@string/building_s"
+                                   android:textColor="@color/grey_700"
+                                   android:textSize="14sp" />
 
-                        <TextView
-                            android:id="@+id/tvState"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:paddingLeft="10dp"
-                            android:paddingRight="10dp"
-                            android:text="@string/state_s"
-                            android:textColor="@color/grey_700"
-                            android:textSize="14sp" />
+                               <TextView
+                                   android:id="@+id/tvState"
+                                   android:layout_width="match_parent"
+                                   android:layout_height="wrap_content"
+                                   android:paddingLeft="10dp"
+                                   android:paddingRight="10dp"
+                                   android:text="@string/state_s"
+                                   android:textColor="@color/grey_700"
+                                   android:textSize="14sp" />
 
-                        <TextView
-                            android:id="@+id/tvZone"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:paddingLeft="10dp"
-                            android:paddingRight="10dp"
-                            android:text="@string/zone_s"
-                            android:textColor="@color/grey_700"
-                            android:textSize="14sp" />
+                               <TextView
+                                   android:id="@+id/tvZone"
+                                   android:layout_width="match_parent"
+                                   android:layout_height="wrap_content"
+                                   android:paddingLeft="10dp"
+                                   android:paddingRight="10dp"
+                                   android:text="@string/zone_s"
+                                   android:textColor="@color/grey_700"
+                                   android:textSize="14sp" />
+                           </LinearLayout>
+                       </LinearLayout>
 
                         <TextView
                             android:id="@+id/tvPhone"
@@ -529,34 +113,6 @@
                             android:textColor="@color/grey_700"
                             android:textSize="14sp"
                             android:visibility="gone" />
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="20dp"
-                            android:paddingLeft="10dp"
-                            android:paddingRight="10dp"
-                            android:text="@string/your_comment"
-                            android:textColor="@color/black"
-                            android:textSize="16sp" />
-
-
-                        <EditText
-                            android:id="@+id/messgae"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginLeft="10dp"
-                            android:layout_marginTop="10dp"
-                            android:layout_marginRight="10dp"
-                            android:layout_marginBottom="10dp"
-                            android:background="@drawable/etit_text_stroke_border"
-                            android:gravity="top|left"
-                            android:inputType="textMultiLine"
-                            android:lines="3"
-                            android:padding="5dp"
-                            android:textColorHint="#9F9F9F"
-
-                            />
 
 
                         <LinearLayout
@@ -591,6 +147,268 @@
 
                 </androidx.cardview.widget.CardView>
 
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="5dp"
+                    android:elevation="5dp"
+                    app:cardCornerRadius="5dp"
+                    app:cardUseCompatPadding="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:background="@color/grey_200"
+                            android:gravity="center"
+                            android:padding="10dp"
+                            android:text="@string/product_list"
+                            android:textAppearance="?android:attr/textAppearanceLarge"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/text_size_large" />
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvProduct"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:nestedScrollingEnabled="false" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="#000000"/>
+
+                       <LinearLayout
+                           android:layout_width="match_parent"
+                           android:layout_height="wrap_content"
+                           android:orientation="vertical"
+                           android:layout_margin="10dp">
+                           <LinearLayout
+                               android:layout_width="match_parent"
+                               android:layout_height="wrap_content"
+                               android:orientation="horizontal">
+
+                               <TextView
+                                   android:id="@+id/tvSubtotalHeader"
+                                   android:layout_width="0dp"
+                                   android:layout_height="wrap_content"
+                                   android:layout_weight="1"
+                                   android:text="Products Subtotal (10)"
+                                   android:textColor="@color/grey_700"
+                                   android:textSize="14sp" />
+
+                               <TextView
+                                   android:id="@+id/tvSubtotal"
+                                   android:layout_width="wrap_content"
+                                   android:layout_height="wrap_content"
+                                   android:fontFamily="sans-serif-medium"
+                                   android:text="$ 734"
+                                   android:textColor="@color/black"
+                                   android:textSize="14sp" />
+
+                           </LinearLayout>
+
+
+
+                           <LinearLayout
+                               android:layout_width="match_parent"
+                               android:layout_height="wrap_content"
+                               android:orientation="horizontal"
+                               android:visibility="gone">
+
+                               <TextView
+                                   android:layout_width="0dp"
+                                   android:layout_height="wrap_content"
+                                   android:layout_weight="1"
+                                   android:text="@string/tax_inclusive"
+                                   android:textColor="@color/grey_700"
+                                   android:textSize="14sp"
+                                   android:visibility="gone" />
+
+                               <TextView
+                                   android:id="@+id/tvTax"
+                                   android:layout_width="wrap_content"
+                                   android:layout_height="wrap_content"
+                                   android:fontFamily="sans-serif-medium"
+                                   android:text="$ 734"
+                                   android:textColor="@color/black"
+                                   android:textSize="14sp" />
+
+                           </LinearLayout>
+
+                           <LinearLayout
+                               android:layout_width="match_parent"
+                               android:layout_height="wrap_content"
+                               android:orientation="horizontal">
+
+                               <TextView
+                                   android:layout_width="0dp"
+                                   android:layout_height="wrap_content"
+                                   android:layout_weight="1"
+                                   android:text="@string/discount"
+                                   android:textColor="@color/grey_700"
+                                   android:textSize="14sp" />
+
+                               <TextView
+                                   android:id="@+id/tvDiscount"
+                                   android:layout_width="wrap_content"
+                                   android:layout_height="wrap_content"
+                                   android:fontFamily="sans-serif-medium"
+                                   android:text="$ 734"
+                                   android:textColor="@color/black"
+                                   android:textSize="14sp" />
+
+                           </LinearLayout>
+
+                           <LinearLayout
+                               android:id="@+id/llGiftCode"
+                               android:layout_width="match_parent"
+                               android:layout_height="wrap_content"
+                               android:orientation="horizontal"
+                               android:visibility="gone">
+
+                               <TextView
+                                   android:layout_width="0dp"
+                                   android:layout_height="wrap_content"
+                                   android:layout_weight="1"
+                                   android:text="@string/gift_discount"
+                                   android:textColor="@color/grey_700"
+                                   android:textSize="14sp" />
+
+                               <TextView
+                                   android:id="@+id/tvGiftDiscount"
+                                   android:layout_width="wrap_content"
+                                   android:layout_height="wrap_content"
+                                   android:fontFamily="sans-serif-medium"
+                                   android:text="$ 734"
+                                   android:textColor="@color/black"
+                                   android:textSize="14sp" />
+
+                           </LinearLayout>
+
+                           <LinearLayout
+                               android:layout_width="match_parent"
+                               android:layout_height="wrap_content"
+                               android:orientation="horizontal">
+
+                               <TextView
+                                   android:layout_width="0dp"
+                                   android:layout_height="wrap_content"
+                                   android:layout_weight="1"
+                                   android:text="@string/shipping"
+                                   android:textColor="@color/grey_700"
+                                   android:textSize="14sp" />
+
+                               <TextView
+                                   android:id="@+id/tvShipping"
+                                   android:layout_width="wrap_content"
+                                   android:layout_height="wrap_content"
+                                   android:fontFamily="sans-serif-medium"
+                                   android:text=""
+                                   android:textColor="@color/black"
+                                   android:textSize="14sp" />
+
+                           </LinearLayout>
+
+                           <LinearLayout
+                               android:layout_width="match_parent"
+                               android:layout_height="wrap_content"
+                               android:orientation="horizontal"
+                               android:paddingTop="10dp">
+
+                               <TextView
+                                   android:layout_width="0dp"
+                                   android:layout_height="wrap_content"
+                                   android:layout_weight="1"
+                                   android:fontFamily="sans-serif-medium"
+                                   android:text="@string/grand_total"
+                                   android:textColor="@color/grey_700"
+                                   android:textSize="16sp" />
+
+                               <TextView
+                                   android:id="@+id/tvGrandTotal"
+                                   android:layout_width="wrap_content"
+                                   android:layout_height="wrap_content"
+                                   android:fontFamily="sans-serif-medium"
+                                   android:text="$ 734"
+                                   android:textColor="@color/black"
+                                   android:textSize="16sp"
+                                   android:textStyle="bold" />
+
+                           </LinearLayout>
+                       </LinearLayout>
+
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="5dp"
+                    android:elevation="5dp"
+                    app:cardCornerRadius="5dp"
+                    app:cardUseCompatPadding="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:background="@color/grey_200"
+                            android:gravity="center"
+                            android:padding="10dp"
+                            android:text="@string/payment_information"
+                            android:textAppearance="?android:attr/textAppearanceLarge"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/text_size_large" />
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvPaymentMrthod"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <LinearLayout
+                            android:id="@+id/llPaymentInfoCard"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="10dp"
+                            android:visibility="visible"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/registerGDPR_Layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_normal"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <CheckBox
+                            android:id="@+id/checkbox"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:checked="false"
+                            android:text="@string/i_agree_to_have_my_personal_data_processed_as_follows"
+                            tools:text="GDPR setting" />
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
 
                 <ImageView
                     android:layout_width="match_parent"
@@ -599,24 +417,25 @@
                     android:layout_marginBottom="20dp"
                     bind:srcCompat="@drawable/ic_checkout_four" />
 
+                <TextView
+                    android:id="@+id/confirm_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/background_yellow"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:padding="10dp"
+                    android:text="@string/confirm_order"
+                    android:textColor="@color/colorWhite" />
 
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
 
-        <TextView
-            android:id="@+id/confirm_button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
-            android:layout_marginLeft="10dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginRight="10dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/background_yellow"
-            android:fontFamily="sans-serif-medium"
-            android:gravity="center"
-            android:padding="10dp"
-            android:text="@string/confirm_order"
-            android:textColor="@color/colorWhite" />
+
     </LinearLayout>
 </layout>

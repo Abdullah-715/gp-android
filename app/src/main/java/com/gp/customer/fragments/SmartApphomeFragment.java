@@ -288,13 +288,7 @@ public class SmartApphomeFragment extends Fragment implements Callback<HomepageD
         try {
             mainBinding.featuredCategoryRV.setLayoutManager(new LinearLayoutManager(mContext, LinearLayoutManager.HORIZONTAL, getResources().getBoolean(R.bool.is_right_to_left)));
             mainBinding.featuredCategoryRV.setNestedScrollingEnabled(false);
-            List<Category> categoryList = new ArrayList<>();
-            for (int i = 0; i < mainData.getCategories().size(); i++) {
-                if (!TextUtils.isEmpty(mainData.getCategories().get(i).getIconImages())) {
-                    categoryList.add(mainData.getCategories().get(i));
-                }
-            }
-            mainBinding.featuredCategoryRV.setAdapter(new FeaturedCategoriesRvAdapter(mContext, categoryList));
+            mainBinding.featuredCategoryRV.setAdapter(new FeaturedCategoriesRvAdapter(mContext, mainData.getCategories()));
         } catch (Exception e) {
             e.printStackTrace();
             BaseActivity.trackerObject.trackException(e, getActivity());
