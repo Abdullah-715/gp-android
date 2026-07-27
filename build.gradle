@@ -1,48 +1,40 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
+//
+//plugins {
+//    id 'com.android.application' version '8.5.2' apply false
+//}
 
 buildscript {
     repositories {
         google()
-        jcenter()
-        maven {
-            url 'https://maven.google.com/'
-//            name 'Google'
-        }
-        maven { url 'https://maven.fabric.io/public' }
-        maven { url 'https://jitpack.io' }
-        maven { url 'https://pay.cards/maven' }
-    }
-    dependencies {
-        classpath 'com.android.tools.build:gradle:7.3.1'
-        classpath 'com.google.gms:google-services:4.3.14'
-        classpath 'com.google.firebase:firebase-crashlytics-gradle:2.9.2'
-//        classpath 'me.tatarka:gradle-retrolambda:3.7.0'
-
-        // NOTE: Do not place your application dependencies here; they belong
-        // in the individual module build.gradle files
-    }
-}
-
-allprojects {
-    repositories {
-        google()
-        jcenter()
         mavenCentral()
-        maven { url "https://jitpack.io" }
-        maven {
-            url 'https://maven.google.com/'
-        }
-        maven { url 'https://maven.fabric.io/public' }
+        maven { url 'https://jitpack.io' }
+//        maven { url 'https://pay.cards/maven' }
+
     }
 
-    // Allow 1000 errors.
-//    gradle.projectsEvaluated {
-//        tasks.withType(JavaCompile) {
-//            options.compilerArgs << "-Xmaxerrs" << "1000"
-//        }
-//    }
+    dependencies {
+        // ✅ Use a valid and stable Android Gradle Plugin version
+        classpath 'com.android.tools.build:gradle:8.9.3'
+
+        // ✅ Google & Firebase Gradle plugins (modern versions)
+        classpath 'com.google.gms:google-services:4.5.0'
+        classpath 'com.google.firebase:firebase-crashlytics-gradle:3.0.7'
+
+        // NOTE: Application dependencies go in module-level build.gradle files
+    }
 }
 
-task clean(type: Delete) {
-    delete rootProject.buildDir
+// ✅ Recommended modern syntax for Gradle 8.x
+//allprojects {
+//    repositories {
+//        google()
+//        mavenCentral()
+//        maven { url 'https://jitpack.io' }
+//        maven { url 'https://pay.cards/maven' }
+//    }
+//}
+
+tasks.register("clean", Delete) {
+    delete(rootProject.buildDir)
 }

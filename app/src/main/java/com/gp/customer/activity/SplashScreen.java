@@ -18,7 +18,7 @@ import com.gp.customer.model.main.ActiveCurrency;
 import com.gp.customer.model.main.ActiveLanguage;
 import com.google.gson.Gson;
 import com.gp.customer.ApplicationConstant;
-import com.gp.customer.BuildConfig;
+//import com.gp.customer.BuildConfig;
 import com.gp.customer.R;
 import com.gp.customer.connection.RetrofitCalls;
 import com.gp.customer.connection.RetrofitCustomCallback;
@@ -90,7 +90,7 @@ public class SplashScreen extends Activity implements Callback<HomepageData>, Re
 
     public void getHomepageData() {
 
-        if (mLatestVersionName != null && Double.parseDouble(BuildConfig.VERSION_NAME) < Double.parseDouble(mLatestVersionName)) {
+        if (mLatestVersionName != null && Double.parseDouble("1.0.0") < Double.parseDouble(mLatestVersionName)) {
             openCheckerDialog();
         } else {
             getIntentData();

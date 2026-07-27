@@ -21,6 +21,7 @@ import com.gp.customer.connection.RetrofitCalls;
 import com.gp.customer.fragments.ViewOrderDetails;
 import com.gp.customer.handler.order.ReorderRequestData;
 import com.gp.customer.model.NormalResponse;
+import com.gp.customer.model.ReorderResponse;
 import com.gp.customer.model.requestmodel.AddToCartRequest;
 import com.gp.customer.model.requestmodel.ProductData;
 
@@ -35,9 +36,11 @@ import retrofit2.Response;
  * Created by ashwini.gupta on 19/6/17.
  */
 
-public class MyOrderHandler implements Callback<NormalResponse> {
+public class MyOrderHandler implements Callback<ReorderResponse> {
     private Context mContext;
     private ViewGroup mContainer;
+    private String orderId;
+
     SweetAlertDialog pDialog;
     View view;
 
@@ -65,6 +68,7 @@ public class MyOrderHandler implements Callback<NormalResponse> {
 
     public void onClickReorder(View view, String orderId) {
         this.view = view;
+        this.orderId = orderId;
         pDialog = new SweetAlertDialog(mContext, SweetAlertDialog.PROGRESS_TYPE);
         pDialog.getProgressHelper().setBarColor(Color.parseColor("#A5DC86"));
         pDialog.setTitleText(mContext.getString(R.string.dialog_adding));
@@ -73,29 +77,213 @@ public class MyOrderHandler implements Callback<NormalResponse> {
         ReorderRequestData requestData = new ReorderRequestData();
         RetrofitCalls.reorder(mContext, this, requestData, orderId);
     }
+// OLD RESPONSE
+//    @Override
+//    public void onResponse(Call<NormalResponse> call, Response<NormalResponse> response) {
+//
+//        if(response.isSuccessful()){
+//            if (pDialog != null) {
+//                pDialog.dismiss();
+//            }
+//        }
+//
+//        if (response.body().getError()) {
+//            new SweetAlertDialogUtil(mContext).errorType(mContext.getString(R.string.opps), response.body().getMessage());
+//
+//        } else {
+//            Intent menuIntent = new Intent(mContext, Cart.class);
+//            menuIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+//            mContext.startActivity(menuIntent);
+//        }
+//
+//    }
 
+    //! NEW RESPONSE
+//    @Override
+//public void onResponse(Call<ReorderResponse> call, Response<ReorderResponse> response) {
+//
+//    if (pDialog != null) {
+//        pDialog.dismiss();
+//    }
+//
+//    if (!response.isSuccessful() || response.body() == null) {
+//        new SweetAlertDialogUtil(mContext)
+//                .errorType("Error", "Something went wrong");
+//        return;
+//    }
+//
+//    ReorderResponse reorderResponse = response.body();
+//
+//    if (reorderResponse.isStockIssue()) {
+//
+//        new SweetAlertDialog(mContext, SweetAlertDialog.WARNING_TYPE)
+//                .setTitleText("Stock Issue")
+//                .setContentText(reorderResponse.getMessage())
+//                .show();
+//
+//    } else {
+//
+//        Intent menuIntent = new Intent(mContext, Cart.class);
+//        menuIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+//        mContext.startActivity(menuIntent);
+//    }
+//}
+//
+//
     @Override
-    public void onResponse(Call<NormalResponse> call, Response<NormalResponse> response) {
+    public void onResponse(Call<ReorderResponse> call, Response<ReorderResponse> response) {
 
-        if(response.isSuccessful()){
-            if (pDialog != null) {
-                pDialog.dismiss();
+        if (pDialog != null) {
+            pDialog.dismiss();
+        }
+
+        if (!response.isSuccessful() || response.body() == null) {
+            new SweetAlertDialogUtil(mContext)
+                    .errorType("Error", "Something went wrong");
+            return;
+        }
+
+        ReorderResponse reorderResponse = response.body();
+        if (reorderResponse.isStockIssue()) {
+
+            showStockDialog(reorderResponse);
+
+        } else {
+
+            callExtendOrderApi();
+        }
+//        if (reorderResponse.isStockIssue()) {
+//
+//            String message = buildStockMessage(reorderResponse);
+//
+//            new SweetAlertDialog(mContext, SweetAlertDialog.WARNING_TYPE)
+//                    .setTitleText("Stock Issue")
+////                    .setContentText(reorderResponse.getMessage())
+//                    .setContentText(message)
+//
+//                    .setConfirmText("Continue")
+//                    .setCancelText("Close")
+//                    .showCancelButton(true)
+//
+//                    .setConfirmClickListener(sDialog -> {
+//
+//                        sDialog.dismissWithAnimation();
+//
+//                        Intent menuIntent = new Intent(mContext, Cart.class);
+//                        menuIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+//                        mContext.startActivity(menuIntent);
+//
+//                    })
+//
+//                    .setCancelClickListener(sDialog -> {
+//                        sDialog.dismissWithAnimation();
+//                    })
+//
+//                    .show();
+//
+//
+//        } else {
+//
+//            Intent menuIntent = new Intent(mContext, Cart.class);
+//            menuIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+//            mContext.startActivity(menuIntent);
+//        }
+    }
+    @Override
+    public void onFailure(Call<ReorderResponse> call, Throwable t) {
+
+        if (pDialog != null) {
+            pDialog.dismiss();
+        }
+
+        new SweetAlertDialogUtil(mContext)
+                .errorType("Error", "Network error");
+    }
+    private void showStockDialog(ReorderResponse reorderResponse) {
+
+        new SweetAlertDialog(mContext, SweetAlertDialog.WARNING_TYPE)
+                .setTitleText("Some items unavailable")
+                .setContentText(buildStockMessage(reorderResponse))
+                .setConfirmText("Continue")
+                .setCancelText("Close")
+                .showCancelButton(true)
+
+                .setConfirmClickListener(sDialog -> {
+
+                    sDialog.dismissWithAnimation();
+                    callExtendOrderApi();
+
+                })
+
+                .setCancelClickListener(SweetAlertDialog::dismissWithAnimation)
+
+                .show();
+    }
+    private void callExtendOrderApi() {
+
+        pDialog = new SweetAlertDialog(mContext, SweetAlertDialog.PROGRESS_TYPE);
+        pDialog.getProgressHelper().setBarColor(Color.parseColor("#A5DC86"));
+        pDialog.setTitleText(mContext.getString(R.string.dialog_adding));
+        pDialog.setCancelable(false);
+        pDialog.show();
+
+        ReorderRequestData requestData = new ReorderRequestData();
+
+        RetrofitCalls.reorderExtendOrder(
+                mContext,
+                new Callback<NormalResponse>() {
+
+                    @Override
+                    public void onResponse(Call<NormalResponse> call, Response<NormalResponse> response) {
+
+                        if (pDialog != null) {
+                            pDialog.dismiss();
+                        }
+
+                        if (response.body().getError()) {
+
+                            new SweetAlertDialogUtil(mContext)
+                                    .errorType("Oops", response.body().getMessage());
+
+                        } else {
+
+                            Intent intent = new Intent(mContext, Cart.class);
+                            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                            mContext.startActivity(intent);
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(Call<NormalResponse> call, Throwable t) {
+
+                        if (pDialog != null) {
+                            pDialog.dismiss();
+                        }
+                    }
+                },
+                requestData,
+                orderId
+        );
+    }
+
+    private String buildStockMessage(ReorderResponse response) {
+
+        StringBuilder message = new StringBuilder();
+        message.append(response.getMessage()).append("\n\n");
+
+        if (response.getItems() != null) {
+
+            for (ReorderResponse.Item item : response.getItems()) {
+
+                message.append(item.getProduct())
+                        .append("\nRequested: ")
+                        .append(item.getRequested())
+                        .append(" | Available: ")
+                        .append(item.getAvailable())
+                        .append("\n\n");
             }
         }
 
-        if (response.body().getError()) {
-            new SweetAlertDialogUtil(mContext).errorType(mContext.getString(R.string.opps), response.body().getMessage());
-
-        } else {
-            Intent menuIntent = new Intent(mContext, Cart.class);
-            menuIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            mContext.startActivity(menuIntent);
-        }
-
-    }
-
-    @Override
-    public void onFailure(Call<NormalResponse> call, Throwable t) {
-
+        return message.toString();
     }
 }

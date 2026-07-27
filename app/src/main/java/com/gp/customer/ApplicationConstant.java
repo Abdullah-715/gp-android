@@ -1,10 +1,12 @@
 package com.gp.customer;
 
 public interface ApplicationConstant {
-
+//DEV
 //    String BASE_URL = "https://www.gpq.qa/dev/";
-
+//? PRODUCTION
     String BASE_URL = "https://www.gpq.qa/";
+//? Test
+//    String BASE_URL = "https://www.gpq.qa/dev";
 
     //String BASE_URL = "https://www.gpq.qa/";//https://general-products.ecarter.co/";
     String API_PASSWORD = "0iWH02utKIdGN547M9cV5s9q1YN49781";//"WDs8GJ4Xv4oUX346aOO2pI5rj755Sumq";//ih133Z237h9f7U2PlsM5T612Hyu099a3
@@ -84,7 +86,7 @@ public interface ApplicationConstant {
 
     /*Category Pref */
     String ISGRID = "isGrid";
-    double VERSION_NUMBER = 11;
+    double VERSION_NUMBER = 1.23;
     String FACEBOOK_LINK = "";
     String TWITTER_LINK = "";
     String INSTAGRAM_LINK = "";

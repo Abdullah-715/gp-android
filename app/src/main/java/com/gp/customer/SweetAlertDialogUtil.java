@@ -15,7 +15,7 @@ public class SweetAlertDialogUtil {
 
     public void loading(String title) {
         if (title == null)
-            title = mContext.getResources().getString(R.string.LOADING);
+            title = mContext.getResources().getString(R.string.loading);
         dialog = new SweetAlertDialog(mContext, SweetAlertDialog.PROGRESS_TYPE);
         dialog.getProgressHelper().setBarColor(Color.parseColor("#A5DC86"));
         dialog.setTitleText(title);
@@ -25,7 +25,7 @@ public class SweetAlertDialogUtil {
 
     public void loading(String title, String content) {
         if (title == null)
-            title = mContext.getResources().getString(R.string.LOADING);
+            title = mContext.getResources().getString(R.string.loading);
         dialog = new SweetAlertDialog(mContext, SweetAlertDialog.PROGRESS_TYPE);
         dialog.getProgressHelper().setBarColor(Color.parseColor("#A5DC86"));
         dialog.setTitleText(title);

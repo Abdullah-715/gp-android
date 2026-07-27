@@ -65,7 +65,7 @@ public class CartProduct extends BaseObservable implements Serializable {
         if (isDiscount()) {
             discount = String.format("%.2f%%", (subtotal - displayPrice) * 100 / subtotal);
         }
-        return "-" + discount;
+        return  discount;
     }
 
     public void setDiscountPercent(float discountPercent) {

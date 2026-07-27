@@ -37,7 +37,7 @@ public class ShippingProductMethodAdapter extends RecyclerView.Adapter<ShippingP
     @Override
     public void onBindViewHolder(MyViewholder holder, int position) {
         holder.mBinding.rbMethod.setChecked(shippingMethodsList.get(position).isSelected());
-        holder.mBinding.tvMethod.setText(shippingMethodsList.get(position).getShipping() + (!TextUtils.isEmpty(shippingMethodsList.get(position).getDeliveryTime()) ? " (" + shippingMethodsList.get(position).getDeliveryTime() + ")" : "") + (!TextUtils.isEmpty(shippingMethodsList.get(position).getRate()) ? " -" + shippingMethodsList.get(position).getRate() : ""));
+        holder.mBinding.tvMethod.setText(shippingMethodsList.get(position).getShipping() + (!TextUtils.isEmpty(shippingMethodsList.get(position).getDeliveryTime()) ? " (" + shippingMethodsList.get(position).getDeliveryTime() + ")" : "") + (!TextUtils.isEmpty(shippingMethodsList.get(position).getRate()) ? " "+ shippingMethodsList.get(position).getRate() : ""));
 
 
         holder.mBinding.llMethod.setOnClickListener(new View.OnClickListener() {

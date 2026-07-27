@@ -7,8 +7,9 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.util.Log;
 
-import com.gp.customer.BuildConfig;
+//import com.gp.customer.BuildConfig;
 import com.gp.customer.helper.Helper;
+import com.pnikosis.materialishprogress.BuildConfig;
 
 //import android.support.compat.BuildConfig;
 
@@ -327,7 +328,7 @@ public class OfflineDataBaseHandler extends SQLiteOpenHelper {
             cursor = db.rawQuery("SELECT amount FROM " + TABLE_OFFLINE_CART_DATA + " WHERE productId = '" + productId + "' and customerId = '" + customerId + "'", null);
             if (cursor.getCount() != 0) {
                 cursor.moveToFirst();
-                amount = amount + cursor.getInt(cursor.getColumnIndex("amount"));
+                amount = amount + cursor.getInt(0);
                 ContentValues values = new ContentValues();
                 values.put("amount", amount);
 

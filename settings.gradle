@@ -1,2 +1,24 @@
-include ':app', ':paytabs_sdk-v4.0.1'
-include ':SweetAlertDialog'
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        maven { url "https://jitpack.io" }
+//        maven { url "https://pay.cards/maven" } // keep it, but lower priority
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven { url "https://jitpack.io" }
+        // Place PayTabs repo **last**
+//        maven { url "https://pay.cards/maven" }
+    }
+}
+
+rootProject.name = "GeneralProductsApp"
+
+include(":app", ":paytabs_sdk-v4.0.1", ":SweetAlertDialog")

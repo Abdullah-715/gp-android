@@ -2,12 +2,20 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- ✅ Permissions -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+
+    <!-- ⚠️ Storage permissions (deprecated for Android 11+) -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29"
+        tools:ignore="ScopedStorage" />
 
     <application
         android:name=".analytics.SmartApplication"
@@ -16,74 +24,10 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/AppTheme1"
-        tools:replace="android:icon, android:allowBackup">
-        <activity
-            android:name=".activity.OnBoardingActivity"
-            android:theme="@style/AppTheme1.NoActionBar" />
-        <activity
-            android:name=".activity.EditProfileActivity"
-            android:label="@string/edit_profile"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar"
-            android:windowSoftInputMode="stateHidden" />
-        <activity
-            android:name=".activity.EditAccountActivity"
-            android:label="@string/my_account"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar"
-            android:windowSoftInputMode="stateHidden" />
-        <activity
-            android:name=".activity.SubCategoryActivityNew"
-            android:label="@string/sub_categories"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar" />
-        <activity
-            android:name=".activity.NewSignUpActivity"
-            android:label="@string/register"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar"
-            android:windowSoftInputMode="stateHidden" /> <!-- <provider -->
-        <!-- android:name="android.support.v4.content.FileProvider" -->
-        <!-- android:authorities="com.general_products.smartapp.provider" -->
-        <!-- android:exported="false" -->
-        <!-- android:grantUriPermissions="true"> -->
-        <!-- <meta-data -->
-        <!-- android:name="android.support.FILE_PROVIDER_PATHS" -->
-        <!-- android:resource="@xml/file_path"/> -->
-        <!-- </provider> -->
-        <receiver
-            android:name=".receiver.InternetConnector_Receiver"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter>
+        tools:replace="android:icon, android:allowBackup"
+        tools:ignore="MissingClass">
 
-                <!-- Intent filters for broadcast receiver -->
-                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
-                <action android:name="android.net.wifi.WIFI_STATE_CHANGED" />
-                <action android:name="android.net.wifi.STATE_CHANGE" />
-            </intent-filter>
-        </receiver>
-
-        <meta-data
-            android:name="android.app.default_searchable"
-            android:value="com.dwaae.smartapp.activity.CategoryActivity" />
-       <!-- <meta-data
-            android:name="com.facebook.sdk.ApplicationId"
-            android:value="@string/facebook_app_id" />-->
-
-     <!--   <activity
-            android:name="com.facebook.FacebookActivity"
-            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
-            android:label="@string/app_name" />--> <!-- <activity -->
-        <!-- android:name="com.facebook.CustomTabActivity" -->
-        <!-- android:exported="true"> -->
-        <!-- <intent-filter> -->
-        <!-- <action android:name="android.intent.action.VIEW" /> -->
-        <!-- <category android:name="android.intent.category.DEFAULT" /> -->
-        <!-- <category android:name="android.intent.category.BROWSABLE" /> -->
-        <!-- <data android:scheme="@string/fb_login_protocol_scheme" /> -->
-        <!-- </intent-filter> -->
-        <!-- </activity> -->
+        <!-- Firebase Default Notification Config -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@drawable/ic_launcher" />
@@ -91,12 +35,115 @@
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/accent_color" />
 
-        <receiver android:name=".receiver.AlarmReceiver" />
+        <!-- Main launcher -->
+        <activity
+            android:name=".activity.SplashScreen"
+            android:exported="true"
+            android:screenOrientation="fullSensor">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
 
-        <service
-            android:name=".Services.AbandonedCartService"
+        <!-- Example of exported Activity with deep link -->
+        <activity
+            android:name=".activity.MainActivity"
+            android:exported="true"
+            android:label="@string/title_activity_main"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme1.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="bressencials.com"
+                    android:pathPrefix="/" />
+            </intent-filter>
+        </activity>
+
+        <!-- Other internal (non-exported) Activities -->
+        <activity
+            android:name=".activity.EditProfileActivity"
             android:exported="false"
-            android:permission="android.permission.BIND_JOB_SERVICE" />
+            android:theme="@style/AppTheme1.NoActionBar" />
+        <activity
+            android:name=".activity.new_otp.MobileInputActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme1.NoActionBar" />
+       <activity
+            android:name=".activity.new_otp.OtpEnterActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme1.NoActionBar" />
+          <activity
+            android:name=".activity.new_otp.NewRegisterActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme1.NoActionBar" />
+                 <activity
+            android:name=".activity.AllReviews"
+            android:exported="false"
+            android:theme="@style/AppTheme1.NoActionBar" />
+        <activity
+            android:name=".activity.EditAccountActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme1.NoActionBar" />
+               <activity
+            android:name=".activity.OrderCompleteActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme1.NoActionBar" />
+               <activity
+            android:name=".activity.NotificationActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme1.NoActionBar" />
+               <activity
+            android:name=".activity.Checkout"
+            android:exported="false"
+            android:theme="@style/AppTheme1.NoActionBar" />
+
+        <activity
+            android:name=".activity.Cart"
+            android:exported="false"
+            android:theme="@style/AppTheme1.NoActionBar" />
+        <activity
+            android:name=".activity.WebViewActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme1.NoActionBar" />
+
+        <activity
+            android:name=".activity.NewSignUpActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme1.NoActionBar" />
+        <activity
+            android:name=".activity.CategoryActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme1.NoActionBar" />
+        <activity
+            android:name=".activity.ViewProductSimple1"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme1.NoActionBar" />
+        <activity
+            android:name=".activity.SubCategoryActivityNew"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme1.NoActionBar" />
+
+        <!-- Receiver for Connectivity -->
+        <receiver
+            android:name=".receiver.InternetConnector_Receiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+                <action android:name="android.net.wifi.WIFI_STATE_CHANGED" />
+                <action android:name="android.net.wifi.STATE_CHANGE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Firebase Messaging -->
         <service
             android:name=".gcm.MyFcmListenerService"
             android:exported="false">
@@ -104,6 +151,7 @@
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
+
         <service
             android:name=".gcm.MyInstanceIDListenerService"
             android:exported="false">
@@ -112,149 +160,15 @@
             </intent-filter>
         </service>
 
-        <activity
-            android:name=".activity.SplashScreen"
-            android:label="@string/app_name"
-            android:screenOrientation="portrait"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
+        <!-- Background Jobs -->
+        <service
+            android:name=".Services.AbandonedCartService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-        <activity
-            android:name=".activity.MainActivity"
-            android:label="@string/title_activity_main"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:host="bressencials.com"
-                    android:pathPrefix="/"
-                    android:scheme="https" />
-            </intent-filter>
-        </activity>
-        <activity
-            android:name=".activity.Subcategory"
-            android:label="@string/title_activity_sub_category"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar" />
-        <activity
-            android:name=".activity.ViewProductSimple1"
-            android:label="@string/title_activity_product"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar" />
-        <activity
-            android:name=".activity.Cart"
-            android:label="@string/title_activity_Cart"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar" />
-        <activity
-            android:name=".activity.CategoryActivity"
-            android:label="@string/title_activity_category"
-            android:launchMode="singleTop"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.intent.action.SEARCH" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.app.searchable"
-                android:resource="@xml/searchable" />
-        </activity>
-        <activity
-            android:name=".activity.ViewPagerExampleActivity"
-            android:label="ViewPagerExampleActivity"
-            android:noHistory="true"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar" />
-        <activity
-            android:name=".activity.Sorter"
-            android:label="@string/sort"
-            android:noHistory="true"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar" />
-        <activity
-            android:name=".activity.FilterNavigation"
-            android:label="@string/filter_heading"
-            android:noHistory="true"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar" />
-        <activity
-            android:name=".activity.Checkout"
-            android:label="@string/checkout"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar" />
-        <activity
-            android:name=".activity.NotificationActivity"
-            android:label="@string/title_activity_Notification"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar" />
-        <activity android:name=".activity.PaymentWebViewActivity" />
-        <activity
-            android:name=".activity.AllReviews"
-            android:label="@string/title_activity_all_reviews"
-            android:theme="@style/AppTheme1.NoActionBar" />
-        <activity android:name=".activity.ViewAllProducts" />
-        <activity
-            android:name=".activity.BrandsActivity"
-            android:label="@string/our_brands"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar" />
-        <activity
-            android:name=".activity.NewLoginActivity"
-            android:label="@string/login_action_title"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar" />
-        <activity
-            android:name=".activity.PageActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar" />
-        <activity
-            android:name=".activity.TrackOrder"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar" />
-        <activity
-            android:name=".activity.OrderCompleteActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar" />
-        <activity
-            android:name=".activity.WebViewActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar" />
-        <activity
-            android:name=".activity.new_otp.OtpEnterActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar"
-            android:windowSoftInputMode="stateHidden" />
-        <activity
-            android:name=".activity.new_otp.MobileInputActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar"
-            android:windowSoftInputMode="stateHidden" />
-        <activity
-            android:name=".activity.new_otp.NewRegisterActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar"
-            android:windowSoftInputMode="stateHidden" />
-        <activity
-            android:name=".activity.Gateway3DSecureActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme1.NoActionBar"
-            android:windowSoftInputMode="stateHidden" />
-
+        <!-- Alarms -->
+        <receiver
+            android:name=".receiver.AlarmReceiver"
+            android:exported="true" />
     </application>
-
 </manifest>

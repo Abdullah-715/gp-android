@@ -9,6 +9,7 @@ import com.gp.customer.model.LoginRequest;
 import com.gp.customer.model.MultipleProfileData;
 import com.gp.customer.model.NormalResponse;
 import com.gp.customer.model.OrderTrackModel;
+import com.gp.customer.model.ReorderResponse;
 import com.gp.customer.model.ReviewResponse;
 import com.gp.customer.model.ReviewsData;
 import com.gp.customer.model.SearchSuggestionModel;
@@ -95,6 +96,7 @@ public interface ApiInterface {
     String SMARTAPP_GET_GUEST_ORDERS_DATA = "api/extendedorders/";
     String SMARTAPP_GET_WISHLIST_DATA = "api/Getwishlistproduct/";
     String SMARTAPP_DELETE_WISHLIST_ITEM = "api/Addtowishlist/{customerId}?scope=wishlist_product_delete";
+    String SMARTAPP_GET_CHECK_RE_ORDER_DATA = "api/orderstockcheck";
     String SMARTAPP_GET_ORDER_DETAIL_DATA = "api/extendedorders/{orderId}";
     String SMARTAPP_CREATE_MULTY_PROFILE_DATA = "api/MultipleProfiles";
     String SMARTAPP_SELECT_MULTY_PROFILE_DATA = "api/MultipleProfiles/{profileId}";
@@ -675,10 +677,18 @@ public interface ApiInterface {
     );
 
     @PUT(SMARTAPP_GET_ORDER_DETAIL_DATA)
-    Call<NormalResponse> reorder(
+    Call<NormalResponse> reorderExtendOrder(
             @Header("Authorization") String authkey
             , @Path("orderId") String orderId
             , @Body ReorderRequestData requestData
             );
+@GET(SMARTAPP_GET_CHECK_RE_ORDER_DATA)
+Call<ReorderResponse> reorder(
+        @Header("Authorization") String authkey
+        , @Query("order_id") String orderId
+//        , @Body ReorderRequestData requestData
+);
 
 }
+
+

@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat;
 import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.widget.NestedScrollView;
 import androidx.appcompat.app.AppCompatActivity;
+import es.dmoral.toasty.Toasty; // ✅ NEW IMPORT
 
 import android.util.Base64;
 import android.view.Display;
@@ -22,7 +23,7 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.ScrollView;
 
 import com.gp.customer.ApplicationConstant;
-import com.valdesekamdem.library.mdtoast.MDToast;
+//import com.valdesekamdem.library.mdtoast.MDToast;
 
 import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
@@ -43,8 +44,8 @@ public class Helper {
     private static final String RANDOM_PASSWORD_LETTERS = "abcdefghjklmnopqrstuvwxyzABCDEFGHJKMNOPQRSTUVWXYZ1234567890";
     private static final String RANDOM_PASSWORD_NUMBERS = "1234567890";
     private static final String RANDOM_PASSWORD_SPECIAL_CHARACTER = "!@#$%^&*_=+-/";
-    private static MDToast mdToast;
-    private static MDToast mdToastSuccess;
+//    private static MDToast mdToast;
+//    private static MDToast mdToastSuccess;
 
 //    @SuppressWarnings("unused")
 //    public static View darkLine(Context context) {
@@ -234,28 +235,39 @@ public class Helper {
     }
 
     public static void showSuccessToast(Context context, String msg) {
-        if (mdToastSuccess == null || mdToastSuccess.getView().getWindowVisibility() != View.VISIBLE) {
-            mdToastSuccess = MDToast.makeText(context, msg, MDToast.LENGTH_SHORT, MDToast.TYPE_SUCCESS);
-            mdToastSuccess.setGravity(Gravity.BOTTOM, 0, 100);
-            mdToastSuccess.show();
-        }
+        Toasty.success(context, msg, Toasty.LENGTH_SHORT, true).show();
     }
 
     public static void showErrorToast(Context context, String msg) {
-        if (mdToast == null || mdToast.getView().getWindowVisibility() != View.VISIBLE) {
-            mdToast = MDToast.makeText(context, msg, MDToast.LENGTH_SHORT, MDToast.TYPE_ERROR);
-            mdToast.setGravity(Gravity.BOTTOM, 0, 100);
-            mdToast.show();
-        }
+        Toasty.error(context, msg, Toasty.LENGTH_SHORT, true).show();
     }
 
     public static void showWarnningToast(Context context, String msg) {
-        if (mdToast == null || mdToast.getView().getWindowVisibility() != View.VISIBLE) {
-            mdToast = MDToast.makeText(context, msg, MDToast.LENGTH_SHORT, MDToast.TYPE_WARNING);
-            mdToast.setGravity(Gravity.BOTTOM, 0, 100);
-            mdToast.show();
-        }
+        Toasty.warning(context, msg, Toasty.LENGTH_SHORT, true).show();
     }
+//    public static void showSuccessToast(Context context, String msg) {
+//        if (mdToastSuccess == null || mdToastSuccess.getView().getWindowVisibility() != View.VISIBLE) {
+//            mdToastSuccess = MDToast.makeText(context, msg, MDToast.LENGTH_SHORT, MDToast.TYPE_SUCCESS);
+//            mdToastSuccess.setGravity(Gravity.BOTTOM, 0, 100);
+//            mdToastSuccess.show();
+//        }
+//    }
+
+//    public static void showErrorToast(Context context, String msg) {
+//        if (mdToast == null || mdToast.getView().getWindowVisibility() != View.VISIBLE) {
+//            mdToast = MDToast.makeText(context, msg, MDToast.LENGTH_SHORT, MDToast.TYPE_ERROR);
+//            mdToast.setGravity(Gravity.BOTTOM, 0, 100);
+//            mdToast.show();
+//        }
+//    }
+//
+//    public static void showWarnningToast(Context context, String msg) {
+//        if (mdToast == null || mdToast.getView().getWindowVisibility() != View.VISIBLE) {
+//            mdToast = MDToast.makeText(context, msg, MDToast.LENGTH_SHORT, MDToast.TYPE_WARNING);
+//            mdToast.setGravity(Gravity.BOTTOM, 0, 100);
+//            mdToast.show();
+//        }
+//    }
 
     public static String formatDate(String dataFormat, int year, int month, int day) {
 

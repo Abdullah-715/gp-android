@@ -117,6 +117,7 @@ public class MainActivity extends BaseActivity implements GoogleApiClient.OnConn
 
     @Override
     public void onBackPressed() {
+        super.onBackPressed();
         Fragment f = getSupportFragmentManager().findFragmentById(R.id.fragment);
         if (mobikulLandingPageBinding.drawerLayout != null && mobikulLandingPageBinding.drawerLayout.isDrawerOpen(GravityCompat.START)) {
             mobikulLandingPageBinding.drawerLayout.closeDrawer(GravityCompat.START);
@@ -264,6 +265,7 @@ public class MainActivity extends BaseActivity implements GoogleApiClient.OnConn
             mDrawerToggle.setToolbarNavigationClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
+
                     DrawerLayout drawer = findViewById(R.id.drawer_layout);
                     if (mobikulLandingPageBinding.searchView.getVisibility() == View.VISIBLE) {
                         mobikulLandingPageBinding.searchView.closeSearch();
@@ -328,6 +330,7 @@ public class MainActivity extends BaseActivity implements GoogleApiClient.OnConn
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 
+        super.onActivityResult(requestCode, resultCode, data);
         Log.d("Token", "result find after callback");
 //        callbackManager.onActivityResult(requestCode, resultCode, data);
 
@@ -344,6 +347,7 @@ public class MainActivity extends BaseActivity implements GoogleApiClient.OnConn
         }
         if (requestCode == RC_CODE && resultCode == RESULT_OK) {
             ArrayList<String> result1 = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+            assert result1 != null;
             mobikulLandingPageBinding.searchView.setQuery(result1.get(0), false);
         }
     }
@@ -360,12 +364,13 @@ public class MainActivity extends BaseActivity implements GoogleApiClient.OnConn
             mDrawerToggle.syncState();
     }
 
-    @Override
-    public void onConfigurationChanged(Configuration newConfig) {
-        super.onConfigurationChanged(newConfig);
-
-        mDrawerToggle.onConfigurationChanged(newConfig);
-    }
+//    @Override
+//    public void onConfigurationChanged(@NonNull Configuration newConfig) {
+//
+//        mDrawerToggle.onConfigurationChanged(newConfig);
+//        super.onConfigurationChanged(newConfig);
+//
+//    }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
@@ -634,56 +639,88 @@ public class MainActivity extends BaseActivity implements GoogleApiClient.OnConn
 
     @Override
     public void onClick(View v) {
+        int id = v.getId();
+
         Fragment f = getSupportFragmentManager().findFragmentById(R.id.fragment);
-        switch (v.getId()) {
-            case R.id.llAccount:
-                setHighlight(mobikulLandingPageBinding.llBottomBar.llAccount);
-                if (!(f instanceof MyAccountFragment)) {
-                    MyAccountFragment myAccountFragment = new MyAccountFragment();
-                    fragmentManager = getSupportFragmentManager();
-                    mobikulLandingPageBinding.search.setVisibility(View.GONE);
-                    fragmentManager.beginTransaction().replace(R.id.fragment, myAccountFragment).commit();
-                }
-                break;
-            case R.id.llHome:
-                mobikulLandingPageBinding.search.setVisibility(View.VISIBLE);
-                setHighlight(mobikulLandingPageBinding.llBottomBar.llHome);
-                if (!(f instanceof SmartApphomeFragment)) {
-                    SmartApphomeFragment home = new SmartApphomeFragment();
-                    fragmentManager = getSupportFragmentManager();
-                    fragmentManager.beginTransaction().replace(R.id.fragment, home).commit();
-//                    fragmentManager.tr.commitAllowingStateLoss();
 
-                }
-                break;
-            case R.id.llCategories:
-             /*   Intent intent = new Intent(MainActivity.this, Subcategory.class);
-                intent.putExtra("menuId", 0);
-                intent.putExtra("categoryList", new Gson().toJson(categoriesList));
-                   startActivity(intent);
-*/
-                setHighlight(mobikulLandingPageBinding.llBottomBar.llCategories);
-                if (!(f instanceof CategoriesFragment)) {
-                    CategoriesFragment categoriesFragment = new CategoriesFragment();
-                    fragmentManager = getSupportFragmentManager();
-                    mobikulLandingPageBinding.search.setVisibility(View.GONE);
-                    fragmentManager.beginTransaction().replace(R.id.fragment, categoriesFragment).commit();
-                }
-                break;
-            case R.id.llCart:
-                Intent menuIntent = new Intent(MainActivity.this, Cart.class);
-                menuIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                Fragment f1 = getSupportFragmentManager().findFragmentByTag("myOreder");
-                Fragment f2 = getSupportFragmentManager().findFragmentByTag("myWishlist");
-
-                if ((f1 != null && f1 instanceof MyOrders)) {
-                    startActivityForResult(menuIntent, 1);
-                } else
-                    startActivity(menuIntent);
-                break;
-            default:
-                break;
+        if (id == R.id.llAccount) {
+            setHighlight(mobikulLandingPageBinding.llBottomBar.llAccount);
+            if (!(f instanceof MyAccountFragment)) {
+                MyAccountFragment myAccountFragment = new MyAccountFragment();
+                fragmentManager = getSupportFragmentManager();
+                mobikulLandingPageBinding.search.setVisibility(View.GONE);
+                fragmentManager.beginTransaction().replace(R.id.fragment, myAccountFragment).commit();
+            }
+        } else if (id == R.id.llHome) {
+            mobikulLandingPageBinding.search.setVisibility(View.VISIBLE);
+            setHighlight(mobikulLandingPageBinding.llBottomBar.llHome);
+            if (!(f instanceof SmartApphomeFragment)) {
+                SmartApphomeFragment home = new SmartApphomeFragment();
+                fragmentManager = getSupportFragmentManager();
+                fragmentManager.beginTransaction().replace(R.id.fragment, home).commit();
+            }
+        } else if (id == R.id.llCategories) {
+            setHighlight(mobikulLandingPageBinding.llBottomBar.llCategories);
+            if (!(f instanceof CategoriesFragment)) {
+                CategoriesFragment categoriesFragment = new CategoriesFragment();
+                fragmentManager = getSupportFragmentManager();
+                mobikulLandingPageBinding.search.setVisibility(View.GONE);
+                fragmentManager.beginTransaction().replace(R.id.fragment, categoriesFragment).commit();
+            }
+        } else if (id == R.id.llCart) {
+            Intent menuIntent = new Intent(MainActivity.this, Cart.class);
+            menuIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(menuIntent);
         }
+//        switch (id) {
+//            case (id== R.id.llAccount):
+//                setHighlight(mobikulLandingPageBinding.llBottomBar.llAccount);
+//                if (!(f instanceof MyAccountFragment)) {
+//                    MyAccountFragment myAccountFragment = new MyAccountFragment();
+//                    fragmentManager = getSupportFragmentManager();
+//                    mobikulLandingPageBinding.search.setVisibility(View.GONE);
+//                    fragmentManager.beginTransaction().replace(R.id.fragment, myAccountFragment).commit();
+//                }
+//                break;
+//            case R.id.llHome:
+//                mobikulLandingPageBinding.search.setVisibility(View.VISIBLE);
+//                setHighlight(mobikulLandingPageBinding.llBottomBar.llHome);
+//                if (!(f instanceof SmartApphomeFragment)) {
+//                    SmartApphomeFragment home = new SmartApphomeFragment();
+//                    fragmentManager = getSupportFragmentManager();
+//                    fragmentManager.beginTransaction().replace(R.id.fragment, home).commit();
+////                    fragmentManager.tr.commitAllowingStateLoss();
+//
+//                }
+//                break;
+//            case R.id.llCategories:
+//             /*   Intent intent = new Intent(MainActivity.this, Subcategory.class);
+//                intent.putExtra("menuId", 0);
+//                intent.putExtra("categoryList", new Gson().toJson(categoriesList));
+//                   startActivity(intent);
+//*/
+//                setHighlight(mobikulLandingPageBinding.llBottomBar.llCategories);
+//                if (!(f instanceof CategoriesFragment)) {
+//                    CategoriesFragment categoriesFragment = new CategoriesFragment();
+//                    fragmentManager = getSupportFragmentManager();
+//                    mobikulLandingPageBinding.search.setVisibility(View.GONE);
+//                    fragmentManager.beginTransaction().replace(R.id.fragment, categoriesFragment).commit();
+//                }
+//                break;
+//            case R.id.llCart:
+//                Intent menuIntent = new Intent(MainActivity.this, Cart.class);
+//                menuIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+//                Fragment f1 = getSupportFragmentManager().findFragmentByTag("myOreder");
+//                Fragment f2 = getSupportFragmentManager().findFragmentByTag("myWishlist");
+//
+//                if ((f1 != null && f1 instanceof MyOrders)) {
+//                    startActivityForResult(menuIntent, 1);
+//                } else
+//                    startActivity(menuIntent);
+//                break;
+//            default:
+//                break;
+//        }
     }
 
     private void setHighlight(View view) {

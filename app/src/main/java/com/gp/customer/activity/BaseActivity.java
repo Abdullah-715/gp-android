@@ -150,7 +150,7 @@ public class BaseActivity extends AppCompatActivity {
                     .addInterceptor(new CalligraphyInterceptor(
                             new CalligraphyConfig.Builder()
                                     .setDefaultFontPath("fonts/Cairo-Regular.ttf")
-                                    .setFontAttrId(R.attr.fontPath)
+                                    .setFontAttrId(io.github.inflationx.calligraphy3.R.attr.fontPath)
                                     .build()))
                     .build());
            /* CalligraphyConfig.initDefault(new CalligraphyConfig.Builder()

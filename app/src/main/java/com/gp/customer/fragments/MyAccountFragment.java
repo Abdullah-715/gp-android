@@ -128,6 +128,7 @@ public class MyAccountFragment extends Fragment implements View.OnClickListener,
 
     @Override
     public void onClick(View v) {
+
         switch (v.getId()) {
             case R.id.login:
                 ((MainActivity) mContext).startActivityForResult(new Intent(mContext, MobileInputActivity.class), 0);

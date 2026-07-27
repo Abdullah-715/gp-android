@@ -4,7 +4,7 @@ import android.content.Context;
 import android.util.Log;
 
 import com.gp.customer.ApplicationConstant;
-import com.gp.customer.BuildConfig;
+//import com.gp.customer.BuildConfig;
 import com.gp.customer.databasehandler.DataBaseConstant;
 import com.gp.customer.handler.checkout.SubmitPaytabOrderRequestData;
 import com.gp.customer.handler.order.ReorderRequestData;
@@ -17,6 +17,7 @@ import com.gp.customer.model.LoginRequest;
 import com.gp.customer.model.MultipleProfileData;
 import com.gp.customer.model.NormalResponse;
 import com.gp.customer.model.OrderTrackModel;
+import com.gp.customer.model.ReorderResponse;
 import com.gp.customer.model.ReviewResponse;
 import com.gp.customer.model.ReviewsData;
 import com.gp.customer.model.SearchSuggestionModel;
@@ -752,12 +753,25 @@ public class RetrofitCalls {
         call.enqueue(callback);
     }
 
-    public static void reorder(Context mContext, Callback<NormalResponse> callback, ReorderRequestData requestData, String orderId){
+    public static void reorder(Context mContext, Callback<ReorderResponse> callback, ReorderRequestData requestData, String orderId){
         requestData.setLangCode(AppSharedPref.getLanguageCode(mContext));
         requestData.setCurrencyCode(AppSharedPref.getCurrencyCode(mContext));
         requestData.setUserId(AppSharedPref.getCustomerId(mContext));
 
-        Call<NormalResponse> call = RetrofitClient.getClient(mContext).create(ApiInterface.class).reorder(
+        Call<ReorderResponse> call = RetrofitClient.getClient(mContext).create(ApiInterface.class).reorder(
+                Helper.getAuthToken(),
+                orderId
+//                requestData
+        );
+
+        call.enqueue(callback);
+    }
+    public static void reorderExtendOrder(Context mContext, Callback<NormalResponse> callback, ReorderRequestData requestData, String orderId){
+        requestData.setLangCode(AppSharedPref.getLanguageCode(mContext));
+        requestData.setCurrencyCode(AppSharedPref.getCurrencyCode(mContext));
+        requestData.setUserId(AppSharedPref.getCustomerId(mContext));
+
+        Call<NormalResponse> call = RetrofitClient.getClient(mContext).create(ApiInterface.class).reorderExtendOrder(
                 Helper.getAuthToken(),
                 orderId,
                 requestData

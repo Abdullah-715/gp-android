@@ -61,6 +61,16 @@ public class WebViewActivity extends BaseActivity implements Callback<OrderDetai
         sweetAlertDialog.show();
         WebSettings settings = binding.webView.getSettings();
         settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true); // 👈 Enables localStorage/sessionStorage
+        settings.setDatabaseEnabled(true);   // Optional but helps some webapps
+        settings.setLoadWithOverviewMode(true);
+        settings.setUseWideViewPort(true);
+        settings.setAllowFileAccess(true);
+        settings.setAllowContentAccess(true);
+        settings.setJavaScriptCanOpenWindowsAutomatically(true);
+
+// If the page loads assets over http inside https
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         binding.webView.setWebChromeClient(new WebChromeClient() {
             //Other methods for your WebChromeClient here, if needed..
 
@@ -117,19 +127,34 @@ public class WebViewActivity extends BaseActivity implements Callback<OrderDetai
                     sweetAlertDialog.dismiss();
                 }
 
-                if(isCreditCard) { // we have different urls for fail and success in case of credit card
-                    if (url.contains("success")) {
-                        setResult(RESULT_OK);
+//                if(isCreditCard) { // we have different urls for fail and success in case of credit card
+                    if (url.contains("pay_later_api.success") || url.contains("success")) {
+                        Log.i(TAG, "Payment Success URL matched: " + url);                        setResult(RESULT_OK);
                         finish();
+                    } else if (url.equalsIgnoreCase(getIntent().getStringExtra("success_url"))) {
+                        getStatusOfPaymemt(orderId);
+                        view.stopLoading();
+
+
                     } else if (url.contains("fail")) {
                         finish();
                     }
-                } else { // we need to fetch data from api in case of debit card qpay
-                    if (url.equalsIgnoreCase(getIntent().getStringExtra("success_url"))) {
-                        getStatusOfPaymemt(orderId);
-                        view.stopLoading();
-                    }
-                }
+//                } else { // we need to fetch data from api in case of debit card qpay
+//                    if (url.equalsIgnoreCase(getIntent().getStringExtra("success_url"))) {
+//                        getStatusOfPaymemt(orderId);
+//                        view.stopLoading();
+//                    }
+//                }
+//                view.evaluateJavascript(/
+//                        "(function() { return window.location.pathname; })();",
+//                        path -> {
+//                            Log.i(TAG, "JS path: " + path);
+//                            if (path != null && path.contains("success")) {
+//                                    setResult(RESULT_OK);
+//                            finish();
+//                        }
+//            }
+//    );
             }
 
             public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
