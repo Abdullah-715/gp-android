@@ -22,6 +22,7 @@ import com.google.android.gms.analytics.GoogleAnalytics;
 import com.google.android.gms.analytics.Tracker;
 import com.gp.customer.R;
 import com.gp.customer.helper.AppSharedPref;
+import com.gp.customer.helper.SystemBarsInsetsHandler;
 import com.gp.customer.receiver.AlarmReceiver;
 import com.gp.customer.receiver.InternetConnector_Receiver;
 
@@ -44,6 +45,7 @@ public class SmartApplication extends Application implements LifecycleObserver {
     public void onCreate() {
         super.onCreate();
         ProcessLifecycleOwner.get().getLifecycle().addObserver(this);
+        SystemBarsInsetsHandler.register(this);
 //        FacebookSdk.sdkInitialize(getApplicationContext());
 //        AppEventsLogger.activateApp(this);
     }
